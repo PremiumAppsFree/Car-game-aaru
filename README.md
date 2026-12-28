@@ -4,7 +4,7 @@ A 3D car racing and police chase game that runs in the browser (phone and PC). B
 
 **Play:** https://premiumappsfree.github.io/car-game-aaru/ (after GitHub Pages is turned on)
 
-Version: 1.2
+Version: 1.3
 
 ## Features
 - Circuit race, highway, police chase, night, rain, cockpit view, garage with 9 cars
@@ -14,6 +14,8 @@ Version: 1.2
 - Recorded engine loops, crash, door and gunshot sounds
 - Player profile on the home screen: name, male/female, country (India, Bangladesh, USA, UK, UAE), language (English, Hindi, Bengali)
 - Edge-to-edge full screen, and a HUD editor to move, resize and fade every button
+- Highway drifting and U-turns, wheels that spin on every vehicle, crash damage to traffic and police cars
+- Photo-based trees, crowd and sharper buildings
 - Graphics quality Low / High / Ultra: bloom, colour grade, depth of field, water waves and reflections, wet roads
 - Rebuilt snow, lake village and coast houses, conifers, mountains, tyre and engine smoke
 
@@ -33,6 +35,7 @@ Open `index.html` in a browser, or serve the folder with any static web server.
 | car-model.js, vehicles.js, textures.js | 3D models and textures |
 | people.js | Characters and motion capture (Microsoft Rocketbox, MIT) |
 | sounds.js, real-sounds.js, voices-*.js | Sounds and spoken lines |
+| trees.js, people-hd.js | Leaf, bark and crowd pictures; sharper character textures |
 | voices-bn.js | Bengali spoken lines |
 | fonts-Saira-OFL.txt | Licence of the Saira font (embedded in index.html) |
 | CREDITS.txt | Licences and credits for all assets |

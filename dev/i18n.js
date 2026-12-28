@@ -3,6 +3,8 @@
    into the chosen language as it appears, so nothing in the game logic changes. */
 const I18N=(()=>{
 const E={
+// Team D3
+'Wrong way!':['ग़लत दिशा!','উল্টো দিক!'],'Turned round':['गाड़ी घूम गई','গাড়ি ঘুরে গেছে'],'Best drift':['सबसे अच्छा ड्रिफ़्ट','সেরা ড্রিফট'],'Wrong way: score ×2':['ग़लत दिशा: स्कोर ×2','উল্টো দিক: স্কোর ×২'],'No damage':['कोई नुक़सान नहीं','কোনো ক্ষতি নেই'],
 'Customize HUD':['HUD बदलें','HUD সাজান'],'Drag a control to move it. Tap one to change its size.':['किसी बटन को खींचकर जगह बदलें। साइज़ बदलने के लिए उस पर टैप करें।','বোতাম টেনে জায়গা বদলান। সাইজ বদলাতে বোতামে চাপ দিন।'],
 'Pick a control':['कोई बटन चुनें','একটা বোতাম বাছুন'],'Size':['साइज़','সাইজ'],'Opacity':['पारदर्शिता','স্বচ্ছতা'],'Reset':['रीसेट','রিসেট'],'Reset all':['सब रीसेट','সব রিসেট'],'Cancel':['रद्द करें','বাতিল'],'Save':['सेव करें','সেভ করুন'],
 'Layout saved':['लेआउट सेव हो गया','লেআউট সেভ হয়েছে'],'Layout reset':['लेआउट रीसेट हो गया','লেআউট রিসেট হয়েছে'],'HUD layout':['HUD लेआउट','HUD লেআউট'],'Edit':['बदलें','সাজান'],
@@ -117,6 +119,7 @@ let lang='en',L=0;const cache=new Map();
 const word=x=>E[x]?.[L]??NM[x]?.[L]??x;
 const veh=x=>VEHN[x.toLowerCase()]?.[L]??word(x);
 const P=[
+ [/^Drift(\s+)\+?([\d,]+)$/,m=>word('Drift')+m[1]+(m[0].includes('+')?'+':'')+m[2]],[/^Full spin\s+\+(\d+)$/,m=>(L?'পুরো পাক  +':'पूरा चक्कर  +')+m[1]],
  [/^Distance ([\d.,]+) km$/,m=>(L?'দূরত্ব ':'दूरी ')+m[1]+(L?' কিমি':' किमी')],
  [/^([\d.,]+) km\/h$/,m=>m[1]+(L?' কিমি/ঘ':' किमी/घं')],
  [/^km\/h(\s*)(\S*)$/,m=>(L?'কিমি/ঘ':'किमी/घं')+m[1]+m[2]],

@@ -1,0 +1,19 @@
+
+/* Team D3: menus scale with the screen (--w) and keep clear of notches and rounded corners */
+.seg button{flex:1 1 auto;min-width:0;padding:0 calc(var(--w)*5)}.many button{flex:1 0 auto;min-width:30%}
+.row{grid-template-columns:minmax(calc(var(--w)*84),27%) minmax(0,1fr)}.row>span{overflow-wrap:anywhere}
+.go,.alt{padding:4px 10px;line-height:1.15}.tabs{overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap}
+.hd{flex-wrap:wrap}.hd h2{white-space:nowrap}.hd span{text-align:right}
+#fs{right:calc(var(--sr) + var(--w)*12);top:calc(var(--st) + var(--w)*10)}claude-share{right:calc(var(--sr) + var(--w)*64)!important;top:calc(var(--st) + var(--w)*10)!important}
+#brand{top:calc(var(--st) + var(--w)*14);left:calc(var(--sl) + var(--w)*18)}
+#toast{bottom:calc(var(--sb) + var(--w)*10)}
+@media(orientation:portrait){.sheet{padding-bottom:calc(var(--sb) + var(--w)*22)}#menu{height:calc(var(--sb) + min(var(--w)*400,56vh))}.arr{top:calc(100% - var(--sb) - min(var(--w)*400,56vh) - var(--w)*66)}
+ #credit{top:calc(var(--st) + var(--w)*112)!important}#toast{bottom:auto;top:calc(var(--st) + var(--w)*170)}#pause,#done{max-height:calc(100% - var(--st) - var(--w)*70)}}
+@media(orientation:landscape){.sheet{padding-left:calc(var(--sl) + var(--w)*18);padding-bottom:calc(var(--sb) + var(--w)*14);width:calc(var(--sl) + min(var(--w)*400,50vw - var(--sl)*.5))}
+ #brand{left:calc(var(--sl) + min(var(--w)*400,50vw - var(--sl)*.5) + var(--w)*20)}#prev{left:calc(var(--sl) + min(var(--w)*400,50vw - var(--sl)*.5) + var(--w)*14)}#next{right:calc(var(--sr) + var(--w)*14)}#credit{right:calc(var(--sr) + var(--w)*14);bottom:calc(var(--sb) + var(--w)*8)}}
+#prof.sheet{width:min(var(--w)*480,96vw - var(--sl) - var(--sr));max-height:calc(100% - var(--st) - var(--sb) - 8px);padding:calc(var(--w)*16)}
+@media(orientation:landscape){#prof.sheet{width:min(var(--w)*760,97vw - var(--sl) - var(--sr));padding:calc(var(--w)*10) calc(var(--w)*16)}#prof .many button{min-width:18%}}
+html:lang(hi) .seg button,html:lang(bn) .seg button{font-size:calc(var(--w)*13.5);line-height:1.15}
+html:lang(hi) .tabs button,html:lang(bn) .tabs button{font-size:calc(var(--w)*14)}
+#ups button{padding:calc(var(--w)*8) calc(var(--w)*7);font-size:calc(var(--w)*13);column-gap:4px}#ups b{overflow:hidden;text-overflow:ellipsis}
+#menu .go,.bot{box-shadow:0 calc(var(--sb) + var(--w)*24) 0 var(--panel),0 -6px 10px var(--panel)}

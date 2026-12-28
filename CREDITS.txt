@@ -84,3 +84,14 @@ Bengali lines generated with the Coqui TTS model "bn/custom/vits-female" by moba
 
 TRANSLATIONS AND PLAYER PROFILE
 Hindi and Bengali interface text written for this game.
+
+PEOPLE IN HIGH DETAIL
+people-hd.js holds sharper colour, normal and shine maps made from the same Microsoft Rocketbox avatars (MIT).
+Uniform colours and patches were changed for this game.
+
+TREES
+Leaf, needle and bark textures from @dgreenheck/ez-tree, MIT License, Copyright (c) 2024 Daniel Greenheck.
+https://github.com/dgreenheck/ez-tree  Arranged into clusters and recoloured for this game.
+
+GRANDSTAND CROWD
+Pictures rendered from Microsoft Rocketbox avatars (MIT).

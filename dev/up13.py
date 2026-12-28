@@ -169,5 +169,8 @@ r("ck=opt.hcam===0&&!show2&&!(ch&&ch.film);","ck=opt.hcam===0&&!show2&&!(ch&&ch.
 r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap">','<style>'+open('font-saira.css').read()+'</style>',1)
 r("const getLib=async()=>{for(const u of ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js',","const getLib=async()=>{for(const u of ['three.min.js','https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js',",1)
 exec(open('teamL.py').read())
+exec(open('teamD1.py').read())
+exec(open('teamD3.py').read())
+exec(open('teamQ.py').read())
 open('index.html','w').write(s)
 c=s[s.rindex('<script>')+8:];open('chk.js','w').write(c[:c.index('</script>')])

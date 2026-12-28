@@ -10,7 +10,9 @@ const HUDL=(()=>{
  const put=(el,v)=>{const st=el.style;if(!v){for(const k of ['left','top','right','bottom','margin','transform','scale','opacity','transformOrigin'])st[k]='';return}
   const p=el.offsetParent||document.body,r=p.getBoundingClientRect();
   st.right='auto';st.bottom='auto';st.margin='0';st.left=(v.x*innerWidth-r.left).toFixed(1)+'px';st.top=(v.y*innerHeight-r.top).toFixed(1)+'px';
-  st.transform='translate(-50%,-50%)';st.transformOrigin='50% 50%';st.scale=String(v.s??1);st.opacity=String(v.o??1)};
+  st.transform='translate(-50%,-50%)';st.transformOrigin='50% 50%';st.scale=String(v.s??1);st.opacity=String(v.o??1);
+  // whatever the screen, a control never ends up outside it
+  const c=getComputedStyle(document.documentElement),i=k=>parseFloat(c.getPropertyValue(k))||0,q=el.getBoundingClientRect();if(q.width){const L=i('--sl')+2,T=i('--st')+2,R=innerWidth-i('--sr')-2,B=innerHeight-i('--sb')-2,dx=q.left<L?L-q.left:q.right>R?Math.max(L-q.left,R-q.right):0,dy=q.top<T?T-q.top:q.bottom>B?Math.max(T-q.top,B-q.bottom):0;if(dx)st.left=(parseFloat(st.left)+dx).toFixed(1)+'px';if(dy)st.top=(parseFloat(st.top)+dy).toFixed(1)+'px'}};
  const apply=()=>{const L=all[ori()]||{};for(const id of IDS){const el=document.getElementById(id);if(el)put(el,L[id])}};
  let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>requestAnimationFrame(apply))};
  addEventListener('resize',later);addEventListener('orientationchange',later);document.addEventListener('fullscreenchange',later);
@@ -19,12 +21,12 @@ const HUDL=(()=>{
  const css=`#hedit{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 40%,#1c2a33f0,#05080afa);touch-action:none;user-select:none}
 #hedit #hud{pointer-events:none;inset:0!important}#hedit #hud *{pointer-events:none!important;transition:none!important}
 #hedit .ed{outline:2px dashed #ffffff55;outline-offset:3px;border-radius:12px}#hedit .ed.sel{outline:2px solid #ff6a2b;outline-offset:3px}
-#hePanel{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 8px);translate:-50% 0;width:min(430px,92vw);background:#0b0e10f2;border:1px solid #ffffff26;border-radius:16px;padding:10px 12px;color:#fff;font-size:13px;z-index:2;box-shadow:0 8px 30px #000a}
+#hePanel{position:absolute;left:50%;top:calc(var(--st,0px) + 8px);translate:-50% 0;width:min(var(--w,1px)*430,92vw);max-height:92vh;overflow:auto;background:#0b0e10f2;border:1px solid #ffffff26;border-radius:16px;padding:calc(var(--w,1px)*10) calc(var(--w,1px)*12);color:#fff;font-size:calc(var(--w,1px)*13);z-index:2;box-shadow:0 8px 30px #000a}
 #hePanel h3{margin:0 0 2px;font-size:15px;font-stretch:90%}#hePanel p{margin:0 0 8px;opacity:.7;font-size:12px}
-#hePanel label{display:grid;grid-template-columns:78px 1fr 44px;align-items:center;gap:8px;margin:4px 0}#hePanel input{width:100%;accent-color:#ff6a2b}
-#hePanel .bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#hePanel button{flex:1;min-width:70px;padding:8px 6px;border-radius:10px;background:#ffffff18;font-weight:600}
+#hePanel label{display:grid;grid-template-columns:minmax(calc(var(--w,1px)*70),auto) 1fr calc(var(--w,1px)*46);align-items:center;gap:8px;margin:4px 0}#hePanel input{width:100%;accent-color:#ff6a2b}
+#hePanel .bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#hePanel button{flex:1 0 auto;min-width:0;min-height:calc(var(--w,1px)*36);padding:4px calc(var(--w,1px)*8);border-radius:10px;background:#ffffff18;font-weight:600}
 #hePanel button.go2{background:#ff6a2b;color:#111}#hePanel .nm{font-weight:700;color:#ffb08a}
-@media (orientation:portrait){#hePanel{top:auto;bottom:calc(env(safe-area-inset-bottom) + 300px)}}`;
+@media (orientation:portrait){#hePanel{top:auto;bottom:calc(var(--sb,0px) + var(--u,1px)*290)}}`;
  const open=()=>{if(ov)return;const s=document.createElement('style');s.textContent=css;
   ov=document.createElement('div');ov.id='hedit';ov.append(s);
   const src=document.getElementById('hud'),h=src.cloneNode(true);h.hidden=false;h.removeAttribute('hidden');
@@ -40,7 +42,7 @@ const HUDL=(()=>{
   // start every control from where it is now
   for(const id of IDS){const e=q(id);if(!e)continue;if(draft[id])put(e,draft[id]);const r=e.getBoundingClientRect();if(r.width<4||getComputedStyle(e).display==='none')continue;e.classList.add('ed');e.dataset.ed=id}
   const S=P.querySelector('#heS'),O=P.querySelector('#heO');
-  const cur=id=>{if(!draft[id]){const e=q(id),r=e.getBoundingClientRect(),sc=parseFloat(getComputedStyle(e).scale)||1;draft[id]={x:(r.left+r.width/2)/innerWidth,y:(r.top+r.height/2)/innerHeight,s:1,o:1};if(!(sc>0))draft[id].s=1}return draft[id]};
+  const cur=id=>{if(!draft[id]){const e=q(id),r=e.getBoundingClientRect(),sc=parseFloat(getComputedStyle(e).scale)||1;draft[id]={x:(r.left+r.width/2)/innerWidth,y:(r.top+r.height/2)/innerHeight,s:sc>0?sc:1,o:1}}return draft[id]};
   const pick=id=>{sel=id;h.querySelectorAll('.ed').forEach(e=>e.classList.toggle('sel',e.dataset.ed===id));const v=draft[id]||{s:1,o:1};
    P.querySelector('#heName').textContent=tr(NAME[id]||id);S.value=Math.round((v.s??1)*100);O.value=Math.round((v.o??1)*100);P.querySelector('#heSv').textContent=S.value+'%';P.querySelector('#heOv').textContent=O.value+'%'};
   S.oninput=()=>{if(!sel)return;const v=cur(sel);v.s=S.value/100;P.querySelector('#heSv').textContent=S.value+'%';put(q(sel),v)};
@@ -48,7 +50,7 @@ const HUDL=(()=>{
   P.querySelector('#heR').onclick=()=>{if(!sel)return;delete draft[sel];close(false);open()};
   P.querySelector('#heRA').onclick=()=>{draft={};all[ori()]={};store();close(false);open()};
   P.querySelector('#heC').onclick=()=>close(false);
-  P.querySelector('#heMv').onclick=()=>{const b=P.style.bottom;if(b){P.style.bottom='';P.style.top=''}else{P.style.top='auto';P.style.bottom='calc(env(safe-area-inset-bottom) + 8px)'}};
+  P.querySelector('#heMv').onclick=()=>{const b=P.style.bottom;if(b){P.style.bottom='';P.style.top=''}else{P.style.top='auto';P.style.bottom='calc(var(--sb,0px) + 8px)'}};
   P.querySelector('#heOk').onclick=()=>close(true);
   let drag=null;
   ov.addEventListener('pointerdown',e=>{if(P.contains(e.target))return;let hit=null,best=1e12;h.querySelectorAll('.ed').forEach(x=>{const q=x.getBoundingClientRect(),pad=10;if(e.clientX>=q.left-pad&&e.clientX<=q.right+pad&&e.clientY>=q.top-pad&&e.clientY<=q.bottom+pad&&q.width*q.height<best){best=q.width*q.height;hit=x}});if(!hit)return;

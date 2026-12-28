@@ -1,0 +1,8 @@
+import {chromium} from 'playwright';import fs from 'fs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--allow-file-access-from-files']});
+const c=await b.newContext({viewport:{width:844,height:390},deviceScaleFactor:2.5,hasTouch:true,isMobile:true});await c.addInitScript(()=>{localStorage.setItem('marine-circuit',JSON.stringify({pdone:1,driver:1,steer:'wheel',snd:0}))});const p=await c.newPage();p.on('console',m=>{if(/shader|program|WebGL/i.test(m.text())&&m.type()==='error')console.log('SHADER',m.text().slice(0,600))});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('file:///home/claude/race/index.html');await p.waitForFunction(()=>window.game,null,{timeout:60000});await p.waitForTimeout(3000);await p.evaluate(()=>game.stop());
+console.log('auto quality',await p.evaluate(()=>[game.opt.q,game.FX.s,document.getElementById('view').width,document.getElementById('view').height].join(' ')));
+let i=0;for(const o of [{q:0,mode:2,loc:'coast'},{q:1,mode:2,loc:'coast'},{q:1,mode:2,loc:'city'},{q:1,mode:0,loc:'coast'},{q:1,mode:2,loc:'snow'},{q:1,mode:2,loc:'desert'},{q:1,mode:2,loc:'village'},{q:2,mode:2,loc:'city',night:1,wet:1}]){
+await p.evaluate(o=>{Object.assign(game.opt,{hcam:1,way:0,arrest:0,night:0,wet:0},o);dispatchEvent(new Event('resize'));game.weather();game.begin();game.auto(1);for(let k=0;k<(o.n||70);k++)game.go(.05);game.FX.s=1;game.draw()},o);await p.screenshot({path:`ql${i++}.png`});console.log(JSON.stringify(o),await p.evaluate(()=>document.getElementById('view').width+'x'+document.getElementById('view').height))}
+await b.close();
