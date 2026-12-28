@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marine Circuit</title>
+<meta name="claude:search" content="A 3D car racing game. In the main mode the player sits in a 3D cockpit and weaves through endless highway traffic on a coast, desert or night city road, earning coins to upgrade any of nine cars. There is also a police chase mode, a stunt arena with ramps, day and night driving with headlights, and horns. In circuit mode the player races five rivals around a seaside hill circuit in dry or rainy weather, with nitro boost, drifting, wheelies and 360 spins, or drives freely. Steering is by tilting the phone, turning an on-screen wheel, sliding a thumb, touch buttons or a keyboard, with adjustable sensitivity. Also known as a racing simulator or arcade racer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Race view"></canvas>
+
+<div id="cut" hidden><p id="cutT"></p><button id="cutSkip">Skip</button></div>
+<div id="hud" hidden>
+ <svg id="crack" viewBox="0 0 800 400" preserveAspectRatio="none" hidden><path id="crk"/></svg>
+ <div id="dmg" aria-label="Car damage"><svg viewBox="0 0 60 104"><path id="d-front" d="M12 26Q13 3 30 3T48 26L42 31H18Z"/><path id="d-rear" d="M12 80Q13 101 30 101T48 80L42 74H18Z"/><path id="d-left" d="M10 29 17 34V71L10 77Q7 53 10 29Z"/><path id="d-right" d="M50 29 43 34V71L50 77Q53 53 50 29Z"/><rect id="d-core" x="20" y="35" width="20" height="35" rx="5"/></svg><b id="d-pc">0%</b><div id="feed" role="log"></div></div>
+ <div id="tiltbar"><i></i></div>
+ <div id="pos"></div><div id="laps"></div>
+ <div id="top">
+  <button id="bLt" data-on="0" aria-label="Headlights"><svg class="i" viewBox="0 0 24 24"><path d="M10 5c-5 0-7 3-7 7s2 7 7 7c1.500-4 1.500-10 0-14zM15 7h6M15 12h6M15 17h6"/></svg></button>
+  <button id="bCam" aria-label="Change camera"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 11l7-4v10l-7-4"/></svg></button>
+  <button id="bReset" aria-label="Put car back on track"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 3v5h5"/></svg></button>
+  <button id="bPause" aria-label="Pause"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+ </div>
+ <button id="v3" aria-label="Live 3D map, tap to enlarge" hidden></button>
+ <canvas id="map" width="224" height="224" aria-hidden="true"></canvas>
+ <div id="lights" hidden><i></i><i></i><i></i></div>
+ <div id="heat" hidden><div id="hSt"><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7.500.6-5.700 4.900 1.800 7.300L12 17.900 5.400 21.800l1.800-7.300L1.500 9.600 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7.500.6-5.700 4.900 1.800 7.300L12 17.900 5.400 21.800l1.800-7.300L1.500 9.600 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7.500.6-5.700 4.900 1.800 7.300L12 17.900 5.400 21.800l1.800-7.300L1.500 9.600 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7.500.6-5.700 4.900 1.800 7.300L12 17.900 5.400 21.800l1.800-7.300L1.500 9.600 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7.500.6-5.700 4.900 1.800 7.300L12 17.900 5.400 21.800l1.800-7.300L1.500 9.600 9 9z"/></svg></div><div id="hBust"><i></i></div></div>
+ <div id="tag"></div><div id="msg" role="status"></div>
+ <div id="dial"><svg viewBox="0 0 156 124"><path class="bk" d="M21.7 110.500A65 65 0 1 1 134.300 110.500"/><path id="aR" pathLength="100" d="M21.700 110.500A65 65 0 1 1 134.300 110.500"/><path class="bk bn" d="M31.200 105A54 54 0 1 1 124.800 105"/><path id="aN" pathLength="100" d="M31.200 105A54 54 0 1 1 124.800 105"/></svg><div id="kmh">0</div><div id="gear"></div></div>
+ <div id="pads">
+  <div id="wheel" role="slider" aria-label="Steering wheel"><svg viewBox="0 0 200 200"><g fill="none"><circle cx="100" cy="100" r="82" stroke="#11181a" stroke-width="24"/><circle cx="100" cy="100" r="91" stroke="#ffffff40" stroke-width="2"/><path d="M42 42A82 82 0 0 0 24 68M158 42A82 82 0 0 1 176 68" stroke="#39464a" stroke-width="22"/><path d="M90 18h20" stroke="#ff4a2e" stroke-width="24"/></g><path d="M26 92h50l10-12h28l10 12h50v18h-46l-14 22v44H86v-44l-14-22H26z" fill="#1d282b"/><circle cx="100" cy="104" r="20" fill="#0b1214" stroke="#5a6a6e" stroke-width="2"/><circle cx="52" cy="101" r="6" fill="#ff4a2e"/><circle cx="148" cy="101" r="6" fill="#5fe0ff"/></svg></div>
+  <div id="slide" role="slider" aria-label="Steering"><div><i></i></div></div>
+  <div class="pad" id="bL" role="button" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></div>
+  <div class="pad" id="bR" role="button" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="m8 4 10 8-10 8z"/></svg></div>
+  <div class="pad" id="bHn" role="button" aria-label="Horn"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l5 5V5L6 10zM14.500 8.500a5 5 0 0 1 0 7M17 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+  <div class="pad" id="bW" role="button">Wheelie</div>
+  <div class="pad" id="bH" role="button">Drift</div>
+  <div class="pad" id="bB" role="button"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.500 9h-13zM8 9.500v4M12 9.500v4M16 9.500v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Brake</div>
+  <div class="pad" id="bN" role="button" aria-label="Nitro boost"><svg viewBox="0 0 24 24"><path d="M13 2c1 4-5 6-5 11a5 5 0 0 0 10 0c0-3-2-4-2-6-1 1-2 2-2 3-1-2 0-5-1-8zm-1 19a3 3 0 0 1-2-5c1 1 2 0 2-2 2 1 3 3 3 4a3 3 0 0 1-3 3z"/></svg><span>Nitro</span></div>
+  <div class="pad" id="bG" role="button"><svg viewBox="0 0 24 24"><path d="M8 3h7l2 17H7zM10 7h4M10 11h4.500M9.500 15H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Gas</div>
+ </div>
+</div>
+
+<div id="garage"><div id="brand">Marine Circuit</div>
+ <button id="fs" aria-label="Full screen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+ <button class="arr" id="prev" aria-label="Previous car"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+ <button class="arr" id="next" aria-label="Next car"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+<section class="sheet" id="menu">
+ <div class="tabs" role="tablist"><button role="tab" data-t="car">Car</button><button role="tab" data-t="race">Race</button><button role="tab" data-t="ctl">Controls</button><button role="tab" data-t="dsp">Display</button><span class="coin"><i></i><b id="coins">0</b></span></div>
+ <div class="pane" id="p-car"><div class="hd"><h2 id="cn">Loading</h2><span id="cc"></span></div><p id="cd"></p><div class="stat" id="cs"></div><div class="sw" data-k="col"></div><div id="ups"></div></div>
+ <div class="pane" id="p-race" hidden>
+  <div class="row"><span>Mode</span><div class="seg many" data-k="mode"><button data-v="2">Highway</button><button data-v="3">Police</button><button data-v="4">Arena</button><button data-v="0">Circuit</button><button data-v="1">Free</button></div></div>
+  <div class="row" data-m="23"><span>Location</span><div class="seg many" data-k="loc"><button data-v="coast">Coast</button><button data-v="village">Village</button><button data-v="city">City</button><button data-v="desert">Desert</button><button data-v="snow">Snow</button></div></div>
+  <div class="row"><span>Time</span><div class="seg" data-k="night"><button data-v="0">Day</button><button data-v="1">Night</button></div></div>
+  <div class="row" data-m="23"><span>Traffic</span><div class="seg" data-k="way"><button data-v="0">One way</button><button data-v="1">Two way</button></div></div>
+  <div class="row" data-m="014"><span>Weather</span><div class="seg" data-k="wet"><button data-v="0">Dry</button><button data-v="1">Rain</button></div></div>
+  <div class="row" data-m="0"><span>Rivals</span><div class="seg" data-k="diff"><button data-v="0">Easy</button><button data-v="1">Medium</button><button data-v="2">Hard</button></div></div>
+  <div class="row" data-m="0"><span>Laps</span><div class="seg" data-k="laps"><button data-v="2">2</button><button data-v="3">3</button><button data-v="5">5</button></div></div>
+  <p id="best"></p></div>
+ <div class="pane" id="p-ctl" hidden></div>
+ <div class="pane" id="p-dsp" hidden></div>
+ <button class="go" id="start" disabled>Loading…</button>
+</section>
+<section class="sheet" id="pause" hidden>
+ <h1>Paused</h1><button class="go" id="resume">Resume</button><div class="two"><button class="alt" data-photo="3840">4K photo</button><button class="alt" data-photo="7680">8K photo</button></div><div class="rep" id="rep2"></div><div class="pane" id="p-ctl2"></div>
+ <button class="alt" data-act="restart">Restart race</button><button class="alt" data-act="menu">Back to garage</button>
+</section>
+<section class="sheet" id="done" hidden>
+ <h1 id="dT"></h1><p id="dS"></p><div class="rep" id="rep"></div><ol id="res"></ol>
+ <div class="bot"><button class="go" data-act="restart">Race again</button><button class="alt" data-act="menu">Garage</button></div>
+</section>
+<template id="ctl">
+ <div class="row"><span>Steering</span><div class="seg" data-k="steer"><button data-v="tilt">Tilt</button><button data-v="wheel">Wheel</button><button data-v="slide">Slide</button><button data-v="btn">Buttons</button></div></div>
+ <div class="row"><span>Sensitivity</span><label class="sens"><input type="range" min="1" max="10" step="1" aria-label="Steering sensitivity"><output></output></label></div>
+ <div class="live"><i></i></div><p class="note"></p>
+ <div class="row"><span>Gas</span><div class="seg" data-k="auto"><button data-v="1">Automatic</button><button data-v="0">Manual</button></div></div>
+ <div class="row"><span>Police arrest on crash</span><div class="seg" data-k="arrest"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+<div class="row"><span>Police country</span><div class="seg many" data-k="country"><button data-v="in">India</button><button data-v="us">USA</button><button data-v="uk">UK</button><button data-v="ae">UAE</button></div></div>
+<div class="row"><span>Police officer</span><div class="seg" data-k="officer"><button data-v="0">Mix</button><button data-v="1">Male</button><button data-v="2">Female</button></div></div>
+<div class="row"><span>Driver</span><div class="seg" data-k="driver"><button data-v="0">Mix</button><button data-v="1">Male</button><button data-v="2">Female</button></div></div>
+<div class="row"><span>Race line</span><div class="seg" data-k="line"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ <div class="row"><span>Horn</span><div class="seg" data-k="horn"><button data-v="0">Own</button><button data-v="1">Sport</button><button data-v="2">Air</button><button data-v="3">Tune</button></div></div>
+ <div class="row"><span>Sound</span><div class="seg" data-k="snd"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+</template>
+<template id="dsp">
+ <div class="row"><span>Graphics</span><div class="seg" data-k="q"><button data-v="0">Fast</button><button data-v="1">High</button><button data-v="2">Ultra</button></div></div>
+ <div class="row"><span>Resolution</span><div class="seg many" data-k="res"><button data-v="0">Auto</button><button data-v="720">HD</button><button data-v="1080">Full HD</button><button data-v="1440">2K</button><button data-v="2160">4K</button><button data-v="4320" data-pc>8K</button></div></div>
+ <div class="row"><span>Colours</span><div class="seg" data-k="amo"><button data-v="1">AMOLED</button><button data-v="0">Natural</button></div></div>
+ <div class="row"><span>Frame rate</span><div class="seg" data-k="fps"><button data-v="0">60</button><button data-v="1">Up to 120</button></div></div>
+ <div class="row"><span>Button size</span><div class="seg" data-k="pad"><button data-v="0">Small</button><button data-v="1">Medium</button><button data-v="2">Large</button></div></div>
+ <div class="row"><span>3D map</span><div class="seg" data-k="map3"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ <div class="row"><span>Frame meter</span><div class="seg" data-k="meter"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ <p class="res-note">Auto matches your screen and stays smooth. 4K and 8K need a strong graphics card.</p>
+</template>
+<div id="fps" hidden></div>
+<p id="credit">Aurora One is based on "Car Concept" by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0, changed</p>
+<div id="toast" role="status" hidden></div>
+
+
+<script src="three.min.js"></script>
+<script src="sounds.js"></script>
+<script src="car-model.js"></script>
+<script src="textures.js"></script>
+<script src="people.js"></script>
+<script src="vehicles.js"></script>
+<script src="real-sounds.js"></script>
+<script src="voices-in.js"></script>
+<script src="voices-us.js"></script>
+<script src="voices-uk.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
