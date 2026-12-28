@@ -5,6 +5,7 @@
 const I18N=(()=>{
 const E={
 'Police car wrecked!':['पुलिस की गाड़ी टूट गई!','পুলিশের গাড়ি ভেঙে গেছে!'],'Another unit is coming':['दूसरी पुलिस गाड़ी आ रही है','আরেকটা পুলিশের গাড়ি আসছে'],'You got away, +150 coins':['आप बच निकले, +150 सिक्के','আপনি পালিয়ে গেছেন, +150 কয়েন'],
+'Slide':['स्लाइड','স্লাইড'],'Damage':['नुकसान','ক্ষতি'],'Police stars':['पुलिस स्टार','পুলিশ স্টার'],
 'Maps':['मैप','ম্যাপ'],
 /*E3*/"Cars":["कारें", "গাড়ি"],"Everyday":["रोज़मर्रा", "রোজকার"],"Heavy":["भारी", "ভারী"],"Hand brake":["हैंड ब्रेक", "হ্যান্ড ব্রেক"],"Vehicle type":["वाहन का प्रकार", "গাড়ির ধরন"],"City bus":["सिटी बस", "সিটি বাস"],"Decorated truck":["सजा हुआ ट्रक", "সাজানো ট্রাক"],"Family SUV":["फ़ैमिली SUV", "ফ্যামিলি SUV"],"City sedan":["सिटी सेडान", "সিটি সেডান"],"Small electric car":["छोटी इलेक्ट्रिक कार", "ছোট ইলেকট্রিক গাড়ি"],"Three wheels, a handlebar and a very small engine. Slips through any gap.":["तीन पहिए, हैंडल और छोटा सा इंजन। हर संकरी जगह से निकल जाता है।", "তিন চাকা, হ্যান্ডেল আর ছোট্ট ইঞ্জিন। যেকোনো ফাঁক গলে বেরিয়ে যায়।"],"Eleven tonnes of diesel. Slow to start and slow to stop, but traffic bounces off.":["ग्यारह टन की डीज़ल बस। देर से चलती और देर से रुकती है, पर टक्कर में दूसरे ही हटते हैं।", "এগারো টনের ডিজেল বাস। চলতে আর থামতে সময় লাগে, তবে ধাক্কায় অন্যরাই ছিটকে যায়।"],"A painted highway truck with a big wheel, big horns and a lot of weight.":["रंग-बिरंगा हाईवे ट्रक: बड़ा स्टीयरिंग, बड़े हॉर्न और भारी वज़न।", "রঙিন হাইওয়ে ট্রাক: বড় স্টিয়ারিং, বড় হর্ন আর অনেক ওজন।"],"High seat, strong diesel and four driven wheels. Leans in fast bends.":["ऊँची सीट, दमदार डीज़ल और चारों पहियों की ताकत। तेज़ मोड़ पर झुकती है।", "উঁচু সিট, শক্তিশালী ডিজেল আর চার চাকার টান। দ্রুত বাঁকে হেলে পড়ে।"],"The sensible family four-door. Light, honest and easy to drive.":["परिवार के लिए चार दरवाज़ों वाली सीधी-सादी कार। हल्की और चलाने में आसान।", "পরিবারের জন্য চার দরজার সহজ গাড়ি। হালকা আর চালানো সোজা।"],"Small, nippy and cheap to run. Best in tight traffic.":["छोटी, फुर्तीली और किफ़ायती। भीड़ भरे ट्रैफ़िक में सबसे अच्छी।", "ছোট, চটপটে আর সাশ্রয়ী। ভিড়ের রাস্তায় সবচেয়ে ভালো।"],"Quiet, smooth and quick away from the lights. One gear.":["शांत, नरम और सिग्नल से तेज़ निकलने वाली। एक ही गियर।", "নিঃশব্দ, মসৃণ আর সিগন্যাল থেকে দ্রুত ছোটে। একটাই গিয়ার।"],
 /*E2*/'Dubai':['दुबई','দুবাই'],'London':['लंदन','লন্ডন'],'New York':['न्यूयॉर्क','নিউ ইয়র্ক'],
@@ -178,8 +179,8 @@ return {set,tr,get lang(){return lang}}})();
 
 /* ---------- custom HUD layout: move, resize and fade every control, saved per orientation ---------- */
 const HUDL=(()=>{
- const IDS=['wheel','bL','bR','bG','bB','bN','bH','bW','bHn','dial','v3','top','tiltbar','pos','laps'];
- const NAME={wheel:'Steering wheel',bL:'Left',bR:'Right',bG:'Gas',bB:'Brake',bN:'Nitro',bH:'Handbrake',bW:'Horn',bHn:'Horn',dial:'Speedometer',v3:'Map',top:'Top buttons',tiltbar:'Tilt bar',pos:'Score',laps:'Stats'};
+ const IDS=['wheel','slide','bL','bR','bG','bB','bN','bH','bW','bHn','dial','v3','map','top','tiltbar','pos','laps','dmg','heat'];
+ const NAME={wheel:'Steering wheel',bL:'Left',bR:'Right',bG:'Gas',bB:'Brake',bN:'Nitro',bH:'Handbrake',bW:'Horn',bHn:'Horn',dial:'Speedometer',v3:'Map',top:'Top buttons',tiltbar:'Tilt bar',pos:'Score',laps:'Stats',slide:'Slide',map:'Map',dmg:'Damage',heat:'Police stars'};
  const KEY='mc-hud';let all={};try{all=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){all={}}
  const ori=()=>innerWidth>=innerHeight?'L':'P';
  const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}};
@@ -194,49 +195,71 @@ const HUDL=(()=>{
  const apply=()=>{const L=all[ori()]||{};for(const id of IDS){const el=document.getElementById(id);if(el)put(el,L[id])}};
  let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>requestAnimationFrame(apply))};
  addEventListener('resize',later);addEventListener('orientationchange',later);document.addEventListener('fullscreenchange',later);
- // ---- the editor
- let ov=null,sel=null,draft=null;
- const css=`#hedit{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 40%,#1c2a33f0,#05080afa);touch-action:none;user-select:none}
-#hedit #hud{pointer-events:none;inset:0!important}#hedit #hud *{pointer-events:none!important;transition:none!important}
-#hedit .ed{outline:2px dashed #ffffff55;outline-offset:3px;border-radius:12px}#hedit .ed.sel{outline:2px solid #ff6a2b;outline-offset:3px}
-#hePanel{position:absolute;left:50%;top:calc(var(--st,0px) + 8px);translate:-50% 0;width:min(var(--w,1px)*430,92vw);max-height:92vh;overflow:auto;background:#0b0e10f2;border:1px solid #ffffff26;border-radius:16px;padding:calc(var(--w,1px)*10) calc(var(--w,1px)*12);color:#fff;font-size:calc(var(--w,1px)*13);z-index:2;box-shadow:0 8px 30px #000a}
-#hePanel h3{margin:0 0 2px;font-size:15px;font-stretch:90%}#hePanel p{margin:0 0 8px;opacity:.7;font-size:12px}
-#hePanel label{display:grid;grid-template-columns:minmax(calc(var(--w,1px)*70),auto) 1fr calc(var(--w,1px)*46);align-items:center;gap:8px;margin:4px 0}#hePanel input{width:100%;accent-color:#ff6a2b}
-#hePanel .bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#hePanel button{flex:1 0 auto;min-width:0;min-height:calc(var(--w,1px)*36);padding:4px calc(var(--w,1px)*8);border-radius:10px;background:#ffffff18;font-weight:600}
-#hePanel button.go2{background:#ff6a2b;color:#111}#hePanel .nm{font-weight:700;color:#ffb08a}
-@media (orientation:portrait){#hePanel{top:auto;bottom:calc(var(--sb,0px) + var(--u,1px)*290)}}`;
- const open=()=>{if(ov)return;const s=document.createElement('style');s.textContent=css;
-  ov=document.createElement('div');ov.id='hedit';ov.append(s);
-  const src=document.getElementById('hud'),h=src.cloneNode(true);h.hidden=false;h.removeAttribute('hidden');
-  h.querySelectorAll('[hidden]').forEach(e=>{if(IDS.includes(e.id))e.hidden=false});ov.append(h);
-  const P=document.createElement('div');P.id='hePanel';P.innerHTML=`<h3>${tr('Customize HUD')}<button id="heMv" type="button" style="float:right;flex:none;min-width:0;padding:2px 10px;margin:-2px 0 0" aria-label="Move panel">⇅</button></h3><p>${tr('Drag a control to move it. Tap one to change its size.')}</p>
-<div class="nm" id="heName">${tr('Pick a control')}</div>
-<label>${tr('Size')}<input id="heS" type="range" min="50" max="170" value="100"><b id="heSv">100%</b></label>
-<label>${tr('Opacity')}<input id="heO" type="range" min="20" max="100" value="100"><b id="heOv">100%</b></label>
-<div class="bt"><button id="heR">${tr('Reset')}</button><button id="heRA">${tr('Reset all')}</button><button id="heC">${tr('Cancel')}</button><button class="go2" id="heOk">${tr('Save')}</button></div>`;
-  ov.append(P);document.body.append(ov);
-  draft=JSON.parse(JSON.stringify(all[ori()]||{}));
-  const q=id=>h.querySelector('#'+id);
-  // start every control from where it is now
-  for(const id of IDS){const e=q(id);if(!e)continue;if(draft[id])put(e,draft[id]);const r=e.getBoundingClientRect();if(r.width<4||getComputedStyle(e).display==='none')continue;e.classList.add('ed');e.dataset.ed=id}
-  const S=P.querySelector('#heS'),O=P.querySelector('#heO');
-  const cur=id=>{if(!draft[id]){const e=q(id),r=e.getBoundingClientRect(),sc=parseFloat(getComputedStyle(e).scale)||1;draft[id]={x:(r.left+r.width/2)/innerWidth,y:(r.top+r.height/2)/innerHeight,s:sc>0?sc:1,o:1}}return draft[id]};
-  const pick=id=>{sel=id;h.querySelectorAll('.ed').forEach(e=>e.classList.toggle('sel',e.dataset.ed===id));const v=draft[id]||{s:1,o:1};
-   P.querySelector('#heName').textContent=tr(NAME[id]||id);S.value=Math.round((v.s??1)*100);O.value=Math.round((v.o??1)*100);P.querySelector('#heSv').textContent=S.value+'%';P.querySelector('#heOv').textContent=O.value+'%'};
-  S.oninput=()=>{if(!sel)return;const v=cur(sel);v.s=S.value/100;P.querySelector('#heSv').textContent=S.value+'%';put(q(sel),v)};
-  O.oninput=()=>{if(!sel)return;const v=cur(sel);v.o=O.value/100;P.querySelector('#heOv').textContent=O.value+'%';put(q(sel),v)};
-  P.querySelector('#heR').onclick=()=>{if(!sel)return;delete draft[sel];close(false);open()};
-  P.querySelector('#heRA').onclick=()=>{draft={};all[ori()]={};store();close(false);open()};
-  P.querySelector('#heC').onclick=()=>close(false);
-  P.querySelector('#heMv').onclick=()=>{const b=P.style.bottom;if(b){P.style.bottom='';P.style.top=''}else{P.style.top='auto';P.style.bottom='calc(var(--sb,0px) + 8px)'}};
-  P.querySelector('#heOk').onclick=()=>close(true);
-  let drag=null;
-  ov.addEventListener('pointerdown',e=>{if(P.contains(e.target))return;let hit=null,best=1e12;h.querySelectorAll('.ed').forEach(x=>{const q=x.getBoundingClientRect(),pad=10;if(e.clientX>=q.left-pad&&e.clientX<=q.right+pad&&e.clientY>=q.top-pad&&e.clientY<=q.bottom+pad&&q.width*q.height<best){best=q.width*q.height;hit=x}});if(!hit)return;
-   const id=hit.dataset.ed;pick(id);const v=cur(id);drag={id,dx:e.clientX-v.x*innerWidth,dy:e.clientY-v.y*innerHeight,pid:e.pointerId};ov.setPointerCapture(e.pointerId);e.preventDefault()});
-  ov.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pid)return;const v=draft[drag.id];v.x=Math.min(.98,Math.max(.02,(e.clientX-drag.dx)/innerWidth));v.y=Math.min(.98,Math.max(.02,(e.clientY-drag.dy)/innerHeight));put(q(drag.id),v)});
-  const up=e=>{if(drag&&e.pointerId===drag.pid)drag=null};ov.addEventListener('pointerup',up);ov.addEventListener('pointercancel',up);
+ // ---- the editor: the whole screen as it looks while driving, with a small bar in the empty middle
+ let ov=null,sel=null,draft=null,ds=null,was='';
+ const css=`#hedit{position:fixed;inset:0;z-index:60;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;background:#0d1216}
+#hedit>img{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(3px) brightness(.72)}#hedit.helive{background:#0004}
+#hedit #hud{pointer-events:none;z-index:1}#hedit #hud *{pointer-events:none!important;transition:none!important;animation:none!important}
+#hedit .ed{outline:1.5px dashed #ffffffa0;outline-offset:2px}#hedit .ed.sel{outline:2.5px solid #ff6a2b;outline-offset:3px}
+#hedit #v3{background:linear-gradient(#5b7d9c 0 38%,#3b434a 38%);overflow:hidden}#hedit #v3::before{content:'';position:absolute;left:50%;top:38%;bottom:0;width:4%;translate:-50% 0;background:repeating-linear-gradient(#fff 0 12%,#0000 12% 26%)}
+#hedit #map{background:#0a0c0e90;border-radius:14px}
+#heH{position:absolute;z-index:3;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;touch-action:none}#heH i{width:22px;height:22px;border-radius:50%;background:#ff6a2b;border:3px solid #fff;box-shadow:0 1px 6px #000a}
+#hePanel{position:absolute;left:50%;top:calc(var(--st,0px) + var(--u,1px)*112);translate:-50% 0;width:min(var(--u,1px)*372,94vw);box-sizing:border-box;background:#0b0e10e8;border:1px solid #ffffff30;border-radius:14px;padding:6px 10px 8px;color:#fff;font-size:13px;z-index:4;touch-action:none}
+#hePanel .hd1{display:flex;align-items:center;gap:8px;min-height:34px}#hePanel .nm{flex:1;font-weight:700;font-size:15px;color:#ffb08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:move}#hePanel .nm::before{content:'☰';margin-right:8px;color:#fff9;font-weight:400}
+#hePanel label{display:grid;grid-template-columns:62px 34px 1fr 34px 44px;align-items:center;gap:6px;margin:3px 0}#hePanel label b{text-align:right;font-variant-numeric:tabular-nums}
+#hePanel input{width:100%;min-width:0;margin:0;height:28px;accent-color:#ff6a2b}
+#hePanel button{min-height:32px;min-width:0;padding:3px 10px;border-radius:9px;background:#ffffff20;color:#fff;font-weight:600;font-size:13px;line-height:1.1}#hePanel label button{padding:0;font-size:19px}
+#hePanel button.go2{background:#ff6a2b;color:#140700}#hePanel .bt{display:flex;gap:6px;margin-top:5px}#hePanel .bt button{flex:1 1 auto}
+@media (orientation:portrait){#hePanel{top:44%}#hePanel button{min-height:38px}}`;
+ const MODES=['wheel','btn','slide','tilt'],MN={wheel:'Wheel',btn:'Buttons',slide:'Slide',tilt:'Tilt'};
+ const open=(keep,view)=>{if(ov)return;const B=document.body.dataset,live=B.hw!==undefined||!document.getElementById('hud').hidden;
+  if(!ds)ds={hw:B.hw,steer:B.steer,cock:B.cock,auto:B.auto};was=ori();
+  // same rules as on the road: highway layout, chosen steering, outside camera
+  if([2,3].includes(opt.mode))B.hw='1';else delete B.hw;B.cock='0';B.steer=view||B.steer||opt.steer;if(view)B.auto='0';
+  const s=document.createElement('style');s.textContent=css;ov=document.createElement('div');ov.id='hedit';ov.append(s);
+  if(live)ov.classList.add('helive');else{const k=opt.mode===4?'arena':opt.mode<2?'circuit':opt.loc,im=document.querySelector(`#maps [data-l="${k}"] img`);if(im){const g=im.cloneNode();ov.append(g)}}
+  const src=document.getElementById('hud'),h=src.cloneNode(true);h.hidden=false;h.querySelectorAll('#crack,#tag,#msg,#lights,#feed').forEach(e=>e.remove());
+  h.querySelectorAll('[hidden]').forEach(e=>{if(IDS.includes(e.id)&&(e.id!=='heat'||opt.mode===3))e.removeAttribute('hidden')});ov.append(h);const q=id=>h.querySelector('#'+id);
+  if(!q('pos').textContent.trim())q('pos').textContent=opt.mode>1?'1250':'P1';if(!q('laps').textContent.trim())q('laps').innerHTML=opt.mode>1?`<div>${tr('Distance')} 1.20 km</div><div></div><div>${tr('Coins')} 24</div>`:'<div>1/3</div>';
+  if(q('kmh').textContent==='0'){q('kmh').textContent='120';q('gear').textContent='km/h 4'}
+  document.body.append(ov);const base=keep||all[ori()]||{};draft=JSON.parse(JSON.stringify(base));
+  const P=document.createElement('div');P.id='hePanel';P.innerHTML=`<div class="hd1"><span class="nm" id="heName">${tr('Pick a control')}</span><button type="button" id="heC">${tr('Cancel')}</button><button type="button" class="go2" id="heOk">${tr('Save')}</button></div>
+<label>${tr('Size')}<button type="button" data-d="s-">−</button><input id="heS" type="range" min="40" max="220" value="100"><button type="button" data-d="s+">+</button><b id="heSv">100%</b></label>
+<label>${tr('Opacity')}<button type="button" data-d="o-">−</button><input id="heO" type="range" min="15" max="100" value="100"><button type="button" data-d="o+">+</button><b id="heOv">100%</b></label>
+<div class="bt"><button type="button" id="heR">${tr('Reset')}</button><button type="button" id="heRA">${tr('Reset all')}</button><button type="button" id="heV">${tr(MN[B.steer]||'Wheel')} ⟳</button></div>`;
+  const H=document.createElement('div');H.id='heH';H.innerHTML='<i></i>';H.hidden=true;ov.append(P,H);
+  const seen=id=>{const e=q(id);if(!e||getComputedStyle(e).display==='none')return null;const r=e.getBoundingClientRect();return r.width<4||r.height<4?null:e};
+  for(const id of IDS){const e=q(id);if(!e)continue;put(e,draft[id]);if(seen(id)){e.classList.add('ed');e.dataset.ed=id}}
+  const $p=s=>P.querySelector(s),S=$p('#heS'),O=$p('#heO');
+  const cur=id=>{if(!draft[id]){const r=q(id).getBoundingClientRect(),cs=getComputedStyle(q(id)),sc=parseFloat(cs.scale)||1;draft[id]={x:(r.left+r.width/2)/innerWidth,y:(r.top+r.height/2)/innerHeight,s:sc,o:+cs.opacity||1}}return draft[id]};
+  const val=id=>draft[id]||{s:parseFloat(getComputedStyle(q(id)).scale)||1,o:+getComputedStyle(q(id)).opacity||1};
+  const show=()=>{if(!sel){H.hidden=true;return}const v=val(sel),r=q(sel).getBoundingClientRect();S.value=Math.round(v.s*100);O.value=Math.round(v.o*100);$p('#heSv').textContent=Math.round(v.s*100)+'%';$p('#heOv').textContent=Math.round(v.o*100)+'%';H.hidden=false;H.style.left=Math.min(innerWidth-12,r.right+3)+'px';H.style.top=Math.min(innerHeight-12,r.bottom+3)+'px'};
+  const pick=id=>{sel=id;h.querySelectorAll('.ed').forEach(e=>e.classList.toggle('sel',e.dataset.ed===id));$p('#heName').textContent=tr(NAME[id]||id);show()};
+  const size=s=>{if(!sel)return;const v=cur(sel);v.s=Math.min(2.2,Math.max(.4,s));put(q(sel),v);show()},fade=o=>{if(!sel)return;const v=cur(sel);v.o=Math.min(1,Math.max(.15,o));put(q(sel),v);show()};
+  S.oninput=()=>size(S.value/100);O.oninput=()=>fade(O.value/100);
+  P.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(!sel)return;const v=val(sel),d=b.dataset.d,k=d[1]==='+'?.05:-.05;d[0]==='s'?size(Math.round((v.s+k)*20)/20):fade(Math.round((v.o+k)*20)/20)});
+  $p('#heR').onclick=()=>{if(!sel)return;delete draft[sel];put(q(sel),null);show()};
+  $p('#heRA').onclick=()=>{draft={};for(const id of IDS){const e=q(id);if(e)put(e,null)}show()};
+  $p('#heC').onclick=()=>close(false);$p('#heOk').onclick=()=>close(true);
+  // see and arrange the controls of the other steering types too
+  $p('#heV').onclick=()=>{const d=draft,n=MODES[(MODES.indexOf(B.steer)+1)%4];shut();open(d,n)};
+  const pts=new Map();let drag=null,pin=null,bar=null;const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+  ov.addEventListener('pointerdown',e=>{if(e.target.closest('#heName')){const r=P.getBoundingClientRect();bar={id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top};ov.setPointerCapture(e.pointerId);return}if(P.contains(e.target))return;
+   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});ov.setPointerCapture(e.pointerId);e.preventDefault();
+   if(pts.size===2&&sel){drag=null;pin={d:dist(),s:cur(sel).s};return}
+   if(H.contains(e.target)&&sel){const v=cur(sel),cx=v.x*innerWidth,cy=v.y*innerHeight;drag={size:1,pid:e.pointerId,cx,cy,d:Math.max(12,Math.hypot(e.clientX-cx,e.clientY-cy)),s:v.s};return}
+   let hit=null,best=1e12;h.querySelectorAll('.ed').forEach(x=>{const b=x.getBoundingClientRect(),pad=10;if(e.clientX>=b.left-pad&&e.clientX<=b.right+pad&&e.clientY>=b.top-pad&&e.clientY<=b.bottom+pad&&b.width*b.height<best){best=b.width*b.height;hit=x}});if(!hit)return;
+   const id=hit.dataset.ed;pick(id);const r=hit.getBoundingClientRect();drag={pid:e.pointerId,id,dx:e.clientX-r.left-r.width/2,dy:e.clientY-r.top-r.height/2,x:e.clientX,y:e.clientY,on:0}});
+  ov.addEventListener('pointermove',e=>{if(bar&&e.pointerId===bar.id){const w=P.offsetWidth,g=P.offsetHeight;P.style.translate='none';P.style.left=Math.min(innerWidth-w,Math.max(0,e.clientX-bar.x))+'px';P.style.top=Math.min(innerHeight-g,Math.max(0,e.clientY-bar.y))+'px';return}
+   if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pin&&pts.size===2){size(pin.s*dist()/Math.max(20,pin.d));return}
+   if(!drag||e.pointerId!==drag.pid)return;if(drag.size){size(drag.s*Math.hypot(e.clientX-drag.cx,e.clientY-drag.cy)/drag.d);return}
+   if(!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4)return;drag.on=1;const v=cur(drag.id),el=q(drag.id);v.x=(e.clientX-drag.dx)/innerWidth;v.y=(e.clientY-drag.dy)/innerHeight;put(el,v);const r=el.getBoundingClientRect();v.x=(r.left+r.width/2)/innerWidth;v.y=(r.top+r.height/2)/innerHeight;show()});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pin=null;if(drag&&e.pointerId===drag.pid)drag=null;if(bar&&e.pointerId===bar.id)bar=null};ov.addEventListener('pointerup',up);ov.addEventListener('pointercancel',up);
   const first=IDS.find(id=>q(id)?.dataset.ed);if(first)pick(first)};
- const close=save=>{if(!ov)return;if(save){all[ori()]=draft;store();apply();try{toast(tr('Layout saved'))}catch(e){}}ov.remove();ov=null;sel=null;draft=null};
+ const shut=()=>{ov?.remove();ov=null;sel=null};
+ const close=save=>{if(!ov)return;if(save){all[was]=draft;store()}shut();draft=null;const B=document.body.dataset;for(const k in ds)if(ds[k]===undefined)delete B[k];else B[k]=ds[k];ds=null;apply();if(save)try{toast(tr('Layout saved'))}catch(e){}};
+ // turning the phone while arranging: keep the work and open the other layout
+ addEventListener('resize',()=>{if(ov&&ori()!==was){all[was]=draft;store();const v=document.body.dataset.steer;shut();open(null,ds&&v!==ds.steer?v:undefined)}});
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hudedit]');if(!b)return;if(b.dataset.hudedit==='reset'){all[ori()]={};store();apply();try{toast(tr('Layout reset'))}catch(x){}}else open()});
  new MutationObserver(later).observe(document.getElementById('hud')||document.body,{attributes:true});document.addEventListener('DOMContentLoaded',later);
  return {apply,open,close,get layout(){return all}}})();window.HUDL=HUDL;
@@ -971,7 +994,37 @@ const PCM=(()=>{const D=window.PCAR;if(!D)return null;const memo={},un=(b,A2)=>{
  const wheelOf=(c,l)=>{const mk=(w,r)=>{const col=c.rim?new T.Color(c.rim):null;if(c.wt==='aero'||c.wt==='mud')return [1,-1].map(s=>[OWNW[c.wt](r,w,s),null]);const Q=D.wheels[c.wt][l],f=(p,n)=>{for(let k=0;k<p.length;k+=3){p[k]*=w;p[k+1]*=r;p[k+2]*=r}};return [0,1].map(m=>{const g=geo(Q.wheel,m,f);if(col){const a=g.attributes.color;for(let i=0;i<a.count;i++)if(a.getX(i)>.05&&a.getX(i)<a.getZ(i)*1.6)a.setXYZ(i,a.getX(i)*col.r*1.5,a.getY(i)*col.g*1.5,a.getZ(i)*col.b*1.5)}return [g,geo(Q.cal,m,f)]})};return {f:mk(c.ww,c.WR),r:mk(c.wwr||c.ww,c.WRr||c.WR)}};
  return {kit,D,texOf}})();
 // wheels of our own: a covered aero wheel and a steel off-road wheel on a chunky tyre
-const OWNW={aero:(r,w,s)=>{const L=[[new T.TorusGeometry(r-.05,.052,12,40),'#151617',0,0,0,0,Math.PI/2,0,1,1,w*2.4],[cyl(r-.07,r-.07,w*.5,40),'#1c1f22',0,0,0,0,0,Math.PI/2],[cyl(r-.1,r-.1,.012,40),'#a7aeb3',s*w*.27,0,0,0,0,Math.PI/2],[cyl(.045,.045,.02,20),'#e8ecee',s*w*.28,0,0,0,0,Math.PI/2]];for(let i=0;i<5;i++){const a=i*Math.PI*.4;L.push([box(.014,r*.5,.05),'#101214',s*w*.276,Math.cos(a)*r*.38,Math.sin(a)*r*.38,a+.35,0,0])}return join(L)},
+const hqW=(r,w,s,t)=>{const V=(x,y)=>new T.Vector2(x,y),hw=w/2,N=48,rz=-s*Math.PI/2,L=[],
+ rim={truck:.6,bus:.6,auto:.56,mud:.6,alloy:.69}[t],silver={truck:'#aeb4b8',bus:'#c2c7ca',auto:'#b9bec2',mud:'#c5cacd',alloy:'#d3d8db'}[t];
+ const lathe=(pts,col,off=0)=>L.push([new T.LatheGeometry(pts.map(p=>V(...p)),N),col,s*off,0,0,0,0,rz]);
+ // tyre: bead, bulging sidewall, shoulder, tread face
+ lathe([[r*rim,-hw*.78],[r*(rim+.07),-hw*.98],[r*.86,-hw*1.06],[r*.945,-hw*.97],[r*.985,-hw*.8],[r,-hw*.6],[r,hw*.6],[r*.985,hw*.8],[r*.945,hw*.97],[r*.86,hw*1.06],[r*(rim+.07),hw*.98],[r*rim,hw*.78]],'#111214');
+ // moulded rings on the sidewall
+ for(const [k,c] of [[rim+.1,'#1d1e20'],[.86,'#232427'],[.9,'#08090a']])L.push([new T.TorusGeometry(r*k,r*.006,5,N),c,s*hw*1.055,0,0,0,Math.PI/2,0]);
+ // tread: rib grooves round the tyre and cross blocks on the shoulders
+ for(const x of [-.34,0,.34])L.push([new T.TorusGeometry(r*.999,r*.009,4,N),'#030303',x*w,0,0,0,Math.PI/2,0]);
+ const big=t==='mud',nb=big?26:44;for(let i=0;i<nb;i++){const a=i/nb*Math.PI*2;for(const q of [1,-1]){const b=a+(q>0?Math.PI/nb:0);L.push([box(w*(big?.34:.22),r*(big?.045:.016),r*(big?.1:.05)),big?'#1a1b1c':'#1c1d1f',q*w*.33,Math.cos(b)*(r*(big?1:.997)),Math.sin(b)*(r*(big?1:.997)),b,0,0])}}
+ const face=t==='truck'||t==='bus'?.3:.55;
+ // inner barrel, brake disc and caliper seen through the rim
+ lathe([[r*rim*.99,-hw*.75],[r*rim*.99,hw*.72]],'#303336');
+ L.push([cyl(r*rim*.86,r*rim*.86,w*.05,N),'#5d6165',-s*hw*.12,0,0,0,0,Math.PI/2],[box(w*.16,r*.2,r*.34),'#b3201a',-s*hw*.02,r*rim*.6,-r*.12,.35,0,0],[cyl(r*rim*.97,r*rim*.97,.01,N),'#101113',-s*hw*.6,0,0,0,0,Math.PI/2]);
+ // outer lip
+ lathe([[r*(rim+.012),hw*.8],[r*rim*1.0,hw*.98],[r*rim*.93,hw*.93],[r*rim*.9,hw*.7]],silver);
+ const at=(a,q,x)=>[s*hw*x,Math.cos(a)*r*q,Math.sin(a)*r*q];
+ if(t==='alloy'||t==='mud'){const n=t==='mud'?6:5,dbl=t==='alloy';
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;for(const d of dbl?[-.13,.13]:[0]){const q=rim*.57,m=a+d*.55;L.push([box(w*.09,r*rim*.82,r*(dbl?.055:.12)),silver,...at(m,q,.7),m,0,d*0])}}
+  lathe([[r*.19,hw*.66],[r*.17,hw*.82],[r*.09,hw*.86],[.001,hw*.87]],silver);
+  L.push([cyl(r*.055,r*.055,w*.05,20),'#15171a',s*hw*.89,0,0,0,0,Math.PI/2]);for(let i=0;i<5;i++)L.push([cyl(r*.022,r*.022,w*.06,8),'#44484c',...at(i*Math.PI*.4+.3,.125,.86),0,0,Math.PI/2])}
+ else{ // pressed steel: dished disc, hand holes, hub and wheel nuts
+  lathe([[r*rim*.91,hw*.72],[r*rim*.72,hw*(face+.18)],[r*rim*.55,hw*face],[r*.2,hw*face],[r*.19,hw*(face+.1)]],silver);
+  const nh=t==='auto'?4:8,nn=t==='auto'?4:10;
+  for(let i=0;i<nh;i++){const a=i/nh*Math.PI*2+.2;L.push([cyl(r*rim*.13,r*rim*.13,w*.06,18),'#0c0d0e',...at(a,rim*.69,face+.2),0,0,Math.PI/2]);L.push([new T.TorusGeometry(r*rim*.14,r*.008,5,18),'#8b9094',...at(a,rim*.69,face+.27),0,Math.PI/2,0])}
+  const hub=t==='truck'?.62:t==='bus'?.34:.5;
+  lathe([[r*.21,hw*(face+.08)],[r*.17,hw*(face+.2)],[r*.13,hw*(hub+.45)],[r*.08,hw*(hub+.6)],[.001,hw*(hub+.66)]],t==='truck'?'#9b2f22':silver);
+  for(let i=0;i<nn;i++){const a=i/nn*Math.PI*2;L.push([cyl(r*.026,r*.03,w*.1,6),'#d5d9dc',...at(a,.27,face+.12),0,0,Math.PI/2])}}
+ return join(L)};
+const OWNW={mud:(r,w,s)=>hqW(r,w,s,'mud'),aero:(r,w,s)=>hqW(r,w,s,'alloy')};
+const OWNW0={aero:(r,w,s)=>{const L=[[new T.TorusGeometry(r-.05,.052,12,40),'#151617',0,0,0,0,Math.PI/2,0,1,1,w*2.4],[cyl(r-.07,r-.07,w*.5,40),'#1c1f22',0,0,0,0,0,Math.PI/2],[cyl(r-.1,r-.1,.012,40),'#a7aeb3',s*w*.27,0,0,0,0,Math.PI/2],[cyl(.045,.045,.02,20),'#e8ecee',s*w*.28,0,0,0,0,Math.PI/2]];for(let i=0;i<5;i++){const a=i*Math.PI*.4;L.push([box(.014,r*.5,.05),'#101214',s*w*.276,Math.cos(a)*r*.38,Math.sin(a)*r*.38,a+.35,0,0])}return join(L)},
  mud:(r,w,s)=>{const L=[[new T.TorusGeometry(r-.075,.078,10,36),'#161616',0,0,0,0,Math.PI/2,0,1,1,w*1.7],[cyl(r-.14,r-.14,w*.5,28),'#0e0f10',0,0,0,0,0,Math.PI/2],[new T.TorusGeometry(r-.165,.016,8,32),'#c8cdd0',s*w*.3,0,0,0,Math.PI/2,0],[cyl(.07,.08,.05,16),'#c8cdd0',s*w*.24,0,0,0,0,Math.PI/2]];for(let i=0;i<26;i++){const a=i/26*Math.PI*2;for(const q of [1,-1])L.push([box(w*.36,.03,.05),'#1a1a1a',q*w*.24,Math.cos(a+q*.06)*(r-.006),Math.sin(a+q*.06)*(r-.006),a,0,0])}for(let i=0;i<8;i++){const a=i*Math.PI/4;L.push([box(.018,r-.2,.055),'#b4babd',s*w*.22,Math.cos(a)*(r*.33),Math.sin(a)*(r*.33),a,0,0])}return join(L)}};
 const sm01=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 // body changes made in the game: the electric car gets a fastback tail, the sport sedan sits lower with a raised tail
@@ -1208,6 +1261,16 @@ const pvKit=k=>{if(k.kitD)return k.kitD;const v=vehicle(k.pv);if(!k.col&&pvTex(k
  if(!k.g){k.g={};flames(k,k.g)}
  return k.kitD={v,l,f,r,hood,X,bb}};
 KIT.forEach((k,i)=>{if(!k.pv)return;pvKit(k);gearing(k);PLY[i]=k.kitD.X.ply||[[.5,.28],[.72,.35]];BGY[i]=k.kitD.X.bgy||[.95,.7]});
+// the SUV, sedan, hatchback and small electric car keep their names and handling, on far better bodies
+if(PCM&&PCM.D.mpv&&PCM.D.compact){const NEW={
+ 'black-suv':{m:'mpv',AX:[-1.42,1.42],WR:.355,TR:.75,zW:1.05,seat:[.38,.55,.15],wt:'y',ww:.3,rim:0xc9ced2,glass:.55,fit:[.94,1.08,.9,.08,-.05],ply:[[.6,.3],[.9,.4]],bgy:[1.05,.8]},
+ 'green-sedan-car':{m:'saloon',AX:[-1.399,1.399],WR:.335,TR:.755,zW:.92,seat:[.36,.42,-.1],wt:'y',ww:.3,rim:0xd8dde0,glass:.55,fit:[.93,.98,.96,-.02,-.06],ply:PLY[5],bgy:BGY[5]},
+ 'beige-hatchback-car':{m:'compact',AX:[-1.27,1.27],WR:.31,TR:.7,zW:.82,seat:[.33,.44,-.1],wt:'s',ww:.27,rim:0xdfe3e6,glass:.55,fit:[.84,1,.82,0,-.04],ply:PLY[2],bgy:BGY[2]},
+ 'white-electric-car':{m:'hatch',AX:[-1.262,1.262],WR:.325,TR:.735,zW:.9,seat:[.36,.42,-.1],wt:'y',ww:.3,rim:0xf2f4f5,glass:.55,fit:[.86,.98,.94,-.02,-.02],ply:PLY[2],bgy:BGY[2]}};
+ KIT.forEach((k,i)=>{const c=NEW[k.pv];if(!c)return;const l=PCM.D[c.m].box;PC[i]=c;PLY[i]=c.ply;BGY[i]=c.bgy||[.95,.7];
+  for(const n of ['pv','kitD','g','eye','bc','seat','door','col','own'])delete k[n];
+  Object.assign(k,{pc:i,AX:c.AX,WR:c.WR,WRr:c.WR,TR:c.TR,side:[-1.2,c.zW],pil:9,by:.85,xl:(l[2][1]-l[2][0])/2-2.25,xw:Math.max(-.3,l[0][1]-.95),
+   BT:[[l[2][0],l[0][1]*.93,.2,.6,.9,.7],[l[2][1],l[0][1]*.93,.2,.6,.9,.7]],CT:[[l[2][0],l[1][1],.8,.6],[l[2][1],l[1][1],.8,.6]],ex:[[.5,.3,l[2][0]+.06]]})})}
 const makePV=(ki,col)=>{const k=KIT[ki],o=pvKit(k),v=o.v,X=o.X,g=new T.Group(),b=new T.Group(),map=pvTex(k.pv);g.rotation.order='YXZ';
  const m0=pvM[k.pv]??=(()=>{const m=v.m.clone();m.onBeforeCompile=v.m.onBeforeCompile;m.vertexColors=true;if(map&&!k.col)m.map=map;m.envMapIntensity=1.2;m.side=T.DoubleSide;return m})(),pe=pvM.ex??=mat({vertexColors:true,roughness:.42,metalness:.3,side:T.DoubleSide});
  let paint;if(k.col&&map){paint=paintMat(col,map);paint.vertexColors=true;paint.normalMap=v.m.normalMap;paint.normalScale.set(.6,.6);paint.side=T.DoubleSide}else{paint=m0.clone();paint.onBeforeCompile=v.m.onBeforeCompile;paint.color.set('#fff');paint.userData.stk={stk:{value:null},sOn:{value:0},sA:{value:new T.Color()},sB:{value:new T.Color()}};paint.userData.own=1}
@@ -1217,7 +1280,8 @@ const makePV=(ki,col)=>{const k=KIT[ki],o=pvKit(k),v=o.v,X=o.X,g=new T.Group(),b
  for(const a of X.art||[]){const q=M(a[0],a[1],0);q.userData.art=1}
  if(X.pilot){const q=M(X.pilot,pe);q.userData.pilot=1}
  const hood=new T.Mesh(o.hood,paint);hood.visible=false;b.add(hood);const fl=new T.Mesh(k.g.flame,mFlame);fl.position.z=k.g.fz;fl.visible=false;fl.renderOrder=4;b.add(fl);
- const wh=[];for(const [list,z,y,fr] of [[o.r,k.AX[0],k.WRr,false],[o.f,k.AX[1],k.WR,true]])for(const s of list){const h=new T.Group(),w=new T.Mesh(s.g,m0);w.castShadow=true;h.position.set(s.x,y,z);h.userData.dy=y-k.WR-.012;h.userData.r=y;h.add(w);g.add(h);wh.push([h,w,fr])}
+ const wh=[];for(const [list,z,y,fr] of [[o.r,k.AX[0],k.WRr,false],[o.f,k.AX[1],k.WR,true]])for(const s of list){s.g.boundingBox||s.g.computeBoundingBox();const pt=k.pv==='auto-rickshaw'?'auto':k.pv==='indian-decorated-truck'?'truck':'bus',pw=clamp(s.g.boundingBox.max.x-s.g.boundingBox.min.x,y*.36,y*.72),side=Math.sign(s.x)||1;s.hq??=hqW(y,pw,side,pt);
+  const h=new T.Group(),w=new T.Mesh(s.hq,pvM.wh??=mat({vertexColors:true,roughness:.42,metalness:.38,side:T.DoubleSide}));w.castShadow=true;h.position.set(s.x,y,z);h.userData.dy=y-k.WR-.012;h.userData.r=y;h.add(w);g.add(h);wh.push([h,w,fr])}
  const bl=new T.Mesh(new T.PlaneGeometry(v.W*1.42,v.L*1.2),mBlob);bl.rotation.x=-Math.PI/2;bl.position.set(0,.05,0);bl.renderOrder=1;g.add(bl);g.add(b);const ext=b.children.filter(q=>q!==hood&&q!==fl);scene.add(g);
  return {ext,hood,k,fl,g,b,cab,wh,tail,paint,roll:0,pit:0,rv:0,pv:0,spin:0}};
 
