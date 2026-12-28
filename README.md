@@ -4,16 +4,17 @@ A 3D car racing and police chase game that runs in the browser (phone and PC). B
 
 **Play:** https://premiumappsfree.github.io/car-game-aaru/ (after GitHub Pages is turned on)
 
-Version: 1.3
+Version: 1.4
 
 ## Features
-- Circuit race, highway, police chase, night, rain, cockpit view, garage with 9 cars
+- Circuit race, highway, police chase, night, rain, cockpit view, garage with 10 cars
 - Touch steering wheel, tilt steering, nitro, crash damage report
 - Police chase: tyre shooting, escape, more units, roadblock, arrest cutscene
 - Police and voices for India (Hindi), USA, UK, UAE; male and female officers and drivers
 - Recorded engine loops, crash, door and gunshot sounds
 - Player profile on the home screen: name, male/female, country (India, Bangladesh, USA, UK, UAE), language (English, Hindi, Bengali)
 - Edge-to-edge full screen, and a HUD editor to move, resize and fade every button
+- Ten player cars with their own steering wheel, gears, redline, number plate and stickers
 - Highway drifting and U-turns, wheels that spin on every vehicle, crash damage to traffic and police cars
 - Photo-based trees, crowd and sharper buildings
 - Graphics quality Low / High / Ultra: bloom, colour grade, depth of field, water waves and reflections, wet roads
@@ -35,6 +36,7 @@ Open `index.html` in a browser, or serve the folder with any static web server.
 | car-model.js, vehicles.js, textures.js | 3D models and textures |
 | people.js | Characters and motion capture (Microsoft Rocketbox, MIT) |
 | sounds.js, real-sounds.js, voices-*.js | Sounds and spoken lines |
+| player-cars.js | Nine player cars (CC BY 4.0, see CREDITS.txt) |
 | trees.js, people-hd.js | Leaf, bark and crowd pictures; sharper character textures |
 | voices-bn.js | Bengali spoken lines |
 | fonts-Saira-OFL.txt | Licence of the Saira font (embedded in index.html) |

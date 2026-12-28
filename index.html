@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Marine Circuit</title>
-<meta name="claude:search" content="A 3D car racing game. In the main mode the player sits in a 3D cockpit and weaves through endless highway traffic on a coast, desert or night city road, earning coins to upgrade any of nine cars. There is also a police chase mode, a stunt arena with ramps, day and night driving with headlights, and horns. In circuit mode the player races five rivals around a seaside hill circuit in dry or rainy weather, with nitro boost, drifting, wheelies and 360 spins, or drives freely. Steering is by tilting the phone, turning an on-screen wheel, sliding a thumb, touch buttons or a keyboard, with adjustable sensitivity. Also known as a racing simulator or arcade racer.">
+<meta name="claude:search" content="A 3D car racing game. In the main mode the player sits in a 3D cockpit and weaves through endless highway traffic on a coast, desert or night city road, earning coins to upgrade any of ten cars. There is also a police chase mode, a stunt arena with ramps, day and night driving with headlights, and horns. In circuit mode the player races five rivals around a seaside hill circuit in dry or rainy weather, with nitro boost, drifting, wheelies and 360 spins, or drives freely. Steering is by tilting the phone, turning an on-screen wheel, sliding a thumb, touch buttons or a keyboard, with adjustable sensitivity. Also known as a racing simulator or arcade racer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-512.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -27,7 +27,7 @@
  <div id="lights" hidden><i></i><i></i><i></i></div>
  <div id="heat" hidden><div id="hSt"><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7.500.6-5.700 4.900 1.800 7.300L12 17.900 5.400 21.800l1.800-7.300L1.500 9.600 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7.500.6-5.700 4.900 1.800 7.300L12 17.900 5.400 21.800l1.800-7.300L1.500 9.600 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7.500.6-5.700 4.900 1.800 7.300L12 17.900 5.400 21.800l1.800-7.300L1.500 9.600 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7.500.6-5.700 4.900 1.800 7.300L12 17.900 5.400 21.800l1.800-7.300L1.500 9.600 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7.500.6-5.700 4.900 1.800 7.300L12 17.900 5.400 21.800l1.800-7.300L1.500 9.600 9 9z"/></svg></div><div id="hBust"><i></i></div></div>
  <div id="tag"></div><div id="msg" role="status"></div>
- <div id="dial"><svg viewBox="0 0 156 124"><path class="bk" d="M21.7 110.500A65 65 0 1 1 134.300 110.500"/><path id="aR" pathLength="100" d="M21.700 110.500A65 65 0 1 1 134.300 110.500"/><path class="bk bn" d="M31.200 105A54 54 0 1 1 124.800 105"/><path id="aN" pathLength="100" d="M31.200 105A54 54 0 1 1 124.800 105"/></svg><div id="kmh">0</div><div id="gear"></div></div>
+ <div id="dial"><svg viewBox="0 0 156 124"><path class="bk" d="M21.7 110.500A65 65 0 1 1 134.300 110.500"/><path id="aR" pathLength="100" d="M21.700 110.500A65 65 0 1 1 134.300 110.500"/><path id="aZ" pathLength="100" d="M21.700 110.500A65 65 0 1 1 134.300 110.500"/><path class="bk bn" d="M31.200 105A54 54 0 1 1 124.800 105"/><path id="aN" pathLength="100" d="M31.200 105A54 54 0 1 1 124.800 105"/></svg><div id="kmh">0</div><div id="gear"></div><div id="rv" data-i18n="off"></div></div>
  <div id="pads">
   <div id="wheel" role="slider" aria-label="Steering wheel"><svg viewBox="0 0 200 200"><g fill="none"><circle cx="100" cy="100" r="82" stroke="#11181a" stroke-width="24"/><circle cx="100" cy="100" r="91" stroke="#ffffff40" stroke-width="2"/><path d="M42 42A82 82 0 0 0 24 68M158 42A82 82 0 0 1 176 68" stroke="#39464a" stroke-width="22"/><path d="M90 18h20" stroke="#ff4a2e" stroke-width="24"/></g><path d="M26 92h50l10-12h28l10 12h50v18h-46l-14 22v44H86v-44l-14-22H26z" fill="#1d282b"/><circle cx="100" cy="104" r="20" fill="#0b1214" stroke="#5a6a6e" stroke-width="2"/><circle cx="52" cy="101" r="6" fill="#ff4a2e"/><circle cx="148" cy="101" r="6" fill="#5fe0ff"/></svg></div>
   <div id="slide" role="slider" aria-label="Steering"><div><i></i></div></div>
@@ -48,7 +48,7 @@
  <button class="arr" id="next" aria-label="Next car"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
 <section class="sheet" id="menu">
  <div class="tabs" role="tablist"><button role="tab" data-t="car">Car</button><button role="tab" data-t="race">Race</button><button role="tab" data-t="ctl">Controls</button><button role="tab" data-t="dsp">Display</button><span class="coin"><i></i><b id="coins">0</b></span></div>
- <div class="pane" id="p-car"><div class="hd"><h2 id="cn">Loading</h2><span id="cc"></span></div><p id="cd"></p><div class="stat" id="cs"></div><div class="sw" data-k="col"></div><div id="ups"></div></div>
+ <div class="pane" id="p-car"><div class="hd"><h2 id="cn">Loading</h2><span id="cc"></span></div><p id="cd"></p><div class="stat" id="cs"></div><div class="sw" data-k="col"></div><div class="row" id="stR"><span>Stickers</span><div class="seg many" data-k="stk"><button data-v="0">None</button><button data-v="1">Twin</button><button data-v="2">Offset</button><button data-v="3">Wave</button><button data-v="4">Number</button><button data-v="5">Shards</button></div></div><div id="ups"></div></div>
  <div class="pane" id="p-race" hidden>
   <div class="row"><span>Mode</span><div class="seg many" data-k="mode"><button data-v="2">Highway</button><button data-v="3">Police</button><button data-v="4">Arena</button><button data-v="0">Circuit</button><button data-v="1">Free</button></div></div>
   <div class="row" data-m="23"><span>Location</span><div class="seg many" data-k="loc"><button data-v="coast">Coast</button><button data-v="village">Village</button><button data-v="city">City</button><button data-v="desert">Desert</button><button data-v="snow">Snow</button></div></div>
@@ -118,6 +118,7 @@
 <script src="three.min.js"></script>
 <script src="sounds.js"></script>
 <script src="car-model.js"></script>
+<script src="player-cars.js"></script>
 <script src="textures.js"></script>
 <script src="trees.js"></script>
 <script src="people.js"></script>

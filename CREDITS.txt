@@ -6,6 +6,17 @@ licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
 It started from a public-domain model by Unity Fan. Changes: simplified, regrouped, recoloured, logos removed.
 
+Kestrel GT is based on "Generic Sport Coupe Car" by Marcio Meireles, CC BY 4.0.
+https://sketchfab.com/3d-models/generic-sport-coupe-car-820a13c4831c41959ce75e6c2014e882
+Varuna S6 and Ion E are based on "Generic Sedan Car" by Marcio Meireles, CC BY 4.0.
+https://sketchfab.com/3d-models/generic-sedan-car-58c33766470d46e7b2aed542650494e5
+Zephyr X is based on "Fictional supercar - V12 Goblin" by ollitei, CC BY 4.0.
+https://sketchfab.com/3d-models/fictional-supercar-v12-goblin-0a20e49ad5774d778567cb5c3f345786
+Ridge RS, Bison V8, Monarch S, Yak 4x4 and Comet 68 are based on "Generic passenger car pack" by Comrade1280, CC BY 4.0.
+https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5
+Files taken from https://github.com/timo-hoen-ias/sls-racing (assets-src/cars). Licence: https://creativecommons.org/licenses/by/4.0/
+Changes: simplified, scaled, regrouped, recoloured, some parts removed or added, own badges, plates and stickers. The authors do not endorse this game.
+
 SOUND CREDITS
 
 Recordings by freesound.org users, released as CC0 (public domain).
