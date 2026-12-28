@@ -4,7 +4,9 @@ A 3D car racing and police chase game that runs in the browser (phone and PC). B
 
 **Play:** https://premiumappsfree.github.io/car-game-aaru/ (after GitHub Pages is turned on)
 
-Version: 2.4
+Version: 2.5
+
+2.5: HUD editor moves, resizes and fades every control on its own; optional manual gearbox with gear buttons.
 
 2.4: traffic lights change colour as you approach; fewer plants when graphics are set to Fast.
 
