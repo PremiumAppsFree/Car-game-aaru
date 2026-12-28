@@ -73,3 +73,14 @@ Male_Adult_17 and Female_Adult_03. Uniform colours and shoulder patches were cha
 Police liveries are painted onto the CC0 electric car model. No real police emblems are used.
 
 More Rocketbox (MIT) motion clips were added for women and for gestures (excited, talk2).
+
+HOUSES, TREES AND MOUNTAINS (Team B2)
+Snow, village/lake and coast buildings, conifers, mountains, reeds, flowers and rocks are made in code
+for this game. Wall and roof surfaces are painted procedurally on a canvas at load time. No outside assets.
+
+BENGALI VOICE
+Bengali lines generated with the Coqui TTS model "bn/custom/vits-female" by mobassir94
+(Apache 2.0), run with sherpa-onnx (Apache 2.0). Male Bengali lines are the same voice lowered in pitch.
+
+TRANSLATIONS AND PLAYER PROFILE
+Hindi and Bengali interface text written for this game.

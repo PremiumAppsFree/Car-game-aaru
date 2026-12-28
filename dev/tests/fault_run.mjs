@@ -1,0 +1,11 @@
+import {chromium} from 'playwright';import fs from 'fs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--allow-file-access-from-files']});
+const [w,h]=[+(process.argv[2]||844),+(process.argv[3]||390)];
+const p=await b.newPage({viewport:{width:w,height:h},hasTouch:true,isMobile:true});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,600)));
+await p.route('**/three.min.js',r=>r.fulfill({body:fs.readFileSync('node_modules/three/build/three.min.js'),contentType:'text/javascript'}));
+await p.goto('file:///home/claude/race/index.html');await p.waitForFunction(()=>window.game,null,{timeout:60000});await p.evaluate(()=>game.stop());
+console.log(await p.evaluate(()=>{const out={};const run1=(name,set)=>{game.menu();Object.assign(game.opt,{steer:'wheel',mode:2,way:0,snd:0});game.begin();game.auto(0);game.go(1);const H=game.HW,me=game.me,F=H.fleet();for(const c of F){c.on=false;c.g.visible=false}const c=F.find(c=>c.t===0)||F[0];Object.assign(c,{on:true,lane:2,to:2,u:me.u,v:4,v0:4,dir:1,wreck:false,think:99,lu:0,brk:0,done:true});c.g.visible=true;set(c,me);game.go(2);out[name]=H.run().caught?.label||'no arrest';};
+run1('you hit it from behind',(c,me)=>{c.z=me.s+12;me.v=22});
+run1('it hits you from behind',(c,me)=>{c.z=me.s-9;c.v=c.v0=24;me.v=4});
+game.opt.arrest=0;run1('arrest switched off',(c,me)=>{c.z=me.s+12;me.v=22});game.opt.arrest=1;return JSON.stringify(out)}));
+await b.close();

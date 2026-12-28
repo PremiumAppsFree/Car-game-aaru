@@ -5,7 +5,6 @@
 <title>Marine Circuit</title>
 <meta name="claude:search" content="A 3D car racing game. In the main mode the player sits in a 3D cockpit and weaves through endless highway traffic on a coast, desert or night city road, earning coins to upgrade any of nine cars. There is also a police chase mode, a stunt arena with ramps, day and night driving with headlights, and horns. In circuit mode the player races five rivals around a seaside hill circuit in dry or rainy weather, with nitro boost, drifting, wheelies and 360 spins, or drives freely. Steering is by tilting the phone, turning an on-screen wheel, sliding a thumb, touch buttons or a keyboard, with adjustable sensitivity. Also known as a racing simulator or arcade racer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -43,7 +42,7 @@
  </div>
 </div>
 
-<div id="garage"><div id="brand">Marine Circuit</div>
+<div id="garage"><div id="brand"><span data-i18n="off">Marine Circuit</span><button id="pchip" type="button" aria-label="Player profile"><i id="pcI" data-i18n="off"></i><span><b id="pcN" data-i18n="off"></b><small><span id="pcC"></span> · <span id="pcG"></span> · <span id="pcL" data-i18n="off"></span></small></span></button></div>
  <button id="fs" aria-label="Full screen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
  <button class="arr" id="prev" aria-label="Previous car"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
  <button class="arr" id="next" aria-label="Next car"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
@@ -67,6 +66,19 @@
  <h1>Paused</h1><button class="go" id="resume">Resume</button><div class="two"><button class="alt" data-photo="3840">4K photo</button><button class="alt" data-photo="7680">8K photo</button></div><div class="rep" id="rep2"></div><div class="pane" id="p-ctl2"></div>
  <button class="alt" data-act="restart">Restart race</button><button class="alt" data-act="menu">Back to garage</button>
 </section>
+<div id="profBg" hidden></div>
+<section class="sheet" id="prof" hidden role="dialog" aria-modal="true" aria-labelledby="profH">
+ <div class="phd"><h1 id="profH">Player profile</h1><button id="pClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" class="i"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <p>You play as the driver. The police come from your country.</p>
+ <label class="row"><span>Your name</span><input id="pName" maxlength="16" placeholder="Driver" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
+ <div class="row"><span>Driver</span><div class="seg" data-k="driver"><button data-v="1">Male</button><button data-v="2">Female</button></div></div>
+ <div class="row"><span>Country</span><div class="seg many" data-k="country"><button data-v="in">India</button><button data-v="bd">Bangladesh</button><button data-v="us">USA</button><button data-v="uk">UK</button><button data-v="ae">UAE</button></div></div>
+ <div class="row"><span>Language</span><div class="seg" data-k="lang" data-i18n="off"><button data-v="en" lang="en">English</button><button data-v="hi" lang="hi">हिन्दी</button><button data-v="bn" lang="bn">বাংলা</button></div></div>
+ <div class="row"><span>Police voice</span><div class="seg" data-k="voice"><button data-v="auto">Auto</button><button data-v="en" data-i18n="off" lang="en">English</button><button data-v="hi" data-i18n="off" lang="hi">हिन्दी</button><button data-v="bn" data-i18n="off" lang="bn">বাংলা</button></div></div>
+ <p class="note2">Auto speaks your language, or your country's language when English is chosen.</p>
+ <p id="pNeed">Choose male or female to continue</p>
+ <button class="go" id="pSave" type="button">Let's drive</button>
+</section>
 <section class="sheet" id="done" hidden>
  <h1 id="dT"></h1><p id="dS"></p><div class="rep" id="rep"></div><ol id="res"></ol>
  <div class="bot"><button class="go" data-act="restart">Race again</button><button class="alt" data-act="menu">Garage</button></div>
@@ -77,15 +89,18 @@
  <div class="live"><i></i></div><p class="note"></p>
  <div class="row"><span>Gas</span><div class="seg" data-k="auto"><button data-v="1">Automatic</button><button data-v="0">Manual</button></div></div>
  <div class="row"><span>Police arrest on crash</span><div class="seg" data-k="arrest"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
-<div class="row"><span>Police country</span><div class="seg many" data-k="country"><button data-v="in">India</button><button data-v="us">USA</button><button data-v="uk">UK</button><button data-v="ae">UAE</button></div></div>
+<div class="row"><span>Police country</span><div class="seg many" data-k="country"><button data-v="in">India</button><button data-v="us">USA</button><button data-v="uk">UK</button><button data-v="ae">UAE</button><button data-v="bd">Bangladesh</button></div></div>
 <div class="row"><span>Police officer</span><div class="seg" data-k="officer"><button data-v="0">Mix</button><button data-v="1">Male</button><button data-v="2">Female</button></div></div>
 <div class="row"><span>Driver</span><div class="seg" data-k="driver"><button data-v="0">Mix</button><button data-v="1">Male</button><button data-v="2">Female</button></div></div>
+<div class="row"><span>Language</span><div class="seg" data-k="lang" data-i18n="off"><button data-v="en" lang="en">English</button><button data-v="hi" lang="hi">हिन्दी</button><button data-v="bn" lang="bn">বাংলা</button></div></div>
+<div class="row"><span>Police voice</span><div class="seg" data-k="voice"><button data-v="auto">Auto</button><button data-v="en" data-i18n="off" lang="en">English</button><button data-v="hi" data-i18n="off" lang="hi">हिन्दी</button><button data-v="bn" data-i18n="off" lang="bn">বাংলা</button></div></div>
+<div class="row"><span>Player</span><button class="alt pedit" type="button">Edit profile</button></div>
 <div class="row"><span>Race line</span><div class="seg" data-k="line"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
  <div class="row"><span>Horn</span><div class="seg" data-k="horn"><button data-v="0">Own</button><button data-v="1">Sport</button><button data-v="2">Air</button><button data-v="3">Tune</button></div></div>
  <div class="row"><span>Sound</span><div class="seg" data-k="snd"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
 </template>
 <template id="dsp">
- <div class="row"><span>Graphics</span><div class="seg" data-k="q"><button data-v="0">Fast</button><button data-v="1">High</button><button data-v="2">Ultra</button></div></div>
+ <div class="row"><span>Graphics</span><div class="seg" data-k="q"><button data-v="0">Low</button><button data-v="1">High</button><button data-v="2">Ultra</button></div></div>
  <div class="row"><span>Resolution</span><div class="seg many" data-k="res"><button data-v="0">Auto</button><button data-v="720">HD</button><button data-v="1080">Full HD</button><button data-v="1440">2K</button><button data-v="2160">4K</button><button data-v="4320" data-pc>8K</button></div></div>
  <div class="row"><span>Colours</span><div class="seg" data-k="amo"><button data-v="1">AMOLED</button><button data-v="0">Natural</button></div></div>
  <div class="row"><span>Frame rate</span><div class="seg" data-k="fps"><button data-v="0">60</button><button data-v="1">Up to 120</button></div></div>
@@ -109,6 +124,7 @@
 <script src="voices-in.js"></script>
 <script src="voices-us.js"></script>
 <script src="voices-uk.js"></script>
+<script src="voices-bn.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

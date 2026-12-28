@@ -1,0 +1,4 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
+for(const f of ['index.html','source/index.html']){const c=await b.newContext({viewport:{width:880,height:412},offline:true}),p=await c.newPage();await c.addInitScript(()=>{try{if(!localStorage.getItem('marine-circuit'))localStorage.setItem('marine-circuit',JSON.stringify({pdone:1,driver:1}))}catch(e){}});await p.reload().catch(()=>{});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file:///tmp/zt/Marine-Circuit/'+f);await p.waitForFunction(()=>window.game,null,{timeout:60000});await p.evaluate(()=>game.stop());await p.click('#start');console.log(f,await p.evaluate(()=>{game.auto(1);game.go(8);return [!!window.SND,!!window.CARM,!!window.TEXI,!!window.VEH,!!window.PEOPLE,game.state,game.me.s|0]+''}));await c.close()}
+await b.close();

@@ -1,0 +1,21 @@
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';import {mergeVertices,mergeGroups} from 'three/addons/utils/BufferGeometryUtils.js';
+const m=new T.LoadingManager();m.setURLModifier(u=>/\.(tga|png|jpg)$/i.test(u)&&!u.startsWith('data:')?'data:image/gif;base64,R0lGODlhAQABAAAAACw=':u);const L=new FBXLoader(m);
+const b64=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+window.person=async p=>{const o=await L.loadAsync(p);o.updateMatrixWorld(true);let mesh,rootO=o.getObjectByName('Bip01');o.traverse(c=>{if(c.isSkinnedMesh)mesh=c});const src=mesh.geometry;const mats=[].concat(mesh.material).map(x=>x.name);
+ // bake the mesh's own transform into the vertices
+ const sk=mesh.skeleton,bones=sk.bones,out={mats,parts:[],bones:[]};
+ const full=src.index?src.toNonIndexed():src;const groups=full.groups.length?full.groups:[{start:0,count:full.attributes.position.count,materialIndex:0}];
+ for(let mi=0;mi<mats.length;mi++){const gs=groups.filter(g=>g.materialIndex===mi);if(!gs.length)continue;const sub=new T.BufferGeometry();for(const k of ['position','normal','uv','skinIndex','skinWeight']){const a=full.attributes[k],n=a.itemSize,arr=[];for(const g of gs)for(let i=g.start*n;i<(g.start+g.count)*n;i++)arr.push(a.array[i]);sub.setAttribute(k,new T.BufferAttribute(k==='skinIndex'?Uint16Array.from(arr):Float32Array.from(arr),n))}
+  const g=mergeVertices(sub,1e-4);g.applyMatrix4(mesh.bindMatrix);const P=g.attributes.position.array,N=g.attributes.normal.array,U=g.attributes.uv.array,W=g.attributes.skinWeight.array;
+  out.parts.push({m:mi,p:b64(Int16Array.from(P,v=>Math.round(v*100))),n:b64(Int8Array.from(N,v=>Math.max(-127,Math.min(127,Math.round(v*127))))),u:b64(Int16Array.from(U,v=>Math.round(v*8192))),si:b64(Uint8Array.from(g.attributes.skinIndex.array)),sw:b64(Uint8Array.from(W,v=>Math.round(v*255))),i:b64(Uint16Array.from(g.index.array)),nv:P.length/3,nt:g.index.count/3})}
+ const RW=rootO.matrixWorld.clone(),dec=(mm,n,par)=>{const p=new T.Vector3(),q=new T.Quaternion(),sc=new T.Vector3();mm.decompose(p,q,sc);out.bones.push({n,p:par,t:p.toArray().map(v=>+v.toFixed(3)),q:q.toArray().map(v=>+v.toFixed(5))})};
+ dec(RW,'Bip01',-1);for(let i=0;i<bones.length;i++){const bn=bones[i],w=sk.boneInverses[i].clone().invert(),par=bones.indexOf(bn.parent),pm=par>=0?sk.boneInverses[par]:RW.clone().invert();dec(new T.Matrix4().multiplyMatrices(pm,w),bn.name,par+1)}
+ for(const pt of out.parts){const x=Uint8Array.from(atob(pt.si),c=>c.charCodeAt(0));pt.si=b64(x.map(v=>v+1))}
+ return out};
+window.anim=async(p,names,from,dur,fps)=>{const o=await L.loadAsync(p);const clip=o.animations[0],mix=new T.AnimationMixer(o),act=mix.clipAction(clip);act.play();const by={};o.traverse(c=>{if(/^Bip01/.test(c.name)&&!by[c.name])by[c.name]=c});const n=Math.round(dur*fps),q=new Int16Array(n*names.length*4),h=new Int16Array(n*2);
+ for(let f=0;f<n;f++){mix.setTime(from+f/fps);o.updateMatrixWorld(true);names.forEach((nm,i)=>{const b=by[nm];if(b)b.quaternion.toArray().forEach((v,k)=>q[(f*names.length+i)*4+k]=Math.round(v*32767))});const r=by[names[0]];h[f*2]=Math.round(r.position.y*100);h[f*2+1]=Math.round(r.position.x*100)}
+ return {fps,n,q:b64(q),h:b64(h),root:by[names[0]].parent?by[names[0]].parent.matrixWorld.elements.map(v=>+v.toFixed(5)):null,speed:(()=>{mix.setTime(0);const a=by[names[0]].position.z;mix.setTime(clip.duration-.001);return Math.abs(by[names[0]].position.z-a)/100/clip.duration})()}};
+window.ready=1;
+</script>

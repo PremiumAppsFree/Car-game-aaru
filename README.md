@@ -4,7 +4,7 @@ A 3D car racing and police chase game that runs in the browser (phone and PC). B
 
 **Play:** https://premiumappsfree.github.io/car-game-aaru/ (after GitHub Pages is turned on)
 
-Version: 1.0
+Version: 1.1
 
 ## Features
 - Circuit race, highway, police chase, night, rain, cockpit view, garage with 9 cars
@@ -12,6 +12,12 @@ Version: 1.0
 - Police chase: tyre shooting, escape, more units, roadblock, arrest cutscene
 - Police and voices for India (Hindi), USA, UK, UAE; male and female officers and drivers
 - Recorded engine loops, crash, door and gunshot sounds
+- Player profile on the home screen: name, male/female, country (India, Bangladesh, USA, UK, UAE), language (English, Hindi, Bengali)
+- Graphics quality Low / High / Ultra: bloom, colour grade, depth of field, water waves and reflections, wet roads
+- Rebuilt snow, lake village and coast houses, conifers, mountains, tyre and engine smoke
+
+## Nothing is loaded from other websites
+Everything the game needs is in this repository: three.js, models, textures, sounds, voices and the font.
 
 ## Run locally
 Open `index.html` in a browser, or serve the folder with any static web server.
@@ -24,4 +30,7 @@ Open `index.html` in a browser, or serve the folder with any static web server.
 | car-model.js, vehicles.js, textures.js | 3D models and textures |
 | people.js | Characters and motion capture (Microsoft Rocketbox, MIT) |
 | sounds.js, real-sounds.js, voices-*.js | Sounds and spoken lines |
+| voices-bn.js | Bengali spoken lines |
+| fonts-Saira-OFL.txt | Licence of the Saira font (embedded in index.html) |
 | CREDITS.txt | Licences and credits for all assets |
+| dev/ | Build scripts (`python3 up13.py` builds the page, `python3 pack.py` makes the ZIP), source modules, tests and asset tools |

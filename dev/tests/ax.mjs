@@ -1,0 +1,15 @@
+import {chromium} from 'playwright';import fs from 'fs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--allow-file-access-from-files']});
+const [w,h]=[+(process.argv[2]||844),+(process.argv[3]||390)];
+const p=await b.newPage({viewport:{width:w,height:h},hasTouch:true,isMobile:true});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,600)));
+await p.route('**/three.min.js',r=>r.fulfill({body:fs.readFileSync('node_modules/three/build/three.min.js'),contentType:'text/javascript'}));
+await p.goto('file:///home/claude/race/index.html');await p.waitForFunction(()=>window.game,null,{timeout:60000});await p.evaluate(()=>game.stop());
+await p.evaluate(()=>{Object.assign(game.opt,{steer:'wheel',mode:3,hcam:1,loc:'coast',night:0,way:0,diff:0});game.weather();game.begin();game.auto(1);game.go(3);game.auto(0);const H=game.HW;H.pol.bust=.999;const c=H.COPS.find(c=>c.on)||H.COPS[0];c.on=true;c.wreck=false;c.z=game.me.s-6;c.u=game.me.u;c.block=false;game.me.v=2;for(let i=0;i<4;i++){game.me.v=2;game.frame(1/60)}});
+await p.waitForTimeout(600);
+const q=()=>p.evaluate(()=>[game.HW.run().busted,!document.querySelector('#done').hidden,!document.querySelector('#cut').hidden]);
+await p.evaluate(()=>{game.go(5);game.FX.s=1;game.draw()});await p.waitForTimeout(1500);await p.evaluate(()=>{game.draw()});await p.screenshot({path:'s_p0.png',timeout:90000});
+await p.tap('#cutSkip',{force:true});await p.evaluate(()=>game.go(1));console.log('after skip',JSON.stringify(await q()));
+await p.evaluate(()=>{game.menu();game.setCar(1);game.begin();game.auto(1);game.go(3);game.auto(0)});console.log('restart',JSON.stringify(await q()));
+await p.evaluate(()=>{const H=game.HW;H.pol.bust=.999;const c=H.COPS[0];c.on=true;c.wreck=false;c.z=game.me.s-6;c.u=game.me.u;c.block=false;for(let i=0;i<4;i++){game.me.v=2;game.frame(1/60)}game.go(8.5);game.FX.s=1;game.draw()});await p.screenshot({path:'s_p1.png',timeout:90000});console.log('second bust',JSON.stringify(await q()));await p.evaluate(()=>{game.go(5.5);game.FX.s=1;game.draw()});await p.screenshot({path:'s_p2.png',timeout:90000});
+await p.evaluate(()=>{game.menu();game.draw()});console.log('menu in cut',JSON.stringify(await q()));
+await b.close();
