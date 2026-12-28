@@ -1,0 +1,9 @@
+# ===== TEAM E2: Dubai, London and New York =====
+import os
+_e2=[f for f in ('dubaiE2.js','londonE2.js','newyorkE2.js') if os.path.exists(f)]
+_th={'dubaiE2.js':"TH3.dubai={top:'#3f78ae',hor:'#e6d3b4',gr:'#b59b74',sunC:'#ffe2b4',sun:[.5,.5,-.55],si:3.5,hi:1.35,hemi:['#d8e2ea','#b09670'],fog:'#dccbb0',f:[110,880],exp:.9,hill:'#cdb592',ground:[1.32,1.06,.76],stars:0,cl:.35,e2:'sand',nohill:1,norail:0,left:false,mix:{'green-sedan-car':2,'beige-hatchback-car':1,'black-suv':4,'white-electric-car':4,'indian-decorated-truck':.4,'indian-state-transport-bus':.5,'auto-rickshaw':0}};BUILD.dubai=()=>E2.dubai.build();",
+'londonE2.js':"TH3.london={top:'#6f8397',hor:'#c3cad0',gr:'#6b6e6a',sunC:'#f3ece0',sun:[-.5,.6,-.45],si:1.9,hi:1.75,hemi:['#d2dbe4','#6d6c66'],fog:'#b4bcc3',f:[90,640],exp:.95,hill:'#8d99a2',ground:[.42,.44,.46],stars:0,cl:1.6,e2:'own',nohill:1,norail:1,left:true,mix:{'green-sedan-car':3,'beige-hatchback-car':4,'black-suv':2,'white-electric-car':2,'indian-decorated-truck':0,'indian-state-transport-bus':1,'auto-rickshaw':0}};BUILD.london=()=>E2.london.build();",
+'newyorkE2.js':"TH3.newyork={top:'#3a6ea6',hor:'#cfd6da',gr:'#63666a',sunC:'#ffe9cd',sun:[.45,.7,-.45],si:3.1,hi:1.7,hemi:['#d2deea','#74706a'],fog:'#bcc5cb',f:[130,800],exp:.92,hill:'#8d99a2',ground:[.42,.44,.46],stars:0,cl:.7,e2:'own',nohill:1,norail:1,ymid:1,left:false,mix:{'green-sedan-car':3,'beige-hatchback-car':1,'black-suv':4,'white-electric-car':3,'indian-decorated-truck':0,'indian-state-transport-bus':1,'auto-rickshaw':0}};BUILD.newyork=()=>E2.newyork.build();"}
+r("const cache={};let chunks=[],loc='';",open('kitE2.js').read()+''.join(open(f).read() for f in _e2)+''.join(_th[f] for f in _e2)+"\nconst cache={};let chunks=[],loc='';",1)
+r("mid1.visible=!opt.way;mid2.visible=!!opt.way;","mid1.visible=!opt.way;mid2.visible=!!opt.way;E2.apply(opt.loc,!!opt.night,!!opt.wet);",1)
+r("if(d){B2smoke(d);","if(d){if(TH3[opt.loc].e2)E2.tick(d);B2smoke(d);",1)

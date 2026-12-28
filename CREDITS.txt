@@ -106,3 +106,8 @@ https://github.com/dgreenheck/ez-tree  Arranged into clusters and recoloured for
 
 GRANDSTAND CROWD
 Pictures rendered from Microsoft Rocketbox avatars (MIT).
+
+MUMBAI AND DHAKA STREETS
+Buildings, shop fronts, signs, awnings, stalls, scooters, handcarts and cycle rickshaws are made in code for this
+game; all shop and product names are invented. The people on the footpaths are pictures rendered from
+Microsoft Rocketbox avatars (MIT): Male_Adult_02, 10, 15, 17 and Female_Adult_03, 05, 11, 14.
