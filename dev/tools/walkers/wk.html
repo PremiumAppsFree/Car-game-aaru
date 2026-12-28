@@ -1,0 +1,15 @@
+<body style="margin:0"><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+const m=new T.LoadingManager();m.setURLModifier(u=>/\.(tga|png|jpg)$/i.test(u)&&!u.startsWith('data:')&&!u.includes('/tex')?'data:image/gif;base64,R0lGODlhAQABAAAAACw=':u);const L=new FBXLoader(m),TL=new T.TextureLoader();
+const W=128,H=256,R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});R.setSize(W*3,H*3);document.body.append(R.domElement);const C=document.createElement('canvas');
+window.go=async(list,F)=>{C.width=W*list.length*2;C.height=H*F;const g=C.getContext('2d');g.imageSmoothingQuality='high';const info=[];
+const an={};for(const [k,f] of [['m','m_walk_neutral_01'],['f','f_walk_neutral_01']]){const o=await L.loadAsync(`/rb/Animations/all_animations_max_motextr_xy/${f}.max.fbx`);an[k]=o.animations.sort((a,b)=>b.tracks.length-a.tracks.length)[0];info.push(f,an[k].duration,an[k].tracks.length)}
+let k=0;for(const name of list){const S=new T.Scene();S.add(new T.HemisphereLight(0xffffff,0x777777,2.6));const d=new T.DirectionalLight(0xffffff,1.2);d.position.set(1,3,3);S.add(d);
+const o=await L.loadAsync(`/rb/Avatars/Adults/${name}/Export/${name}.fbx`);const ps=[];o.traverse(c=>{if(c.isMesh){const a=[].concat(c.material).map(x=>{const n=new T.MeshStandardMaterial({roughness:.8,name:x.name});ps.push(TL.loadAsync(`/tex/${name}__${x.name}.png`).then(t=>{t.colorSpace=T.SRGBColorSpace;n.map=t;if(/opacity/.test(x.name)){n.alphaTest=.5;n.side=2}n.needsUpdate=true},()=>{n.visible=false}));return n});c.material=a.length>1?a:a[0];c.frustumCulled=false}});await Promise.all(ps);S.add(o);
+const clip=an[name[0]==='F'?'f':'m'].clone();if(!k)info.push(clip.tracks.slice(0,6).map(t=>t.name).join());clip.tracks=clip.tracks.filter(t=>/quaternion$/.test(t.name)||/^Bip01\.position/.test(t.name));const mx=new T.AnimationMixer(o);mx.clipAction(clip).play();
+let root=null;o.traverse(b=>{if(b.isBone&&!root)root=b});const h=180,cam=new T.OrthographicCamera(-h*.2625,h*.2625,h*1.03,-h*.02,1,4000),v=new T.Vector3();
+for(let f=0;f<F;f++){mx.setTime(clip.duration*f/F);o.updateMatrixWorld(true);root.getWorldPosition(v);const x=v.x,z=v.z;for(const b of [0,1]){cam.position.set(x,0,z+(b?-900:900));cam.lookAt(x,0,z);d.position.set(1,3,b?-3:3);R.setClearAlpha(0);R.render(S,cam);g.drawImage(R.domElement,(k+b)*W,f*H,W,H)}}
+k+=2}return [C.toDataURL('image/png'),info]};
+window.ready=1;
+</script>

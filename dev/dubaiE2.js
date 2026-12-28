@@ -85,4 +85,4 @@ E2.dubai=(()=>{const {rr,pick,ri,sh}=E2;let K=null,cnt=0;
    g.add(inst(veg.bush[1],veg.mL,Array.from({length:60},(_,i)=>({x:i%2?12+ri(-1,1):-16.5+ri(-1,1),z:i*10+rr()*6,y:.05,r:rr()*6,s:.5+rr()*.35})),0));
    const ma=[];for(let z=20;z<CH;z+=40)ma.push({x:9.9,z});E2.cells(g,K.mast,m,ma);g.add(inst(K.gan[ci],m,[{x:0,z:300}],0));if(ci!==1)g.add(inst(K.over,m,[{x:0,z:470}],1));g.add(inst(K.bill[ci],m,[{x:36.5,z:120,r:.35},{x:-31,z:395,r:-.3}],0),inst(K.bill[(ci+2)%4],m,[{x:36.5,z:520,r:.35}],0));
    const pl=[];for(const a of ma)pl.push([4.5,a.z,16,24,'#ffd49a'],[20,a.z,16,24,'#ffd49a']);for(const s of [1,-1])for(let z=30;z<CH;z+=30)pl.push([s*39,z,16,26,'#ffb870']);E2.pools(g,pl);
-   return E2.seal(g)}}})();
+   const pe=[];for(const s of [1,-1])for(let z=4;z<CH-14;z+=9+rr()*16)pe.push({x:s>0?14.1:-(11+rr()*3.6),y:.1,z,s:.95+rr()*.1,b:rr()<.5,rg:6+rr()*7,st:rr()<.15});E1.crowd(g,pe,'b',[6,7,6,5,1,6,7,3]);return E2.seal(g)}}})();

@@ -113,8 +113,22 @@ const E1=(()=>{
   const n=7,cs=[[.75,.1,.12],[.1,.35,.65],[.9,.65,.1],[.08,.45,.25]];for(let i=0;i<n;i++){const a=-.35+i/n*2.0,b=-.35+(i+1)/n*2.0,P0=t=>[-.72+Math.sin(t)*.0-Math.cos(t)*.12+Math.max(0,Math.sin(t))*.35,1.28+Math.sin(t)*.52],[z0,y0]=P0(a),[z1,y1]=P0(b);G.Q([.45,y0,z0],[-.9,0,0],[0,y1-y0,z1-z0],'white',cs[i%4]);G.Q([-.45,y0,z0],[.9,0,0],[0,y1-y0,z1-z0],'white',cs[i%4].map(v=>v*.4))}return G.geo()});
  const poleG=()=>prop('pole',()=>join([[cyl(.09,.13,8.2,8),'#84827a',0,4.1,0],[box(1.7,.1,.1),'#4a4d4c',0,7.7,0],[box(1.2,.1,.1),'#4a4d4c',0,7.1,0],...[-.75,-.35,.35,.75].map(x=>[cyl(.04,.05,.14,6),'#c9c4b8',x,7.83,0]),[box(.42,.6,.35),'#6d7472',.2,5.2,-.2]]));
  // people: pictures of standing and walking adults, front and back
- let mP=null;const people=()=>{if(mP)return mP;mP=mat({color:0xffffff,roughness:1,side:T.DoubleSide,alphaTest:.45,envMapIntensity:.6,vertexColors:true});if(window.STREET){const im=new Image();mP.visible=false;im.onload=()=>{const t=new T.Texture(im);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;mP.map=t;mP.visible=true;mP.needsUpdate=true};im.src=STREET.walk}else mP.visible=false;return mP};
- const crowd=(o,l)=>{const p=[],n=[],u=[],c=[],ix=[];for(const a of l){const b=p.length/3,w=.4*(a.s||1),h=1.9*(a.s||1),q=a.r||0,X=Math.cos(q)*w,Z=Math.sin(q)*w,i=Math.floor(r()*8)*2+(a.b?1:0),t=.86+r()*.2;p.push(a.x+X,a.y,a.z+Z,a.x-X,a.y,a.z-Z,a.x-X,a.y+h,a.z-Z,a.x+X,a.y+h,a.z+Z);for(let j=0;j<4;j++){n.push(0,.35,-.94);c.push(t,t,t)}u.push((i+.02)/16,0,(i+.98)/16,0,(i+.98)/16,1,(i+.02)/16,1);ix.push(b,b+1,b+2,b,b+2,b+3)}const g=new T.BufferGeometry();for(const [k,a,s] of [['position',p,3],['normal',n,3],['uv',u,2],['color',c,3]])g.setAttribute(k,new T.Float32BufferAttribute(a,s));g.setIndex(ix);return flat(o,g,people())};
+ // sheets of 16 pictures by 8 steps: 8 people, front and back, through one recorded walk. The drawing is done in the vertex shader, so a full street costs one draw call
+ const PU={wT:{value:0},wC:{value:new T.Vector3()}},mPs={};
+ const walkV=q=>{bendV(q);Object.assign(q.uniforms,PU);q.vertexShader='attribute vec4 wk;attribute vec3 wq;uniform float wT;uniform vec3 wC;\n'+q.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
+vec3 wP=(modelMatrix*vec4(position,1.)).xyz;float wR=max(wk.z,.01),wS=wT*wk.x+wk.y*wR*2.,wM=mod(wS,wR*2.),wO=wk.x>0.?(wM<wR?wM:2.*wR-wM):0.;wP.z+=wO;
+float wB=wk.x>0.?(wM<wR?1.:0.):wq.z,wA=step(wP.z,wC.z);wB=abs(wB-wA);
+float wF=wk.x>0.?floor(mod(wT*wk.x/1.27*6.667+wk.y*8.,8.)):0.;
+#ifdef USE_MAP
+vMapUv=vec2((wq.x*2.+wB+uv.x)/16.,1.-(wF+1.-uv.y)/8.);
+#endif
+`).replace('#include <begin_vertex>',`#include <begin_vertex>
+{vec2 wD=wP.xz-wC.xz;float wL=max(length(wD),.5);vec2 wX=vec2(wD.y,-wD.x)/wL;transformed.xz+=wX*(.5-uv.x)*wq.y*.5;transformed.y+=uv.y*wq.y;transformed.z+=wO;}`)};
+ let ld=null;const loadW=()=>ld??=window.STREET?Promise.resolve():lib('walkers.js');setTimeout(()=>loadW().catch(()=>{ld=null}),2500);
+ const people=k=>{if(mPs[k])return mPs[k];const m=mat({color:0xffffff,roughness:1,side:T.DoubleSide,alphaTest:.45,envMapIntensity:.6,vertexColors:true}),d=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,alphaTest:.45,side:T.DoubleSide});m.onBeforeCompile=walkV;d.onBeforeCompile=q=>{walkV(q)};m.visible=false;m.userData.d=d;
+  loadW().then(()=>{const im=new Image();im.onload=()=>{const t=new T.Texture(im);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;m.map=d.map=t;m.visible=true;m.needsUpdate=d.needsUpdate=true};im.src=STREET[k]}).catch(()=>{});return mPs[k]=m};
+ // l: {x,y,z,s,b back to the camera,st standing,rg metres walked before turning,p which person}
+ const crowd=(o,l,k='a',ps=[0,1,2,3,4,5,6,7])=>{if(!l.length)return;const p=[],n=[],u=[],c=[],w=[],e=[],ix=[];for(const a of l){const b=p.length/3,t=.86+r()*.2,W=[a.st?0:1.05+r()*.45,r(),a.rg||5+r()*9],E=[a.p??ps[Math.floor(r()*ps.length)],1.86*(a.s||1),a.b?1:0];for(const [U,V] of [[0,0],[1,0],[1,1],[0,1]]){p.push(a.x,a.y,a.z);n.push(0,.35,-.94);c.push(t,t,t);u.push(U,V);w.push(...W,0);e.push(...E)}ix.push(b,b+1,b+2,b,b+2,b+3)}const g=new T.BufferGeometry();for(const [q,a,s] of [['position',p,3],['normal',n,3],['uv',u,2],['color',c,3],['wk',w,4],['wq',e,3]])g.setAttribute(q,new T.Float32BufferAttribute(a,s));g.setIndex(ix);const q=flat(o,g,people(k));q.customDepthMaterial=q.material.userData.d;return q};
  // cables: thin lines that hang between the poles
  let mW1=null;const cables=(o,l)=>{const p=[];for(const [a,b,sg] of l){let q=a;for(let i=1;i<=7;i++){const t=i/7,z=[0,1,2].map(j=>a[j]+(b[j]-a[j])*t);z[1]-=sg*4*t*(1-t);p.push(...q,...z);q=z}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));mW1??=bendy(new T.LineBasicMaterial({color:0x1b1d1e}));const q=new T.LineSegments(g,mW1);q.frustumCulled=false;o.add(q)};
  let gS=null,mAutoY=null;
@@ -143,9 +157,9 @@ const E1=(()=>{
     else if(a<(dh?.07:.12)&&!pr){for(let j=0;j<1+r()*2.4;j++){au.push({x:s*(10.35+r()*.2),y:.18,z,r:(r()-.5)*.12});z+=3.6}}
     else if(a<(dh?.55:0)&&!pr){for(let j=0;j<2+r()*3;j++){rk.push({x:s*(10.3+r()*.5),y:.18,z,r:(r()-.5)*.5});z+=2.5}}
     else if(a<(dh?.62:.36)){for(let j=0;j<2+r()*4;j++){sc.push({x:s*(10.3+r()*.25),y:.18,z,r:s*(1.0+r()*.25),c:hx(pk(['#c22a22','#1f4f8f','#e8e6e0','#2a2d30','#c9a227','#5d7f73']))});z+=.95}z+=1}
-    else if(a<.6){ca.push({x:s*10.6,y:.18,z:z+1,r:(r()-.5)*.3});pe.push({x:s*11.6,y:.18,z:z+1.4,r:(r()-.5)*.8});z+=4.4}
-    else if(a<.78){st.push({x:s*10.75,y:.18,z:z+1.3,r:0});for(let j=0;j<3;j++)pe.push({x:s*(10.1+r()*1.7),y:.18,z:z+3+r()*1.2,r:(r()-.5)*.8,b:r()<.5});pe.push({x:s*11.9,y:.18,z:z+1.4});z+=5.2}
-    else{for(let j=0;j<2+r()*3;j++)pe.push({x:s*ri(9.9,11.6),y:.18,z:z+r()*3,r:(r()-.5)*.6,b:r()<.5});z+=4}}
+    else if(a<.6){ca.push({x:s*10.6,y:.18,z:z+1,r:(r()-.5)*.3});pe.push({x:s*11.6,y:.18,z:z+1.4,st:1});z+=4.4}
+    else if(a<.78){st.push({x:s*10.75,y:.18,z:z+1.3,r:0});for(let j=0;j<3;j++)pe.push({x:s*(10.1+r()*1.7),y:.18,z:z+3+r()*1.2,st:1,b:r()<.5});pe.push({x:s*11.9,y:.18,z:z+1.4,st:1});z+=5.2}
+    else{for(let j=0;j<2+r()*3;j++)pe.push({x:s*ri(9.9,11.6),y:.18,z:z+r()*3,st:r()<.5,rg:3,b:r()<.5});z+=4}}
    for(let j=0;j<(pr?70:46);j++)pe.push({x:s*ri(12,pr?15.6:13),y:.18,z:r()*CH,s:.93+r()*.12,r:(r()-.5)*.5,b:r()<.5})}
   // poles on the screen-left side, crossing wires and rows of small flags
   for(let z=12;z<=CH+1;z+=dh?24:33.0){const q=Math.min(z,CH);if(z<CH)po.push({x:9.75,z,r:0,y:.1});const z1=z-(dh?24:33);for(const x of [-.75,-.35,.35,.75])wi.push([[9.75+x,7.95,Math.max(0,z1)],[9.75+x,7.95,q],.5+r()*.5]);if(dh)for(let j=0;j<4;j++)wi.push([[9.6,6.2-j*.12,Math.max(0,z1)],[9.6,6.2-j*.12,q],.8+r()*.9])}
@@ -160,14 +174,14 @@ const E1=(()=>{
   if(fly){const y=z=>{const q=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};return 7.6*Math.min(q((z-30)/120),q((570-z)/120))+.15},cx=-18.4,hw=4.4,cc=[.72,.72,.7];
    for(let z=30;z<570;z+=10){const a=y(z),b=y(z+10),d=b-a;G.Q([cx+hw,a,z],[-2*hw,0,0],[0,d,10],'plain',[.3,.3,.31]);G.Q([cx-hw,a-.9,z],[2*hw,0,0],[0,d,10],'plain',[.42,.42,.41]);for(const s of [1,-1]){const x=cx+s*hw;G.Q(s>0?[x,a-.9,z+10+0]:[x,a-.9,z],[0,s>0?0:d,s>0?-10:10],[0,1.85,0],'plain',cc);G.Q(s>0?[x-.2,a,z]:[x+.2,a,z+10],[0,0,s>0?10:-10],[0,.95,0],'plain',cc);G.Q([x+(s>0?0:.2),a+.95,z],[-.2,0,0],[0,d,10],'plain',cc)}}
    for(let z=80;z<530;z+=30){const h=y(z)-.9;if(h<2.2)continue;G.B(cx-.8,0,z-.8,cx+.8,h-1,z+.8,'plain',cc);G.B(cx-3.6,h-1.05,z-.9,cx+3.6,h,z+.9,'plain',cc);G.Q([cx+.81,.3,z+.8],[0,0,-1.6],[0,1.3,0],'art');G.Q([cx+.6,1.5,z-.81],[-1.2,0,0],[0,.55,0],'n'+Math.floor(r()*12))}
-   for(let z=100;z<500;z+=6.2)if(r()<.75){st.push({x:cx+2.6,y:.02,z,r:0});pe.push({x:cx+4.2,y:.02,z:z+r()*2,b:r()<.5})}}
+   for(let z=100;z<500;z+=6.2)if(r()<.75){st.push({x:cx+2.6,y:.02,z,r:0});pe.push({x:cx+4.2,y:.02,z:z+r()*2,st:1,b:r()<.5})}}
   flat(o,G.geo(),M);
   if(tr.length){o.add(inst(veg.oak[0],mK,tr));const l=inst(veg.oak[1],veg.mL,tr.map(a=>({...a,c:tone()})));o.add(l)}if(pal.length)o.add(inst(veg.palm[0],mK,pal),inst(veg.palm[1],veg.mF,pal));
   o.add(inst(tank(),mV,tk));o.add(inst(poleG(),mV,po));cables(o,wi);
   // small things are kept in 100 m pieces and drawn only near the player
   o.userData.sec=[];for(let j=0;j<CH/100;j++){const q=new T.Group(),z0=j*100+50;q.position.z=z0;const w=l=>l.filter(a=>Math.min(CH/100-1,Math.floor(a.z/100))===j).map(a=>({...a,z:a.z-z0})),S1=w(sc),C1=w(ca),T1=w(st),K1=w(rk);
    if(S1.length)q.add(inst(scooter(),P.ms??=mat({vertexColors:true,roughness:.4,metalness:.15}),S1.map(a=>({...a,c:new T.Color(...a.c)}))));if(C1.length)q.add(inst(cart(),mV,C1),inst(load(),M,C1));if(T1.length)q.add(inst(stall(),M,T1));if(K1.length)q.add(inst(rick(),mV,K1),inst(hood(),M,K1));parked(q,w(au),k);o.add(q);o.userData.sec.push(q)}
-  crowd(o,pe);lamps(o,la);signPool(o,pools.filter((_,j)=>j%2===0));o.userData.tri=G.n;return o};
+  crowd(o,pe,'a',dh?[0,1,2,4,5,0,1,6]:[0,1,2,3,4,5,6,7]);lamps(o,la);signPool(o,pools.filter((_,j)=>j%2===0));o.userData.tri=G.n;return o};
  // kerb and footpath strips replace the guard rails on city streets
  let kr=null;const kerbs=on=>{if(!kr&&on){const kt=(a,b)=>tex(cv(16,64,(g,w,h)=>{g.fillStyle=a;g.fillRect(0,0,w,h/2);g.fillStyle=b;g.fillRect(0,h/2,w,h/2);R1=9;for(let i=0;i<120;i++){g.fillStyle=`rgba(40,36,30,${r()*.3})`;g.fillRect(r()*w,r()*h,2+r()*5,1+r()*4)}}));
    const pv=tex(cv(256,256,(g,w,h)=>{g.fillStyle='#77736b';g.fillRect(0,0,w,h);R1=5;for(let y=0;y<8;y++)for(let x=-1;x<4;x++){const v=128+r()*44;g.fillStyle=`rgb(${v+10*(r()<.2)},${v-4},${v-14})`;g.fillRect(x*64+(y%2)*32+2,y*32+2,60,28);if(r()<.3){g.fillStyle='rgba(30,26,20,.18)';g.fillRect(x*64+(y%2)*32+2+r()*30,y*32+4,20+r()*20,16)}}for(let i=0;i<60;i++){g.fillStyle='rgba(60,20,14,.28)';g.beginPath();g.arc(r()*w,r()*h,1+r()*3,0,7);g.fill()}}));
@@ -175,7 +189,7 @@ const E1=(()=>{
 
  const vs=new T.Vector3();
  return {street,ms,MS,kerbs,CE,maker,
-  near(c){for(const h of chunks)if(h.userData.sec)for(const q of h.userData.sec){const z=vs.setFromMatrixPosition(q.matrixWorld).applyMatrix4(c.matrixWorldInverse).z;q.visible=z<110&&z>(opt.q<1?-150:-250);if(q.userData.au)q.userData.au.visible=z>(opt.q<1?-110:-190)}},
+  crowd,near(c,d=0){PU.wT.value=(PU.wT.value+d)%3600;PU.wC.value.setFromMatrixPosition(c.matrixWorld);for(const h of chunks)if(h.userData.sec)for(const q of h.userData.sec){const z=vs.setFromMatrixPosition(q.matrixWorld).applyMatrix4(c.matrixWorldInverse).z;q.visible=z<110&&z>(opt.q<1?-150:-250);if(q.userData.au)q.userData.au.visible=z>(opt.q<1?-110:-190)}},
   rh:()=>!(TH3[opt.loc]?.left??!['us','ae'].includes(opt.country)),
   sk:()=>(opt.night?1:0)+(opt.dusk&&!opt.night?'d':''),
   // called at the end of setLoc

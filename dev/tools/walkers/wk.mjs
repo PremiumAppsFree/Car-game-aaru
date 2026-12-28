@@ -1,0 +1,3 @@
+import {chromium} from '/home/claude/race/node_modules/playwright/index.mjs';import fs from 'fs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});const p=await b.newPage();p.on('pageerror',e=>console.log(e.message));p.on('console',e=>e.type()==='error'&&console.log(e.text().slice(0,150)));
+await p.goto('http://127.0.0.1:8765/wk.html');await p.waitForFunction(()=>window.ready);p.setDefaultTimeout(500000);const [u,i]=await p.evaluate(([l,f])=>go(l,f),[process.argv[2].split(','),+process.argv[4]]);console.log(JSON.stringify(i));fs.writeFileSync(process.argv[3],Buffer.from(u.split(',')[1],'base64'));await b.close();

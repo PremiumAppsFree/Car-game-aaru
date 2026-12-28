@@ -110,7 +110,8 @@ Pictures rendered from Microsoft Rocketbox avatars (MIT).
 MUMBAI AND DHAKA STREETS
 Buildings, shop fronts, signs, awnings, stalls, scooters, handcarts and cycle rickshaws are made in code for this
 game; all shop and product names are invented. The people on the footpaths are pictures rendered from
-Microsoft Rocketbox avatars (MIT): Male_Adult_02, 10, 15, 17 and Female_Adult_03, 05, 11, 14.
+Microsoft Rocketbox avatars (MIT): Male_Adult_02, 10, 15, 17, 19 and Female_Adult_01, 03, 05, 06, 09, 10, 11, 14.
+walkers.js holds them walking, posed with the Rocketbox clips m_walk_neutral_01 and f_walk_neutral_01 (MIT).
 
 DRIVABLE EVERYDAY AND HEAVY VEHICLES
 Drivable everyday vehicles (auto rickshaw, bus, truck, SUV, sedan, hatchback, small electric car)

@@ -1,5 +1,5 @@
 # Team E1: country maps framework, Mumbai, Dhaka, sunset sky, wet street mirror (one file, run after teamD2)
-r("const BUILD={","window.STREET||={};\n"+open('streets.js').read()+open('mapsE1.js').read()+open('wetE1.js').read()+"const BUILD={",1)
+r("const BUILD={",open('mapsE1.js').read()+open('wetE1.js').read()+"const BUILD={",1)
 r("const cache={};let chunks=[],loc='';","BUILD.mumbai=i=>E1.street('mumbai',i||0);BUILD.dhaka=i=>E1.street('dhaka',i||0);\nconst dusk=t=>t.stars?t:{...t,top:'#33456f',hor:'#ff9c5e',gr:'#4a3b36',sunC:'#ffa964',sun:[.5,.15,.85],si:2.5,hi:1.05,hemi:['#a99ab8','#5e4a3e'],fog:'#c08a72',f:[t.f[0]*.8,t.f[1]*.9],exp:1,hill:'#5f4a55',stars:.001,cl:1.15,ul:1};\nconst cache={};let chunks=[],loc='';",1)
 r("const setLoc=n=>{loc=n+(opt.night?1:0);const t=opt.night?dark(TH3[n]):TH3[n];","const setLoc=n=>{loc=n+E1.sk();const t=opt.night?dark(TH3[n]):opt.dusk?dusk(TH3[n]):TH3[n];U.ul.value=t.ul||0;",1)
 r("hills.visible=n!=='snow';","hills.visible=n!=='snow'&&!TH3[n].flat;",1)
