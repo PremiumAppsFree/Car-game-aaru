@@ -14,5 +14,6 @@ The game itself does not load these files: it uses the converted versions in the
 | sounds/effects | Gunshots, footsteps, metal and impact sounds | game-sound-effects package (OpenGameArt, Kenney) | CC0 |
 | fonts | Saira font | Omnibus-Type / Fontsource | SIL Open Font License |
 
-The spoken lines were generated with Kokoro-82M (Apache 2.0) and a Coqui Bengali VITS model (Apache 2.0);
-the scripts are in ../dev/tools. The voice models themselves (hundreds of MB) are not stored here.
+| voice-models | Kokoro-82M and the Coqui Bengali VITS model that made the spoken lines (split into parts, see its README) | hexgrad / mobassir94 | Apache 2.0 |
+
+The scripts that use these files are in ../dev/tools.
