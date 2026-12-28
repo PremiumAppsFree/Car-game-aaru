@@ -18,6 +18,8 @@ Version: 1.1
 
 ## Nothing is loaded from other websites
 Everything the game needs is in this repository: three.js, models, textures, sounds, voices and the font.
+Full copies of all original sources (3D models, Rocketbox characters and motion capture, sound libraries,
+voice models, npm packages) are kept on the [`originals`](../../tree/originals) branch.
 
 ## Run locally
 Open `index.html` in a browser, or serve the folder with any static web server.
