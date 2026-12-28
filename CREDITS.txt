@@ -111,3 +111,10 @@ MUMBAI AND DHAKA STREETS
 Buildings, shop fronts, signs, awnings, stalls, scooters, handcarts and cycle rickshaws are made in code for this
 game; all shop and product names are invented. The people on the footpaths are pictures rendered from
 Microsoft Rocketbox avatars (MIT): Male_Adult_02, 10, 15, 17 and Female_Adult_03, 05, 11, 14.
+
+DRIVABLE EVERYDAY AND HEAVY VEHICLES
+Drivable everyday vehicles (auto rickshaw, bus, truck, SUV, sedan, hatchback, small electric car)
+  Built from the same CC0 vehicle models by mint.gg as the traffic. Changed for this game: wheels split, windscreen opened,
+  own lamps, mirrors, seats, liveries, painted panels, names and emblems.
+  Textures enlarged with the ESRGAN model of UpscalerJS by Kevin Scott (MIT licence, https://upscalerjs.com).
+  The painted panels, signs and emblems are drawn by the game itself.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Marine Circuit</title>
-<meta name="claude:search" content="A 3D car racing game. In the main mode the player sits in a 3D cockpit and weaves through endless highway traffic on a coast, desert or night city road, earning coins to upgrade any of ten cars. There is also a police chase mode, a stunt arena with ramps, day and night driving with headlights, and horns. In circuit mode the player races five rivals around a seaside hill circuit in dry or rainy weather, with nitro boost, drifting, wheelies and 360 spins, or drives freely. Steering is by tilting the phone, turning an on-screen wheel, sliding a thumb, touch buttons or a keyboard, with adjustable sensitivity. Also known as a racing simulator or arcade racer.">
+<meta name="claude:search" content="A 3D car racing game. In the main mode the player sits in a 3D cockpit and weaves through endless highway traffic on a coast, desert or night city road, earning coins to upgrade any of 17 vehicles. There is also a police chase mode, a stunt arena with ramps, day and night driving with headlights, and horns. In circuit mode the player races five rivals around a seaside hill circuit in dry or rainy weather, with nitro boost, drifting, wheelies and 360 spins, or drives freely. Steering is by tilting the phone, turning an on-screen wheel, sliding a thumb, touch buttons or a keyboard, with adjustable sensitivity. Also known as a racing simulator or arcade racer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-512.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -48,7 +48,7 @@
  <button class="arr" id="next" aria-label="Next car"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
 <section class="sheet" id="menu">
  <div class="tabs" role="tablist"><button role="tab" data-t="car">Car</button><button role="tab" data-t="race">Race</button><button role="tab" data-t="ctl">Controls</button><button role="tab" data-t="dsp">Display</button><span class="coin"><i></i><b id="coins">0</b></span></div>
- <div class="pane" id="p-car"><div class="hd"><h2 id="cn">Loading</h2><span id="cc"></span></div><p id="cd"></p><div class="stat" id="cs"></div><div class="sw" data-k="col"></div><div class="row" id="stR"><span>Stickers</span><div class="seg many" data-k="stk"><button data-v="0">None</button><button data-v="1">Twin</button><button data-v="2">Offset</button><button data-v="3">Wave</button><button data-v="4">Number</button><button data-v="5">Shards</button></div></div><div id="ups"></div></div>
+ <div class="pane" id="p-car"><div class="seg" id="cats" role="group" aria-label="Vehicle type"><button type="button" data-c="0">Cars</button><button type="button" data-c="1">Everyday</button><button type="button" data-c="2">Heavy</button></div><div class="hd"><h2 id="cn">Loading</h2><span id="cc"></span></div><p id="cd"></p><div class="stat" id="cs"></div><div class="sw" data-k="col"></div><div class="row" id="stR"><span>Stickers</span><div class="seg many" data-k="stk"><button data-v="0">None</button><button data-v="1">Twin</button><button data-v="2">Offset</button><button data-v="3">Wave</button><button data-v="4">Number</button><button data-v="5">Shards</button></div></div><div id="ups"></div></div>
  <div class="pane" id="p-race" hidden>
   <div class="row"><span>Mode</span><div class="seg many" data-k="mode"><button data-v="2">Highway</button><button data-v="3">Police</button><button data-v="4">Arena</button><button data-v="0">Circuit</button><button data-v="1">Free</button></div></div>
   <div class="row" data-m="23"><span>Location</span><div class="seg many" data-k="loc"><button data-v="coast">Coast</button><button data-v="village">Village</button><button data-v="city">City</button><button data-v="desert">Desert</button><button data-v="snow">Snow</button><button data-v="mumbai">Mumbai</button><button data-v="dhaka">Dhaka</button><button data-v="dubai">Dubai</button><button data-v="london">London</button><button data-v="newyork">New York</button></div></div>
@@ -124,6 +124,7 @@
 <script src="trees.js"></script>
 <script src="people.js"></script>
 <script src="vehicles.js"></script>
+<script src="pveh-tex.js"></script>
 <script src="real-sounds.js"></script>
 <script src="voices-in.js"></script>
 <script src="voices-us.js"></script>

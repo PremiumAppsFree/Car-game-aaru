@@ -123,7 +123,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--w)*8) calc(var(--w)*18);font-size:calc(var(--w)*14);font-weight:600}
 .stat div div{height:calc(var(--w)*6);border-radius:calc(var(--w)*3);background:var(--deep);margin-top:calc(var(--w)*3);overflow:hidden}.stat i{display:block;height:100%;background:#fff;transition:width .25s}
 .row{display:grid;grid-template-columns:calc(var(--w)*84) minmax(0,1fr);align-items:center;gap:calc(var(--w)*10)}.row>span{font-weight:600;font-size:calc(var(--w)*15)}
-.seg{display:flex;background:var(--deep);border-radius:calc(var(--w)*10);padding:calc(var(--w)*3)}
+#cats{margin-bottom:calc(var(--w)*8);flex:none}#cats button{min-height:calc(var(--w)*34);font-size:calc(var(--w)*14)}.seg{display:flex;background:var(--deep);border-radius:calc(var(--w)*10);padding:calc(var(--w)*3)}
 .seg button{flex:1;min-height:calc(var(--w)*42);background:none;border-radius:calc(var(--w)*8);font-weight:600;font-size:calc(var(--w)*15);color:var(--soft);padding:0 calc(var(--w)*4)}
 .seg button[aria-pressed=true]{background:#fff;color:#07222a}
 .many{flex-wrap:wrap}.many button{flex:1 0 32%}.sw{display:flex;gap:calc(var(--w)*4);justify-content:space-between;max-width:calc(var(--w)*400)}.sw button{width:calc(var(--w)*40);height:calc(var(--w)*40);border-radius:50%;border:calc(var(--w)*4) solid var(--panel);outline:calc(var(--w)*2) solid transparent}
