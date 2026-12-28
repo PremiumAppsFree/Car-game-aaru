@@ -13,8 +13,8 @@ if(PCM&&PCM.D.mpv&&PCM.D.compact){const NEW={
    BT:[[l[2][0],l[0][1]*.93,.2,.6,.9,.7],[l[2][1],l[0][1]*.93,.2,.6,.9,.7]],CT:[[l[2][0],l[1][1],.8,.6],[l[2][1],l[1][1],.8,.6]],ex:[[.5,.3,l[2][0]+.06]]})})}""",1)
 
 # wheels made of real parts: rounded tyre with tread and sidewall, dished rim, hub, nuts, brake behind
-r("const OWNW={aero:(r,w,s)=>{","""const hqW=(r,w,s,t)=>{const V=(x,y)=>new T.Vector2(x,y),hw=w/2,N=48,rz=-s*Math.PI/2,L=[],
- rim={truck:.6,bus:.6,auto:.56,mud:.6,alloy:.69}[t],silver={truck:'#aeb4b8',bus:'#c2c7ca',auto:'#b9bec2',mud:'#c5cacd',alloy:'#d3d8db'}[t];
+r("const OWNW={aero:(r,w,s)=>{","""const hqW=(r,w,s,t,o)=>{const V=(x,y)=>new T.Vector2(x,y),hw=w/2,N=48,rz=-s*Math.PI/2,L=[],
+ rim={truck:.6,bus:.6,auto:.56,mud:.6,alloy:.69,six:.69,ten:.7,mesh:.71,dish:.72}[t],silver=o?.rim||{truck:'#aeb4b8',bus:'#c2c7ca',auto:'#b9bec2',mud:'#c5cacd'}[t]||'#d3d8db';
  const lathe=(pts,col,off=0)=>L.push([new T.LatheGeometry(pts.map(p=>V(...p)),N),col,s*off,0,0,0,0,rz]);
  // tyre: bead, bulging sidewall, shoulder, tread face
  lathe([[r*rim,-hw*.78],[r*(rim+.07),-hw*.98],[r*.86,-hw*1.06],[r*.945,-hw*.97],[r*.985,-hw*.8],[r,-hw*.6],[r,hw*.6],[r*.985,hw*.8],[r*.945,hw*.97],[r*.86,hw*1.06],[r*(rim+.07),hw*.98],[r*rim,hw*.78]],'#111214');
@@ -26,12 +26,14 @@ r("const OWNW={aero:(r,w,s)=>{","""const hqW=(r,w,s,t)=>{const V=(x,y)=>new T.Ve
  const face=t==='truck'||t==='bus'?.3:.55;
  // inner barrel, brake disc and caliper seen through the rim
  lathe([[r*rim*.99,-hw*.75],[r*rim*.99,hw*.72]],'#303336');
- L.push([cyl(r*rim*.86,r*rim*.86,w*.05,N),'#5d6165',-s*hw*.12,0,0,0,0,Math.PI/2],[box(w*.16,r*.2,r*.34),'#b3201a',-s*hw*.02,r*rim*.6,-r*.12,.35,0,0],[cyl(r*rim*.97,r*rim*.97,.01,N),'#101113',-s*hw*.6,0,0,0,0,Math.PI/2]);
+ L.push([cyl(r*rim*.86,r*rim*.86,w*.05,N),'#5d6165',-s*hw*.12,0,0,0,0,Math.PI/2],[box(w*.16,r*.2,r*.34),o?.cal||'#b3201a',-s*hw*.02,r*rim*.6,-r*.12,.35,0,0],[cyl(r*rim*.97,r*rim*.97,.01,N),'#101113',-s*hw*.6,0,0,0,0,Math.PI/2]);
  // outer lip
  lathe([[r*(rim+.012),hw*.8],[r*rim*1.0,hw*.98],[r*rim*.93,hw*.93],[r*rim*.9,hw*.7]],silver);
  const at=(a,q,x)=>[s*hw*x,Math.cos(a)*r*q,Math.sin(a)*r*q];
- if(t==='alloy'||t==='mud'){const n=t==='mud'?6:5,dbl=t==='alloy';
-  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;for(const d of dbl?[-.13,.13]:[0]){const q=rim*.57,m=a+d*.55;L.push([box(w*.09,r*rim*.82,r*(dbl?.055:.12)),silver,...at(m,q,.7),m,0,d*0])}}
+ if(t!=='truck'&&t!=='bus'&&t!=='auto'){const n={alloy:5,mud:6,six:6,ten:10,mesh:12,dish:5}[t],x=t==='dish'?.34:.7,arm=(m,wd,d,xx)=>L.push([box(w*d,r*rim*.82,r*wd),silver,...at(m,rim*.57,xx),m,0,0]);
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;if(t==='alloy')for(const d of [-.13,.13])arm(a+d*.55,.055,.09,x);else if(t==='mesh')for(const q of [-1,1])L.push([box(w*.06,r*rim*.86,r*.028),silver,...at(a,rim*.57,x+q*.02),a+q*.32,0,0]);else arm(a,t==='ten'?.05:t==='dish'?.15:.12,.09,x)}
+  if(t==='dish'){lathe([[r*rim*.93,hw*.93],[r*rim*.84,hw*.9],[r*rim*.8,hw*.4]],silver);L.push([cyl(r*.2,r*.2,w*.1,24),silver,s*hw*.34,0,0,0,0,Math.PI/2])}
+  if(t==='mesh')L.push([new T.TorusGeometry(r*rim*.55,r*.012,5,N),silver,s*hw*.72,0,0,0,Math.PI/2,0]);
   lathe([[r*.19,hw*.66],[r*.17,hw*.82],[r*.09,hw*.86],[.001,hw*.87]],silver);
   L.push([cyl(r*.055,r*.055,w*.05,20),'#15171a',s*hw*.89,0,0,0,0,Math.PI/2]);for(let i=0;i<5;i++)L.push([cyl(r*.022,r*.022,w*.06,8),'#44484c',...at(i*Math.PI*.4+.3,.125,.86),0,0,Math.PI/2])}
  else{ // pressed steel: dished disc, hand holes, hub and wheel nuts

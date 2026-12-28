@@ -4,7 +4,9 @@ A 3D car racing and police chase game that runs in the browser (phone and PC). B
 
 **Play:** https://premiumappsfree.github.io/car-game-aaru/ (after GitHub Pages is turned on)
 
-Version: 1.9
+Version: 2.0
+
+2.0: Workshop with parts bought one by one, wheel designs, separate part colours, spoilers, neon and your name on the car (in-game coins only).
 
 1.9: properly built wheels, better bodies for the SUV, sedan, hatchback and electric car, rebuilt HUD editor.
 
