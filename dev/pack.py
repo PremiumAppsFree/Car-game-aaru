@@ -14,6 +14,7 @@ h=re.sub(r'<style>.*?</style>\n?','',h,flags=re.S).replace('</head>','<link rel=
 for n,c in [('index.html',h),('style.css',css),('game.js',js),('three.min.js',lib),('sounds.js',snd),('car-model.js',car),('textures.js',tx),('people.js',ppl),('vehicles.js',veh),('real-sounds.js',rs)]+[(f'voices-{c}.js',v) for c,v in vo.items()]: open(f'{out}/source/{n}','w').write(c)
 open(out+'/CREDITS.txt','w').write(open('credits.txt').read())
 shutil.copy('node_modules/three/LICENSE',out+'/source/three-LICENSE.txt')
+shutil.copy('manifest.json',out+'/source/manifest.json');shutil.copy('icon-512.png',out+'/source/icon-512.png')
 open(out+'/README.txt','w').write('''MARINE CIRCUIT
 
 PLAY
