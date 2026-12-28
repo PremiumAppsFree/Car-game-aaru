@@ -21,11 +21,11 @@ const FARM=(()=>{let R0=7;const r=()=>{R0=(R0*16807)%2147483647;return R0/214748
  const farm=(list,seed)=>{R0=seed*977+13;const m=mats(),g=new T.Group(),by=[[],[],[],[],[]],cr=[[],[],[]],bund=[],pd=P1();
   for(const a of list){const t=[0,0,0,1,1,2,2,3,4][Math.floor(r()*9)];by[t].push({x:a.x,z:a.z,y:a.y,sx:a.sx,sz:a.sz,s:1,c:tint()});
    for(const s of [-1,1]){bund.push({x:a.x+s*(a.sx/2+.5),z:a.z,y:a.y,sx:.7,sy:.22+r()*.1,sz:a.sz+1.6,s:1},{x:a.x,z:a.z+s*(a.sz/2+.7),y:a.y,sx:a.sx,sy:.2,sz:.7,s:1})}
-   if(a.x>0&&a.x<60&&t<3)for(let i=0;i<9;i++)for(let j=0;j<16;j++)cr[t].push({x:a.x+((i+.5)/9-.5)*a.sx+r()*.9-.45,z:a.z+((j+.5)/16-.5)*a.sz+r()*.7-.35,y:a.y,r:r()*6,sx:1.3+r()*.8,sy:(t===0?.55:.8)+r()*.35,sz:1.3+r()*.8,s:1,c:tint()})}
+   if(a.x>0&&a.x<60&&t<3)for(let i=0,I=opt.q<1?6:9,J=opt.q<1?10:16;i<I;i++)for(let j=0;j<J;j++)cr[t].push({x:a.x+((i+.5)/I-.5)*a.sx+r()*.9-.45,z:a.z+((j+.5)/J-.5)*a.sz+r()*.7-.35,y:a.y,r:r()*6,sx:1.3+r()*.8,sy:(t===0?.55:.8)+r()*.35,sz:1.3+r()*.8,s:1,c:tint()})}
   by.forEach((l,t)=>{if(l.length)g.add(inst(pd,m.ground[t],l,0))});cr.forEach((l,t)=>{if(l.length)g.add(inst(card,m.crop[t],l,0))});
   const bd=new T.CylinderGeometry(.5,.72,1,4,1,false,Math.PI/4);bd.scale(1.4142,1,1.4142);bd.translate(0,.3,0);g.add(inst(bd,m.mud,bund,0));return g};
  // loose clumps of long grass in patches, so open ground is not a flat sheet
- const wild=(n,x0,x1,y,seed,len)=>{R0=seed*613+5;const l=[];for(let k=0;k<n;k++){const s=r()<.5?1:-1,x=x0+(x1-x0)*r()**1.4,z=r()*len,c=tint(),h=.3+r()*.5;for(let i=0;i<5;i++)l.push({x:s*(x+r()*3-1.5),z:z+r()*3-1.5,y,r:r()*6,sx:.8+r()*.8,sy:h*(.7+r()*.6),sz:.8+r()*.8,s:1,c})}return inst(card,mats().wild,l,0)};
+ const wild=(n,x0,x1,y,seed,len)=>{R0=seed*613+5;const l=[];for(let k=0,N=opt.q<1?n>>1:n;k<N;k++){const s=r()<.5?1:-1,x=x0+(x1-x0)*r()**1.4,z=r()*len,c=tint(),h=.3+r()*.5;for(let i=0;i<5;i++)l.push({x:s*(x+r()*3-1.5),z:z+r()*3-1.5,y,r:r()*6,sx:.8+r()*.8,sy:h*(.7+r()*.6),sz:.8+r()*.8,s:1,c})}return inst(card,mats().wild,l,0)};
  // shop fronts for the foot of the towers
  let S=null;const shops=()=>{if(S)return S;const names=['MARINE CAFE','BOOK HOUSE','CITY PHARMACY','SAGAR SWEETS','MOTO SPARES','FRESH MART','CHAI CORNER','LENS & FRAME'],cols=['#a82d22','#155e75','#2f6b34','#b7791f','#4b3a78','#22303a'];
   return S=[0,1].map(v=>mat({map:canvas(1024,128,(g,w,h)=>{g.fillStyle='#8d8981';g.fillRect(0,0,w,h);for(let i=0;i<5;i++){const x=i*w/5,c=cols[(i*2+v*3)%6];g.fillStyle='#2b2f33';g.fillRect(x+8,44,w/5-16,84);
