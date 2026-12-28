@@ -178,3 +178,9 @@ html:lang(hi) .seg button,html:lang(bn) .seg button{font-size:calc(var(--w)*13.5
 html:lang(hi) .tabs button,html:lang(bn) .tabs button{font-size:calc(var(--w)*14)}
 #ups button{padding:calc(var(--w)*8) calc(var(--w)*7);font-size:calc(var(--w)*13);column-gap:4px}#ups b{overflow:hidden;text-overflow:ellipsis}
 #menu .go,.bot{box-shadow:0 calc(var(--sb) + var(--w)*24) 0 var(--panel),0 -6px 10px var(--panel)}
+#maps{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--w)*10);padding-bottom:calc(var(--w)*10)}
+#maps button{position:relative;padding:0;border-radius:calc(var(--w)*10);overflow:hidden;background:#1b1f23;aspect-ratio:16/9;outline:calc(var(--w)*3) solid transparent;outline-offset:calc(var(--w)*-3)}
+#maps img{display:block;width:100%;height:100%;object-fit:cover}
+#maps b{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--w)*14) calc(var(--w)*10) calc(var(--w)*6);text-align:left;font-size:calc(var(--w)*15);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+#maps button[aria-pressed=true]{outline-color:var(--hot)}#maps button[aria-pressed=true] img{opacity:1}#maps button img{opacity:.86}
+@media (max-width:900px){.tabs{gap:calc(var(--w)*12)}}

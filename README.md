@@ -4,7 +4,7 @@ A 3D car racing and police chase game that runs in the browser (phone and PC). B
 
 **Play:** https://premiumappsfree.github.io/car-game-aaru/ (after GitHub Pages is turned on)
 
-Version: 1.7
+Version: 1.8
 
 ## Features
 - Circuit race, highway, police chase, night, rain, cockpit view, garage with 17 vehicles
@@ -16,6 +16,7 @@ Version: 1.7
 - Edge-to-edge full screen, and a HUD editor to move, resize and fade every button
 - Five country maps: Mumbai, Dhaka, Dubai, London, New York, with their own streets, signs and traffic; monsoon rain with road reflections, sunset sky
 - Ten player cars with their own steering wheel, gears, redline, number plate and stickers
+- Maps tab with a picture of all 12 places: Coast, Village, City, Desert, Snow, Mumbai, Dhaka, Dubai, London, New York, Circuit, Arena
 - People who walk along the footpaths in all five cities, from recorded human walks
 - Drivable everyday and heavy vehicles: auto rickshaw, bus, decorated truck, SUV, sedan, hatchback and electric car, with their own speeds, gears and cockpits
 - Highway drifting and U-turns, wheels that spin on every vehicle, crash damage to traffic and police cars
