@@ -3,6 +3,7 @@
    into the chosen language as it appears, so nothing in the game logic changes. */
 const I18N=(()=>{
 const E={
+"Bend left":["बाएँ मोड़", "বাঁয়ে বাঁক"],"Bend right":["दाएँ मोड़", "ডানে বাঁক"],"Go straight":["सीधे चलें", "সোজা যান"],"Arriving soon":["पहुँचने वाले हैं", "পৌঁছে যাচ্ছেন"],"Auto":["ऑटो", "অটো"],"Automatic gears":["ऑटोमैटिक गियर", "অটোমেটিক গিয়ার"],"Manual gears":["मैनुअल गियर", "ম্যানুয়াল গিয়ার"],"Mid-engine supercar":["मिड-इंजन सुपरकार", "মিড-ইঞ্জিন সুপারকার"],"Navigation":["नेविगेशन", "নেভিগেশন"],"Gearbox button":["गियरबॉक्स बटन", "গিয়ারবক্স বোতাম"],"Music button":["संगीत बटन", "গানের বোতাম"],
 "Fire Mountain":["ज्वालामुखी", "আগুনের পাহাড়"],
 "Light":["लाइट", "লাইট"],"Under lights button":["नीचे की लाइट का बटन", "নিচের আলোর বোতাম"],"Hyperbike 1100 cc":["हाइपरबाइक 1100 cc", "হাইপারবাইক ১১০০ সিসি"],
 'Slide':['स्लाइड','স্লাইড'],'Damage':['नुकसान','ক্ষতি'],'Police stars':['पुलिस स्टार','পুলিশ স্টার'],

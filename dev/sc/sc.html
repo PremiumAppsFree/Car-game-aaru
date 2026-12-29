@@ -1,0 +1,16 @@
+<!doctype html><script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script><body style="margin:0"><script type="module">
+import * as T from 'three';import {GLTFLoader} from '../node_modules/three/examples/jsm/loaders/GLTFLoader.js';import {RoomEnvironment} from '../node_modules/three/examples/jsm/environments/RoomEnvironment.js';
+const R=new T.WebGLRenderer({antialias:true});R.setSize(1400,500);R.toneMapping=T.ACESFilmicToneMapping;document.body.append(R.domElement);const S=new T.Scene();S.background=new T.Color(0x9aa3ab);S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const b64=a=>{const u=new Uint8Array(a.buffer);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const avg=m=>{const c=m.color.clone();if(m.map?.image){const k=document.createElement('canvas');k.width=k.height=16;const g=k.getContext('2d');g.drawImage(m.map.image,0,0,16,16);const d=g.getImageData(0,0,16,16).data;let r=0,q=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];q+=d[i+1];b+=d[i+2]}c.multiply(new T.Color().setRGB(r/65280,q/65280,b/65280,T.SRGBColorSpace))}return c};
+const under=(o,re)=>{for(let q=o;q;q=q.parent)if(re.test(q.name))return true;return false};
+window.go=async f=>{const s=(await new GLTFLoader().loadAsync(f)).scene;S.add(s);s.updateMatrixWorld(true);
+ let i=0;R.setScissorTest(true);for(const [dx,dz] of [[1,.9],[1,-.9]]){const c=new T.PerspectiveCamera(30,1.4,.1,100);c.position.set(dx*5.2,1.9,dz*5.2);c.lookAt(0,.5,0);R.setViewport(i*700,0,700,500);R.setScissor(i*700,0,700,500);R.render(S,c);i++}
+ const G={},W={},mats={};const v=new T.Vector3();
+ s.traverse(o=>{if(!o.isMesh||/^COL|_LOD/.test(o.name))return;const wh=['FL','FR','RL','RR'].find(k=>under(o,new RegExp('^Wheel_'+k)));if(wh){(W[wh]??=new T.Box3()).expandByObject(o,true);if(wh[1]==='R')return}
+  const ge=o.geometry,P=ge.attributes.position,I=ge.index;for(const [mi,m] of [].concat(o.material).entries()){const N=m.name;mats[N]=[avg(m).getHexString(),m.metalness,m.transparent];let k;
+   if(/Collision|Belt|Pedal|Gap|^Plate$/.test(N))return;
+   if(wh)k=wh[0]==='F'?'fw':'rw';else if(/Paint/.test(N))k='paint';else if(/^Glass|Lens$/.test(N))k='glass';else if(/LED_Red|Lens_Red|Lamp_RedDark/.test(N))k='tail';else if(/^LED$|Projector|Reflector/.test(N))k='head';else k=m.metalness>.55?'metal':'matte';
+   const c=avg(m),g=G[k]??={p:[],c:[]},use=!/paint|glass|head|tail/.test(k);for(let j=0;j<I.count;j++){v.fromBufferAttribute(P,I.getX(j)).applyMatrix4(o.matrixWorld);g.p.push(v.x,v.y,v.z);if(use)g.c.push(c.r,c.g,c.b)}}});
+ const w={};for(const k in W){const c=W[k].getCenter(new T.Vector3()),z=W[k].getSize(new T.Vector3());w[k]=[c.x,c.y,c.z,z.y/2]}const b=new T.Box3().setFromObject(s);
+ const out={};for(const k in G)out[k]={t:G[k].p.length/9,p:b64(new Float32Array(G[k].p)),c:G[k].c.length?b64(new Float32Array(G[k].c)):null};return {G:out,w,b:[b.min.toArray(),b.max.toArray()],mats}};window.ready=1</script>

@@ -1,7 +1,7 @@
 import re,os,shutil,zipfile
 s=open('index.html').read();lib=open('node_modules/three/build/three.min.js').read();assert '</script' not in lib
 snd=open('sounds.js').read();car=open('car-model.js').read();pc=open('player-cars.js').read()  # CARM
-tx=open('textures.js').read();ppl=open('people.js').read();veh=open('vehicles.js').read();rs=open('real-sounds.js').read();bk=open('bike-model.js').read()+open('bike2-model.js').read()+open('photo-tex.js').read()+open('trees2.js').read();pvt=open('pveh-tex.js').read();wkr=open('walkers.js').read();hd=open('people-hd.js').read();trs=open('trees.js').read();vo={c:open(f'voices-{c}.js').read() for c in ('in','us','uk','bn')}
+tx=open('textures.js').read();ppl=open('people.js').read();veh=open('vehicles.js').read();rs=open('real-sounds.js').read();bk=open('bike-model.js').read()+open('bike2-model.js').read()+open('photo-tex.js').read()+open('trees2.js').read()+open('super-cars.js').read();pvt=open('pveh-tex.js').read();wkr=open('walkers.js').read();hd=open('people-hd.js').read();trs=open('trees.js').read();vo={c:open(f'voices-{c}.js').read() for c in ('in','us','uk','bn')}
 out='Marine-Circuit';shutil.rmtree(out,ignore_errors=True);os.makedirs(out+'/source')
 s2=s.replace("const getLib=async()=>{for","const getLib=async()=>{if(window.THREE){T=window.THREE;return}for");assert s2!=s
 s2=re.sub(r'<claude-share.*?</claude-share>','',s2)

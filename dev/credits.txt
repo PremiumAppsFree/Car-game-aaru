@@ -131,3 +131,7 @@ ADDED IN VERSION 2.7
 - "Race Sport Bike", "Motorcycle Helmet", "Oak Tree" and "Flowering Shrub" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed: repainted black and green, fewer polygons, textures reduced, rider posed on the bike, leaves recoloured for cherry blossom and cypress. Used for the "Toofan X1100" motorcycle, which is not a copy of any maker's model.
 - Photo textures from Poly Haven (https://polyhaven.com), CC0: clay_roof_tiles_02, red_brick_03, rock_face, sandstone_blocks_04, plastered_wall, castle_wall_slates, roof_slates_02. Reduced in size.
 - The volcano, lava, fire, smoke and birds are made in code for this game.
+
+ADDED IN VERSION 2.8
+- "Mid-Engine Supercar" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0. Changed: fewer polygons, plate removed, repainted. Used for the "Trishul V10", which is not a copy of any maker's model.
+- Eight more engine sound sets from Stunt Rally 3 by CryHam (https://github.com/stuntrally/stuntrally3), CC BY 4.0, produced with Engine Simulator by Ange Yaghi. Cut into loops and levelled.
