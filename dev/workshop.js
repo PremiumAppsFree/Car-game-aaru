@@ -31,10 +31,19 @@ const extras=(m,k,d)=>{const body=m.ext[0];if(!body?.geometry.attributes.positio
    const q=new T.Mesh(join(L),new T.MeshPhysicalMaterial({vertexColors:true,roughness:.28,metalness:.4,clearcoat:1}));q.castShadow=true;m.b.add(q);m.ext.push(q)}
   if(d.neon){const c=NEON[d.neon],t=geoC.neonT??=(()=>{const x=new T.CanvasTexture(cv(128,256,g=>{g.filter='blur(14px)';g.strokeStyle='#fff';g.lineWidth=20;g.beginPath();g.roundRect(30,32,68,192,28);g.stroke();g.lineWidth=7;g.stroke()}));return x})();
    const q=new T.Mesh(new T.PlaneGeometry(hx*3.1,(b.max.z-b.min.z)*1.3),new T.MeshBasicMaterial({map:t,color:c==='rgb'?'#fff':c,transparent:true,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}));if(c==='rgb')q.onBeforeRender=rgb();q.rotation.x=-Math.PI/2;q.position.set(0,.07,(b.max.z+b.min.z)/2);q.renderOrder=2;m.g.add(q)}
-  // a lamp under each of the four corners, with its pool of light on the road
-  if(d.lamp){const c=LAMPS[d.lamp],isR=c==='rgb',pool=new T.MeshBasicMaterial({map:glowT(),color:isR?'#fff':c,transparent:true,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}),bulb=new T.MeshBasicMaterial({color:isR?'#fff':c,toneMapped:false});
-   for(const sx of [1,-1])for(const sz of [1,-1]){const x=sx*hx*.82,z=sz>0?b.max.z-.45:b.min.z+.45;
-    const p=new T.Mesh(new T.PlaneGeometry(1.9,1.9),pool);p.rotation.x=-Math.PI/2;p.position.set(x*1.12,.085,z);p.renderOrder=3;const l=new T.Mesh(new T.SphereGeometry(.06,10,8),bulb);l.position.set(x,Math.max(.2,b.min.y+.04),z);if(isR){p.onBeforeRender=rgb();l.onBeforeRender=rgb()}m.g.add(p,l)}}};
+  lamps(m,k,d)};
+// a lamp under each of the four corners: a coloured pool on the road that shows by day, plus a glow at night
+const lamps=(m,k,d)=>{if(m.lampG){m.g.remove(m.lampG);m.lampG=null}d.lamp??=3;const body=m.ext[0];if(!d.lamp||!body?.geometry.attributes.position)return;body.geometry.boundingBox||body.geometry.computeBoundingBox();
+  const bx=body.geometry.boundingBox,b=k.bike?{min:{z:-1.05,y:.16},max:{z:1.05}}:bx,hx=k.bike?.34:bx.max.x,c=LAMPS[d.lamp],isR=c==='rgb',col=isR?'#fff':c,G=m.lampG=new T.Group();
+  const soft=new T.MeshBasicMaterial({map:glowT(),color:col,transparent:true,opacity:.85,depthWrite:false,toneMapped:false}),pool=new T.MeshBasicMaterial({map:glowT(),color:col,transparent:true,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}),bulb=new T.MeshBasicMaterial({color:col,toneMapped:false});
+  const put=(q,x,y,z,o)=>{q.position.set(x,y,z);q.renderOrder=o;if(isR)q.onBeforeRender=rgb();G.add(q);return q};
+  for(const sx of [1,-1])for(const sz of [1,-1]){const x=sx*hx*.86,z=sz>0?b.max.z-.3:b.min.z+.3,y=Math.max(.17,b.min.y+.02);
+    for(const [mt,size,h,o] of [[soft,1.7,.07,2],[pool,2.3,.09,3]]){const p=new T.Mesh(new T.PlaneGeometry(size,size),mt);p.rotation.x=-Math.PI/2;put(p,x*1.25,h,z,o)}
+    if(!k.bike)put(new T.Mesh(new T.BoxGeometry(.05,.035,.05),bulb),x*1.03,y,z,0);const halo=new T.Sprite(new T.SpriteMaterial({map:glowT(),color:col,transparent:true,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}));halo.scale.set(.55,.55,1);put(halo,x*1.08,y,z,4)}
+  if(!k.bike)for(const sx of [1,-1])put(new T.Mesh(new T.BoxGeometry(.035,.035,(b.max.z-b.min.z)*.52),bulb),sx*hx*.9,Math.max(.17,b.min.y+.02),(b.max.z+b.min.z)/2,0);
+  m.g.add(G)};
+const lampNext=(m,ki)=>{const d=gar(ki);d.lamp=((d.lamp??3)+1)%LAMPS.length;(d.own||={}).lamp=1;save();lamps(m,KIT[ki],d);return LN[d.lamp]};
+const lampSet=(m,ki)=>lamps(m,KIT[ki],gar(ki));
 const look=(m,ki)=>{const d=gar(ki),k=KIT[ki];
   if(d.body&&m.paint&&!basic(k))m.paint.color.set(d.body);
   wheels(m,k,d);zones(m,k,d);finish(m,d);
@@ -60,7 +69,7 @@ const draw=()=>{const box=$('wsBody');if(!box)return;const k=KIT[opt.car],d=gar(
    if(!k.real)for(const [z,n] of ZONES){head(box,n);if(d.own[z])colours(box,INK,d[z],c=>{d[z]=c;redo()});else grid(box,[{n:'Unlock separate colour',sub:ZP+' coins',go:()=>{if(!pay(z,ZP))return;d[z]='#15181a';redo()}}],'wsl')}}
   if(!k.pv){head(box,'Window tint');grid(box,GN.map((n,i)=>{const p=i>1?200:0,on=(d.glass||0)===i;return {n,on,sub:price(d,'g'+i,p,on),go:()=>{if(!pay('g'+i,p))return;d.glass=i;redo()}}}))}}
  else if(sec==='extras'){if(!k.hv){head(box,'Spoiler');grid(box,SPOIL.map(([n,p],i)=>{const on=(d.sp||0)===i;return {n,on,sub:price(d,'s'+i,p,on),go:()=>{if(!pay('s'+i,p))return;d.sp=i;redo()}}}));if(d.sp){head(box,'Spoiler colour');colours(box,INK,d.spc,c=>{d.spc=c;redo()})}}
-  head(box,'Corner lights under the car');grid(box,LN.map((n,i)=>{const on=(d.lamp||0)===i;return {n,on,sub:price(d,'lamp',i?300:0,on),go:()=>{if(i&&!pay('lamp',300))return;d.lamp=i;redo()}}}));
+  head(box,'Corner lights under the car');grid(box,LN.map((n,i)=>{const on=(d.lamp??3)===i;return {n,on,sub:on?'On':'Free',go:()=>{d.lamp=i;redo()}}}));
   head(box,'Neon under the car');grid(box,NEON.map((c,i)=>({c:c==='rgb'?'conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red)':c,n:'Neon '+i,on:(d.neon||0)===i,go:()=>{if(i&&!pay('neon',600))return;d.neon=i;redo()}})),'wsc');if(!d.own.neon)box.append(el('p','note2','Neon kit: 600 coins, every colour included.'))}
  else if(sec==='music'){head(box,'Car stereo');box.append(STEREO.panel(true));box.append(el('p','note2','The three tunes are made for this game. Songs you add stay on this device.'))}
  else{head(box,'Your name on the back of the car');const f=el('input','wsName');f.id='wsName';f.maxLength=14;f.placeholder='Type a name';f.value=d.name||'';f.autocomplete='off';box.append(f);
@@ -69,5 +78,5 @@ const draw=()=>{const box=$('wsBody');if(!box)return;const k=KIT[opt.car],d=gar(
 $('wsTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sec=b.dataset.s;draw()};
 $('wsOpen').onclick=()=>tab('shop');
 document.querySelector('.sw[data-k=col]').addEventListener('click',e=>{if(e.target.closest('button'))delete gar().body},true);
-return {tune,look,nameOf,draw,gar}})();
+return {tune,look,nameOf,draw,gar,lampNext,lampSet}})();
 window.__ws=WS;

@@ -3,7 +3,7 @@ import base64,io
 from PIL import Image as _I
 def _th(k):
   i=_I.open(f'thumbs/{k}.webp').convert('RGB');b=io.BytesIO();i.save(b,'WEBP',quality=74,method=6);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
-_M=[('coast','Coast'),('village','Village'),('city','City'),('desert','Desert'),('snow','Snow'),('mumbai','Mumbai'),('dhaka','Dhaka'),('dubai','Dubai'),('london','London'),('newyork','New York'),('cairo','Egypt'),('kyoto','Japan'),('provence','France'),('circuit','Circuit'),('arena','Arena')]
+_M=[('coast','Coast'),('village','Village'),('city','City'),('desert','Desert'),('snow','Snow'),('mumbai','Mumbai'),('dhaka','Dhaka'),('dubai','Dubai'),('london','London'),('newyork','New York'),('cairo','Egypt'),('kyoto','Japan'),('provence','France'),('volcano','Fire Mountain'),('circuit','Circuit'),('arena','Arena')]
 r('<button role="tab" data-t="race">Race</button>','<button role="tab" data-t="map">Maps</button><button role="tab" data-t="race">Race</button>',1)
 r(' <div class="pane" id="p-race" hidden>',' <div class="pane" id="p-map" hidden><div id="maps">'+''.join(f'<button type="button" data-l="{k}"><img alt="" src="{_th(k)}"><b>{n}</b></button>' for k,n in _M)+'</div></div>\n <div class="pane" id="p-race" hidden>',1)
 r("for(const i of ['car','race','ctl','dsp'])","for(const i of ['car','map','race','ctl','dsp'])",1)

@@ -43,7 +43,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #wheel svg{width:100%;height:100%;display:block}
 [data-steer=btn] #wheel,[data-steer=slide] #wheel,[data-steer=wheel] :is(#bL,#bR,#slide){display:none}
 #bB,#bG{border-radius:calc(var(--u)*18)}#bG{height:calc(var(--u)*124)!important}#bB{height:calc(var(--u)*92)!important}
-#bW{--s:calc(var(--u)*68);right:calc(var(--u)*206);bottom:calc(var(--u)*64)}[data-auto="1"] #bW{right:calc(var(--u)*24);bottom:calc(var(--u)*140)}
+#bUg{--s:calc(var(--u)*54);left:calc(var(--u)*14);top:calc(var(--sat,0px) + var(--u)*132)}@media(orientation:portrait){#bUg{top:calc(var(--sat,0px) + var(--u)*236)}}#rv{inset:calc(var(--u)*99 + (var(--u) - 1px)*110) 0 auto!important}#bW{--s:calc(var(--u)*68);right:calc(var(--u)*206);bottom:calc(var(--u)*64)}[data-auto="1"] #bW{right:calc(var(--u)*24);bottom:calc(var(--u)*140)}
 #slide{position:absolute;left:0;bottom:0;width:48%;height:62%;pointer-events:auto;touch-action:none}
 #slide div{position:absolute;left:calc(var(--u)*24);right:calc(var(--u)*14);max-width:calc(var(--u)*260);bottom:calc(var(--u)*52);height:calc(var(--u)*56);border-radius:calc(var(--u)*28);background:#0a0c0e80;border:calc(var(--u)*2) solid #ffffff59}
 #slide i{position:absolute;left:50%;top:50%;width:calc(var(--u)*62);height:calc(var(--u)*62);margin:calc(var(--u)*-31);border-radius:50%;background:#fff;box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) #0006}

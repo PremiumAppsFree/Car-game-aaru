@@ -1,36 +1,43 @@
 # motorcycle with rider (CC0 bike, Rocketbox rider)
 bk_js=r'''
-const BKG={};const bkArr=(s,C)=>{const u=Uint8Array.from(atob(s),c=>c.charCodeAt(0));return new C(u.buffer)};
+const BKGS={};const bkArr=(s,C)=>{const u=Uint8Array.from(atob(s),c=>c.charCodeAt(0));return new C(u.buffer)};
 const bkGeo=(d,dy,dz)=>{const g=new T.BufferGeometry(),p=Float32Array.from(bkArr(d.p,Int16Array),v=>v/8000);if(dy||dz)for(let i=0;i<p.length;i+=3){p[i+1]-=dy;p[i+2]-=dz}g.setAttribute('position',new T.BufferAttribute(p,3));
  g.setAttribute('normal',new T.BufferAttribute(bkArr(d.n,Int8Array),3,true));if(d.c)g.setAttribute('color',new T.BufferAttribute(Float32Array.from(bkArr(d.c,Uint8Array),v=>Math.pow(v/255,2.2)),3));
  g.setAttribute('uv',new T.BufferAttribute(d.u?Float32Array.from(bkArr(d.u,Int16Array),v=>v/16000):new Float32Array(p.length/3*2),2));g.setIndex(new T.BufferAttribute(bkArr(d.i,d.big?Uint32Array:Uint16Array),1));return g};
-const makeBike=(ki,col)=>{const k=KIT[ki],D=window.BIKE,g=new T.Group(),b=new T.Group();g.rotation.order='YXZ';const sx=+opt.driver===2?'f':'m',r=D.rider[sx];
+// the rider is alive: the upper body moves into the bend and tucks down at speed, hands and feet stay on the controls
+const lively=(g,seat)=>{const p=g.attributes.position,a=new Float32Array(p.count*3),b=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const w=clamp((p.getY(i)-seat-.04)/.42,0,1),u=w*w*(3-2*w);a[i*3]=u;b[i*3+1]=-u*.55;b[i*3+2]=u}g.morphAttributes.position=[new T.BufferAttribute(a,3),new T.BufferAttribute(b,3)];g.morphTargetsRelative=true;return g};
+const rideAnim=(m,c)=>{const [b,...h]=m.pil,v=clamp(Math.abs(c.v)/70,0,1);m.lk=mix(m.lk||0,m.roll,.12);const x=-m.lk*.17+Math.sin(clock*1.7)*.004,f=v*.045+(c.boost?.035:0)-(c.brk?.05*v:0);m.tk=mix(m.tk||0,f,.08);const j=Math.sin(clock*47)*.0016*v+Math.sin(clock*1.7)*.003;
+ b.morphTargetInfluences[0]=x;b.morphTargetInfluences[1]=m.tk;for(const q of h){q.position.set(x,m.hd[1]-m.tk*.55+j,m.hd[2]+m.tk);q.rotation.set(m.tk*1.2,-m.lk*.55+Math.sin(clock*.43)*.05*(1-v),-m.lk*.5)}};
+const makeBike=(ki,col)=>{const k=KIT[ki],D=k.bike2?window.BIKE2:window.BIKE,BKG=BKGS[k.n]??={},g=new T.Group(),b=new T.Group();g.rotation.order='YXZ';const sx=+opt.driver===2?'f':'m',r=D.rider[sx];
  const G=BKG.b??={...Object.fromEntries(['paint','metal','matte','glass','head','tail'].map(n=>[n,bkGeo(D.bike[n])])),fw:bkGeo(D.bike.fw,D.ft[0],D.ft[1]),rw:bkGeo(D.bike.rw,D.rt[0],D.rt[1])};
- const Q=BKG[sx]??=(()=>{const img=new Image(),t=new T.Texture(img);img.onload=()=>t.needsUpdate=true;img.src=r.tex;t.flipY=true;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return {body:bkGeo(r.body),helmet:bkGeo(r.helmet),visor:bkGeo(r.visor),trim:bkGeo(r.trim),mat:mat({map:t,roughness:.78,side:T.DoubleSide})}})();
+ const Q=BKG[sx]??=(()=>{const img=new Image(),t=new T.Texture(img);img.onload=()=>t.needsUpdate=true;img.src=r.tex;t.flipY=true;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const B2=window.BIKE2,h=B2.rider[sx],ho=h.head;return {body:lively(bkGeo(r.body),D.seat[1]),helmet:bkGeo(h.helmet,ho[1],ho[2]),visor:bkGeo(h.visor,ho[1],ho[2]),trim:bkGeo(h.trim,ho[1],ho[2]),hm:mat({map:(()=>{const i2=new Image(),t2=new T.Texture(i2);i2.onload=()=>t2.needsUpdate=true;i2.src=B2.htex;t2.flipY=false;t2.colorSpace=T.SRGBColorSpace;t2.wrapS=t2.wrapT=T.RepeatWrapping;t2.anisotropy=8;return t2})(),roughness:.16,metalness:.1,envMapIntensity:1.3}),mat:mat({map:t,roughness:.78,side:T.DoubleSide})}})();
  const MT=BKG.mt??={metal:mat({vertexColors:true,roughness:.28,metalness:.85,envMapIntensity:1.3,side:T.DoubleSide}),matte:mat({vertexColors:true,roughness:.62,metalness:.15,side:T.DoubleSide}),wheel:mat({vertexColors:true,roughness:.5,metalness:.35,side:T.DoubleSide}),glass:mat({color:0xdfe9ee,roughness:.05,metalness:.2,transparent:true,opacity:.28,side:T.DoubleSide}),visor:mat({color:0x0b0f14,roughness:.04,metalness:.9,envMapIntensity:1.5}),trim:mat({color:0x15171a,roughness:.55,side:T.DoubleSide})};
- const paint=paintMat(col);paint.side=T.DoubleSide;const E=new T.BufferGeometry();E.setAttribute('position',new T.Float32BufferAttribute([],3));
- const M=(ge,m,sh=1)=>{const q=new T.Mesh(ge||E,m);if(!ge)q.frustumCulled=false;q.castShadow=!!sh&&!!ge;b.add(q);return q};
- const body=M(G.paint.clone(),paint);body.userData.keep=1;const cab=M(G.glass.clone(),MT.glass,0);cab.renderOrder=2;M(G.metal.clone(),MT.metal);M(G.matte.clone(),MT.matte);
+ const paint=paintMat(k.bike2?0x07090a:col);paint.side=T.DoubleSide;if(k.bike2)Q.mat.color.setHex(0x77777f);const E=new T.BufferGeometry();E.setAttribute('position',new T.Float32BufferAttribute([],3));
+ const pil=[],M=(ge,m,sh=1)=>{const q=new T.Mesh(ge||E,m);if(!ge)q.frustumCulled=false;q.castShadow=!!sh&&!!ge;b.add(q);return q};
+ const body=M(G.paint.clone(),paint);body.userData.keep=1;const cab=M(G.glass.clone(),k.bike2?MT.smoke??=mat({color:0x14181b,roughness:.06,metalness:.3,transparent:true,opacity:.62,side:T.DoubleSide}):MT.glass,0);cab.renderOrder=2;M(G.metal.clone(),MT.metal);M(G.matte.clone(),MT.matte);
  M(G.head.clone(),mat({color:0xe8eef2,roughness:.08,emissive:0xfff3da,emissiveIntensity:.9,side:T.DoubleSide}),0);const tail=mat({color:0x8a120c,roughness:.2,emissive:0xff1606,emissiveIntensity:.6,side:T.DoubleSide});M(G.tail.clone(),tail,0);
- for(const [ge,m] of [[Q.body,Q.mat],[Q.helmet,paint],[Q.visor,MT.visor],[Q.trim,MT.trim]]){const q=M(ge.clone(),m);q.userData.pilot=1}
+ for(const [ge,m] of [[Q.body,Q.mat],[Q.helmet,Q.hm],[Q.visor,MT.visor],[Q.trim,MT.matte]]){const q=M(ge.clone(),m);q.userData.pilot=1;pil.push(q);if(ge!==Q.body)q.position.set(0,r.head[1],r.head[2])}
  const ext=b.children.slice();const hood=new T.Mesh(E,paint);hood.visible=false;b.add(hood);if(!k.g){k.g={};flames(k,k.g)}const fl=new T.Mesh(k.g.flame,mFlame);fl.position.z=k.g.fz;fl.visible=false;fl.renderOrder=4;b.add(fl);
  const wh=[];for(const [ge,c,fr] of [[G.rw,D.rt,false],[G.fw,D.ft,true]]){const h=new T.Group(),w=new T.Mesh(ge,MT.wheel);w.castShadow=true;h.position.set(0,c[0],c[1]);h.userData.dy=c[0]-k.WR-.012;h.userData.r=c[2];h.add(w);b.add(h);wh.push([h,w,fr])}
  const bl=new T.Mesh(new T.PlaneGeometry(.75,2.5),mBlob);bl.rotation.x=-Math.PI/2;bl.position.set(0,.05,0);bl.renderOrder=1;g.add(bl);g.add(b);scene.add(g);
- return {ext,hood,k,fl,g,b,cab,wh,tail,paint,roll:0,pit:0,rv:0,pv:0,spin:0}};
+ return {pil,hd:r.head,ext,hood,k,fl,g,b,cab,wh,tail,paint,roll:0,pit:0,rv:0,pv:0,spin:0}};
 '''
 # build it where the other vehicle kits are made
 r("const makeCar=(ki,col,no,lo)=>{const m=dress(KIT[ki].pv?","const makeCar=(ki,col,no,lo)=>{if(KIT[ki].bike)return makeBike(ki,col);const m=dress(KIT[ki].pv?")
 r("const vTop=k=>{",bk_js+"const vTop=k=>{")
-r("extra('VEH','vehicles.js')","extra('BIKE','bike-model.js'),extra('VEH','vehicles.js')")
+r("extra('VEH','vehicles.js')","extra('BIKE','bike-model.js'),extra('BIKE2','bike2-model.js'),extra('PHT','photo-tex.js'),extra('TR2','trees2.js'),extra('VEH','vehicles.js')")
 # added after the other vehicles so their numbers stay the same
 r("PV.forEach(k=>{if(window.VEH?.[k.pv]){ENG[k.n]=k.eng;KIT.push(k)}});","PV.forEach(k=>{if(window.VEH?.[k.pv]){ENG[k.n]=k.eng;KIT.push(k)}});\n"+r'''if(window.BIKE){const i=KIT.length;ENG['Falak R4']=[12500,1400,6,.07,.35,1.05,'i6',1.42];
  KIT.push({bike:1,cat:3,n:'Falak R4',c:'Sport motorcycle',t:'Two wheels and a rider. Very quick off the line, leans hard into bends and lifts its front wheel.',st:[94,96,84,66,96],P:160,D:.00058,mu:1.0,tr:.66,bk:.95,nos:1,snd:1.45,wh:.8,mass:.28,AX:[BIKE.rt[1],BIKE.ft[1]],WR:BIKE.ft[0],WRr:BIKE.rt[0],TR:.02,bc:[1.12,.95],xl:-1.1,xw:-.65,seat:[0,1.2,BIKE.seat[2]],W:.8,BT:[[-1.04,.22,.3,.6,.85,.7],[1.04,.22,.3,.6,.85,.7]],ex:[[.12,.45,-.95]],hn:[['h7',1.1,1]]});
+ gearing(KIT[i]);PLY[i]=[[.6,-1.0],[.72,.9]];BGY[i]=[.95,.7]}
+if(window.BIKE2){const i=KIT.length,B=window.BIKE2;ENG['Toofan X1100']=[14500,1500,6,.06,.3,1.2,'i6',1.55];
+ KIT.push({bike:1,bike2:1,cat:3,n:'Toofan X1100',c:'Hyperbike 1100 cc',t:'Our fastest machine. A full racing body with wings, built for 400 km/h.',st:[100,100,90,78,100],P:420,D:.00029,mu:1.12,tr:.66,bk:1.05,nos:1,snd:1.6,wh:.8,mass:.3,AX:[B.rt[1],B.ft[1]],WR:B.ft[0],WRr:B.rt[0],TR:.02,bc:[1.12,.95],xl:-1.1,xw:-.65,seat:[0,1.12,B.seat[2]],W:.8,BT:[[-1.04,.22,.3,.6,.85,.7],[1.04,.22,.3,.6,.85,.7]],ex:[[.14,.75,-.9]],hn:[['h7',1.1,1]]});
  gearing(KIT[i]);PLY[i]=[[.6,-1.0],[.72,.9]];BGY[i]=[.95,.7]}
 ''')
 # its own shelf in the garage
 r('<button type="button" data-c="2">Heavy</button>','<button type="button" data-c="2">Heavy</button><button type="button" data-c="3">Bikes</button>')
 # leans into the bend like a real two-wheeler
-r("m.rv+=((-c.ay*.0062*(m.k.rl||1)-m.roll)*150-m.rv*14)*e","m.rv+=m.k.bike?((clamp(Math.atan(c.ay/9.81),-.7,.7)-m.roll)*60-m.rv*13)*e:((-c.ay*.0062*(m.k.rl||1)-m.roll)*150-m.rv*14)*e")
+r("m.rv+=((-c.ay*.0062*(m.k.rl||1)-m.roll)*150-m.rv*14)*e","m.k.bike&&rideAnim(m,c);m.rv+=m.k.bike?((clamp(Math.atan(c.ay/9.81),-.7,.7)-m.roll)*60-m.rv*13)*e:((-c.ay*.0062*(m.k.rl||1)-m.roll)*150-m.rv*14)*e")
 r("for(const [h,,f] of m.wh)if(f){","for(const [h,,f] of m.wh)if(f&&!m.k.bike){")
 r("a.rotation.y=f?-c.steer*","a.rotation.y=f&&!m.k.bike?-c.steer*")
 r("h.rotation.y=f?.32:0","h.rotation.y=f&&!m.k.bike?.32:0")
@@ -48,4 +55,18 @@ r("man0=[X(W2*.5),cz+zs]","man0=[X(me.m.k.bike?.03:W2*.5),cz+zs]")
 r("inCar(v.x-cx,v.z-(cz+zs),W2*.92)?.16:","!me.m.k.bike&&inCar(v.x-cx,v.z-(cz+zs),W2*.92)?.16:")
 r("const headRoom=(c,p)=>{const h=bone(p,'Bip01_Head');","const headRoom=(c,p)=>{if(me.m.k.bike&&p===c.man&&Math.abs(p.g.position.x-c.cx)<1)return -1;const h=bone(p,'Bip01_Head');")
 # workshop: a motorcycle takes body colour, but not car wheels, spoilers or zone paint
-r("if(d.body&&m.paint&&!basic(k))m.paint.color.set(d.body);","if(d.body&&m.paint&&!basic(k))m.paint.color.set(d.body);if(k.bike)return m;")
+r("if(d.body&&m.paint&&!basic(k))m.paint.color.set(d.body);","if(d.body&&m.paint&&!basic(k))m.paint.color.set(d.body);if(k.bike){lamps(m,k,d);return m}")
+
+# a "Light" button on the driving screen: steps through the under-vehicle lamp colours
+r('<div class="pad" id="bW" role="button">Wheelie</div>','<div class="pad" id="bW" role="button">Wheelie</div>\n  <div class="pad" id="bUg" role="button">Light</div>')
+r("'bH','bW','bHn',","'bH','bW','bUg','bHn',")
+r("bH:'Handbrake',","bH:'Handbrake',bUg:'Under lights button',")
+r("#bW{--s:calc(var(--u)*68);right:calc(var(--u)*206);bottom:calc(var(--u)*64)}","#bUg{--s:calc(var(--u)*54);left:calc(var(--u)*14);top:calc(var(--sat,0px) + var(--u)*132)}@media(orientation:portrait){#bUg{top:calc(var(--sat,0px) + var(--u)*236)}}#rv{inset:calc(var(--u)*99 + (var(--u) - 1px)*110) 0 auto!important}#bW{--s:calc(var(--u)*68);right:calc(var(--u)*206);bottom:calc(var(--u)*64)}")
+r("window.game={","setInterval(()=>{const m=me.m;if(m&&!m.lampT&&m.ext){m.lampT=1;WS.lampSet(m,opt.car)}if(KIT[opt.car]?.bike&&!opt.bkc){opt.bkc=1;if(opt.hcam===0)opt.hcam=1;if(opt.cam===2)opt.cam=0;save()}},400);\n$('bUg').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(document.body.dataset.hudedit)return;const n=WS.lampNext(me.m,opt.car);if(HW.on){if(opt.hcam===0)opt.hcam=1}else if(opt.cam===2)opt.cam=0;$('bUg').textContent=n==='Off'?'Light':n});\nwindow.game={")
+
+# birds with a round body, broad feathered wings and real plumage colours, flying closer
+r("const BIRDS=(()=>{const n=27,g=new T.BufferGeometry(),P=[];","const BIRDS=(()=>{const n=27,g=new T.BufferGeometry(),P=[],CO=[];const RG=[[.58,.012,.004],[.5,.05,.03],[.4,.085,.05],[.25,.12,.03],[.02,.13,.02],[-.22,.09,.02],[-.42,.04,.03]],pt=(i,a)=>{const [z,rd,y]=RG[i];return [Math.cos(a)*rd,y+Math.sin(a)*rd*.9,z]};for(let i=0;i<6;i++)for(let k=0;k<8;k++){const a=k*Math.PI/4,e=a+Math.PI/4,A=pt(i,a),B=pt(i,e),C=pt(i+1,e),D=pt(i+1,a);P.push(...A,...B,...C,...A,...C,...D);const c=i<1?[.85,.5,.12]:Math.sin(a+.4)<0?[.72,.7,.67]:[.30,.27,.25];for(let q=0;q<6;q++)CO.push(...c)}const WN=[[.1,.26,-.16],[.5,.33,-.2],[.95,.22,-.2],[1.35,.04,-.24],[1.62,-.2,-.32]];for(const s of [1,-1])for(let i=0;i<4;i++){const [x,f,b]=WN[i],[X,F,B]=WN[i+1];P.push(s*x,.03,f,s*X,.03,F,s*X,.03,B, s*x,.03,f,s*X,.03,B,s*x,.03,b);const c=i>2?[.05,.05,.05]:i>1?[.16,.14,.13]:[.33,.29,.26];for(let q=0;q<6;q++){const e=q===2||q>3?.6:1;CO.push(c[0]*e,c[1]*e,c[2]*e)}}for(const s of [1,-1]){P.push(0,.03,-.34,s*.16,.03,-.72,0,.03,-.66);CO.push(.3,.27,.25,.1,.09,.09,.1,.09,.09)}")
+r(" for(const s of [1,-1])P.push(0,0,.34, s*.85,0,0, 0,0,-.12,  s*.85,0,0, s*1.5,0,-.34, 0,0,-.12);\n P.push(0,.02,.5, .09,0,-.1, -.09,0,-.1, 0,0,-.1, .14,0,-.5, -.14,0,-.5);g.setAttribute('position',new T.Float32BufferAttribute(P,3));"," g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(CO,3));")
+r("m=new T.MeshBasicMaterial({color:0x1d2126,side:T.DoubleSide});","m=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});")
+r("R0=150+f*55,row","R0=62+f*48,row")
+r("y=22+f*9+Math.sin(","y=15+f*10+Math.sin(")

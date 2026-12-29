@@ -1,0 +1,7 @@
+<!doctype html><script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script><body><script type="module">
+import * as T from 'three';import {GLTFLoader} from '../node_modules/three/examples/jsm/loaders/GLTFLoader.js';
+const b64=a=>{const u=new Uint8Array(a.buffer);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+window.go=async f=>{const s=(await new GLTFLoader().loadAsync(f)).scene;s.updateMatrixWorld(true);const G={};
+ s.traverse(o=>{if(!o.isMesh)return;const m=o.material,g=G[m.name]??={p:[],u:[],col:m.color.getHexString(),at:m.alphaTest,vc:!!o.geometry.attributes.color};if(m.map&&!g.tex){const i=m.map.image,k=document.createElement('canvas');k.width=i.width;k.height=i.height;k.getContext('2d').drawImage(i,0,0);g.tex=k.toDataURL('image/png');g.ts=[i.width,i.height]}
+  const P=o.geometry.attributes.position,U=o.geometry.attributes.uv,I=o.geometry.index,v=new T.Vector3();for(let i=0;i<I.count;i++){const j=I.getX(i);v.fromBufferAttribute(P,j).applyMatrix4(o.matrixWorld);g.p.push(v.x,v.y,v.z);g.u.push(U?U.getX(j):0,U?U.getY(j):0)}});
+ for(const k in G){const g=G[k];g.t=g.p.length/9;g.p=b64(new Float32Array(g.p));g.u=b64(new Float32Array(g.u))}return G};window.ready=1</script>
