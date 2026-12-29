@@ -119,3 +119,10 @@ Drivable everyday vehicles (auto rickshaw, bus, truck, SUV, sedan, hatchback, sm
   own lamps, mirrors, seats, liveries, painted panels, names and emblems.
   Textures enlarged with the ESRGAN model of UpscalerJS by Kevin Scott (MIT licence, https://upscalerjs.com).
   The painted panels, signs and emblems are drawn by the game itself.
+
+MOTORCYCLE (Falak R4, bike-model.js)
+Bike: CC0 1.0 model "Sport motorcycle" authored by Innerscene Corp (innerscene.com), public domain,
+taken from https://github.com/JackHanUTSA/lamina (model/sportbike.glb). Changed for this game:
+wheels split off, mesh simplified, materials replaced.
+Riders: Microsoft Rocketbox avatars Male_Adult_17 and Female_Adult_14 (MIT, Copyright (c) 2020 Microsoft),
+posed on the bike. The helmet was built for this game.

@@ -1,0 +1,128 @@
+CREDITS
+
+CAR MODEL
+Aurora One is based on "Car Concept" (c) 2024 Darmstadt Graphics Group GmbH, by Eric Chadwick,
+licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+It started from a public-domain model by Unity Fan. Changes: simplified, regrouped, recoloured, logos removed.
+
+Kestrel GT is based on "Generic Sport Coupe Car" by Marcio Meireles, CC BY 4.0.
+https://sketchfab.com/3d-models/generic-sport-coupe-car-820a13c4831c41959ce75e6c2014e882
+Varuna S6 and Ion E are based on "Generic Sedan Car" by Marcio Meireles, CC BY 4.0.
+https://sketchfab.com/3d-models/generic-sedan-car-58c33766470d46e7b2aed542650494e5
+Zephyr X is based on "Fictional supercar - V12 Goblin" by ollitei, CC BY 4.0.
+https://sketchfab.com/3d-models/fictional-supercar-v12-goblin-0a20e49ad5774d778567cb5c3f345786
+Ridge RS, Bison V8, Monarch S, Yak 4x4 and Comet 68 are based on "Generic passenger car pack" by Comrade1280, CC BY 4.0.
+https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5
+Files taken from https://github.com/timo-hoen-ias/sls-racing (assets-src/cars). Licence: https://creativecommons.org/licenses/by/4.0/
+Changes: simplified, scaled, regrouped, recoloured, some parts removed or added, own badges, plates and stickers. The authors do not endorse this game.
+
+SOUND CREDITS
+
+Recordings by freesound.org users, released as CC0 (public domain).
+Found through the ESC-50 collection by Karol J. Piczak. Trimmed and looped for this game.
+
+- car-horn.wav by krissyeliot
+  http://www.freesound.org/people/krissyeliot/sounds/125520/
+- honk2.mp3 by genel
+  http://www.freesound.org/people/genel/sounds/178402/
+- car horn 4 - 26.3.11.wav by toiletrolltube
+  http://www.freesound.org/people/toiletrolltube/sounds/179868/
+- car horn 2 - 26.3.11.wav by toiletrolltube
+  http://www.freesound.org/people/toiletrolltube/sounds/179865/
+- horn.wav by guitarguy1985
+  http://www.freesound.org/people/guitarguy1985/sounds/54086/
+- 120218_01 car horn (2).wav by toiletrolltube
+  http://www.freesound.org/people/toiletrolltube/sounds/175855/
+- car horn 1 - 11.4.11.wav by toiletrolltube
+  http://www.freesound.org/people/toiletrolltube/sounds/179863/
+- police.wav by guitarguy1985
+  http://www.freesound.org/people/guitarguy1985/sounds/70936/
+- police3.wav by guitarguy1985
+  http://www.freesound.org/people/guitarguy1985/sounds/70939/
+- engine3_idle_loop.wav by ReadeOnly
+  http://www.freesound.org/people/ReadeOnly/sounds/186940/
+- engine_idle_loop.wav by ReadeOnly
+  http://www.freesound.org/people/ReadeOnly/sounds/186935/
+- Diesel-drive.wav by fastson
+  http://www.freesound.org/people/fastson/sounds/243783/
+- Motorbike Idling.wav by lmbubec
+  http://www.freesound.org/people/lmbubec/sounds/119455/
+- engine2_up.wav by ReadeOnly
+  http://www.freesound.org/people/ReadeOnly/sounds/186962/
+
+Crash glass, rain and wind (ESC-50 dataset, CC0 clips): C_Rogers (freesound 203371, 203374, 203377), Sam80 (140774), klangfabrik (117773).
+
+Police officer, driver and their walking animations: Microsoft Rocketbox Avatar Library
+https://github.com/microsoft/Microsoft-Rocketbox - MIT License, Copyright (c) 2020 Microsoft
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+
+Traffic and police vehicle models (bus, truck, auto rickshaw, police car, sedan, hatchback, SUV, electric car):
+Mint (mint.gg) free 3D car models, listed as CC0. https://mint.gg/free-realistic-3d-car-models
+Simplified and resized for this game.
+
+ENGINE LOOPS AND CRASH HITS (from Stunt Rally 3, https://github.com/stuntrally/stuntrally3 )
+Engine loops (v8f, su-mid, v12d series) and gear shift by CryHam, CC BY 4.0, rendered with engine-sim.
+Crash hits and metal scrape cut by CryHam from recordings by Halleck (freesound.org), CC BY 4.0,
+and sagetyrtle, CC0. https://creativecommons.org/licenses/by/4.0/
+Changes: trimmed, looped, levelled and converted to MP3.
+
+GUNSHOTS, FOOTSTEPS, CAR DOOR AND HANDCUFF PARTS
+From the game-sound-effects package (CC0): gunshots from OpenGameArt, footsteps and metal
+and impact recordings from Kenney (kenney.nl). Door, handcuff and tyre blow-out sounds are
+mixed from these.
+
+VOICES
+Spoken lines generated with Kokoro-82M (Apache 2.0, https://huggingface.co/hexgrad/Kokoro-82M)
+through kokoro-onnx (MIT). Computer generated speech: Hindi, American and British English.
+
+PEOPLE (more)
+Officers and drivers are Microsoft Rocketbox avatars (MIT): Police_Male_01, Business_Female_01,
+Male_Adult_17 and Female_Adult_03. Uniform colours and shoulder patches were changed for this game.
+Police liveries are painted onto the CC0 electric car model. No real police emblems are used.
+
+More Rocketbox (MIT) motion clips were added for women and for gestures (excited, talk2).
+
+HOUSES, TREES AND MOUNTAINS (Team B2)
+Snow, village/lake and coast buildings, conifers, mountains, reeds, flowers and rocks are made in code
+for this game. Wall and roof surfaces are painted procedurally on a canvas at load time. No outside assets.
+
+BENGALI VOICE
+Bengali lines generated with the Coqui TTS model "bn/custom/vits-female" by mobassir94
+(Apache 2.0), run with sherpa-onnx (Apache 2.0). Male Bengali lines are the same voice lowered in pitch.
+
+TRANSLATIONS AND PLAYER PROFILE
+Hindi and Bengali interface text written for this game.
+
+PEOPLE IN HIGH DETAIL
+people-hd.js holds sharper colour, normal and shine maps made from the same Microsoft Rocketbox avatars (MIT).
+Uniform colours and patches were changed for this game.
+
+TREES
+Leaf, needle and bark textures from @dgreenheck/ez-tree, MIT License, Copyright (c) 2024 Daniel Greenheck.
+https://github.com/dgreenheck/ez-tree  Arranged into clusters and recoloured for this game.
+
+GRANDSTAND CROWD
+Pictures rendered from Microsoft Rocketbox avatars (MIT).
+
+MUMBAI AND DHAKA STREETS
+Buildings, shop fronts, signs, awnings, stalls, scooters, handcarts and cycle rickshaws are made in code for this
+game; all shop and product names are invented. The people on the footpaths are pictures rendered from
+Microsoft Rocketbox avatars (MIT): Male_Adult_02, 10, 15, 17, 19 and Female_Adult_01, 03, 05, 06, 09, 10, 11, 14.
+walkers.js holds them walking, posed with the Rocketbox clips m_walk_neutral_01 and f_walk_neutral_01 (MIT).
+
+DRIVABLE EVERYDAY AND HEAVY VEHICLES
+Drivable everyday vehicles (auto rickshaw, bus, truck, SUV, sedan, hatchback, small electric car)
+  Built from the same CC0 vehicle models by mint.gg as the traffic. Changed for this game: wheels split, windscreen opened,
+  own lamps, mirrors, seats, liveries, painted panels, names and emblems.
+  Textures enlarged with the ESRGAN model of UpscalerJS by Kevin Scott (MIT licence, https://upscalerjs.com).
+  The painted panels, signs and emblems are drawn by the game itself.
+
+MOTORCYCLE (Falak R4, bike-model.js)
+Bike: CC0 1.0 model "Sport motorcycle" authored by Innerscene Corp (innerscene.com), public domain,
+taken from https://github.com/JackHanUTSA/lamina (model/sportbike.glb). Changed for this game:
+wheels split off, mesh simplified, materials replaced.
+Riders: Microsoft Rocketbox avatars Male_Adult_17 and Female_Adult_14 (MIT, Copyright (c) 2020 Microsoft),
+posed on the bike. The helmet was built for this game.

@@ -1,0 +1,69 @@
+<!doctype html><script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script><body style="margin:0"><script type="module">
+import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const R=new T.WebGLRenderer({antialias:true});R.setSize(1500,750);R.toneMapping=T.ACESFilmicToneMapping;document.body.append(R.domElement);
+const S=new T.Scene();S.background=new T.Color(0x9aa3ab);S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;const sun=new T.DirectionalLight(0xffffff,1.6);sun.position.set(3,5,2);S.add(sun);
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+const bike=(await new GLTFLoader().loadAsync('sportbike.glb')).scene;bike.rotation.y=-Math.PI/2;S.add(bike);bike.updateMatrixWorld(true);
+const boxOf=re=>{const b=new T.Box3();bike.traverse(o=>{if(o.isMesh&&re.test((o.userData.name||o.name).replace(/_/g,' ')))b.expandByObject(o,true)});return b};
+const grips=[],pegs=[];bike.traverse(o=>{if(!o.isMesh)return;const n=(o.userData.name||o.name).replace(/_/g,' ');const b=new T.Box3().setFromObject(o,true);if(/Handlebar rubber grip/.test(n))grips.push(b.getCenter(V()));if(/Seated footpeg/.test(n))pegs.push(b.getCenter(V()))});
+const saddle=boxOf(/saddle/i),ft=boxOf(/Front rounded tyre/),rt=boxOf(/Rear rounded tyre/);
+const info={grips,pegs,saddle,ft,rt};window.info=info;
+const person=async id=>{const f=await new FBXLoader().loadAsync('av/'+id+'/m.fbx');f.scale.setScalar(.01);S.add(f);
+ const tl=new T.TextureLoader(),tex={};for(const k of ['body','head']){tex[k]=await tl.loadAsync('av/'+id+'/'+k+'.png');tex[k].colorSpace=T.SRGBColorSpace}
+ const skins=[],bones={};f.traverse(o=>{if(o.isSkinnedMesh)skins.push(o);if(o.isBone)bones[o.name.replace(/[ _]/g,'').replace(/^Bip\d\d/,'')]=o});
+ for(const s of skins){const ms=[].concat(s.material);s.material=ms.map(m=>{const k=/head/i.test(m.name)?'head':/body/i.test(m.name)?'body':'op';return new T.MeshStandardMaterial({name:k,map:tex[k]||null,roughness:.75,visible:k==='body'})});s.frustumCulled=false}
+ f.updateMatrixWorld(true);return {f,bones,skins,id}};
+const wp=b=>b.getWorldPosition(V()),wq=b=>b.getWorldQuaternion(new T.Quaternion());
+const rotW=(b,d)=>{const q=d.clone().multiply(wq(b));b.quaternion.copy(wq(b.parent).invert().multiply(q));b.updateMatrixWorld(true)};
+const aim=(b,child,dir)=>{const cur=wp(child).sub(wp(b)).normalize();rotW(b,new T.Quaternion().setFromUnitVectors(cur,dir.clone().normalize()))};
+const ik=(u,l,e,target,pole)=>{const s=wp(u),a=wp(l).distanceTo(s),b=wp(e).distanceTo(wp(l)),d=target.clone().sub(s);let c=d.length();const n=d.normalize();c=Math.min(c,a+b-.002);const x=(a*a-b*b+c*c)/(2*c),h=Math.sqrt(Math.max(0,a*a-x*x));const p=pole.clone().sub(n.clone().multiplyScalar(pole.dot(n))).normalize();const el=s.clone().addScaledVector(n,x).addScaledVector(p,h);aim(u,l,el.clone().sub(s));aim(l,e,target.clone().sub(wp(l)))};
+function pose(P){const B=P.bones,f=P.f;
+ const side=Math.sign(wp(B.LUpperArm).x)||1;                 // which world side is the rider's left
+ const seatZ=saddle.min.z+(saddle.max.z-saddle.min.z)*.66,ray=new T.Raycaster(V(0,3,seatZ),V(0,-1,0));const hits=ray.intersectObject(bike,true);const seatY=hits.length?hits[0].point.y:saddle.max.y;info.seat=[0,seatY,seatZ];
+ const move=V(0,seatY+.11,seatZ).sub(wp(B.Pelvis));f.position.add(move);f.updateMatrixWorld(true);
+ const lean=(b,a)=>rotW(b,new T.Quaternion().setFromAxisAngle(V(1,0,0),a));
+ const fem=/Female/.test(P.id);lean(B.Spine,fem?.4:.3);lean(B.Spine1,.2);lean(B.Spine2,.12);lean(B.Neck,-.28);lean(B.Head,-.25);
+ for(const [s,sx] of [['L',side],['R',-side]]){
+  const gr=grips.slice().sort((a,b)=>(b.x-a.x)*sx)[0],pg=pegs.slice().sort((a,b)=>(b.x-a.x)*sx)[0];
+  ik(B[s+'UpperArm'],B[s+'Forearm'],B[s+'Hand'],gr.clone().add(V(0,.03,-.075)),V(sx*1,-.5,-.4));
+  ik(B[s+'Thigh'],B[s+'Calf'],B[s+'Foot'],pg.clone().add(V(sx*.02,.09,-.05)),V(sx*.18,.3,1));
+  aim(B[s+'Foot'],B[s+'Toe0'],V(sx*.12,-.3,1));
+  const H=B[s+'Hand'],mid=B[s+'Finger2'];aim(H,mid,V(-sx*.12,-.18,1));
+  // turn the palm down: knuckle line (index to little finger) should run sideways
+  const ax=wp(mid).sub(wp(H)).normalize(),kn=wp(B[s+'Finger4']).sub(wp(B[s+'Finger1']));kn.addScaledVector(ax,-kn.dot(ax)).normalize();const want=V(sx,0,0);want.addScaledVector(ax,-want.dot(ax)).normalize();
+  rotW(H,new T.Quaternion().setFromUnitVectors(kn,want));
+  for(const n of [1,2,3,4])for(const [j,a] of [['',.5],['1',.8],['2',.7]]){const b=B[s+'Finger'+n+j];if(b)rotW(b,new T.Quaternion().setFromAxisAngle(V(1,0,0),a))}
+ }
+ f.updateMatrixWorld(true);P.skins.forEach(s=>s.skeleton.update())}
+function helmet(P){const h=wp(P.bones.Head),g=new T.Group();const c=h.clone().add(V(0,.085,.025));
+ const shell=new T.MeshStandardMaterial({name:'helmet',color:0xd42a20,roughness:.22,metalness:.35}),dark=new T.MeshStandardMaterial({name:'visor',color:0x0b0f14,roughness:.03,metalness:.9}),trim=new T.MeshStandardMaterial({name:'trim',color:0x15171a,roughness:.55});
+ const add=(geo,m)=>{const q=new T.Mesh(geo,m);g.add(q);return q};
+ // shell: a sphere drawn down at the back and pushed forward into a chin guard
+ const sg=new T.SphereGeometry(1,40,28);const p=sg.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);let X=x*.132,Y=y*.14,Z=z*.155;if(y<-.25&&z>0)Z*=1.04+(-y-.25)*.1;if(y<-.62){Y=-.62*.14+(y+.62)*.05}if(y<0&&z<0)Z*=1-.12*y*y;p.setXYZ(i,X,Y,Z)}sg.computeVertexNormals();add(sg,shell);
+ const vis=new T.SphereGeometry(1,40,12,Math.PI/2-1.05,2.1,Math.PI*.36,Math.PI*.24);vis.scale(.1345,.1425,.1590);add(vis,dark);
+ const rim=new T.SphereGeometry(1,40,2,Math.PI/2-1.12,2.24,Math.PI*.60,Math.PI*.022);rim.scale(.136,.144,.1610);add(rim,trim);
+ const vent=add(new T.BoxGeometry(.06,.012,.008),trim);vent.position.set(0,-.052,.156);
+ const neck=add(new T.CylinderGeometry(.068,.082,.11,20,1,true),trim);neck.position.set(0,-.115,-.025);
+ g.position.copy(c);g.rotation.x=.08;S.add(g);g.updateMatrixWorld(true);return g}
+window.run=async id=>{const P=await person(id);pose(P);const H=helmet(P);
+ R.setScissorTest(true);const c=V(0,.75,0);let i=0;for(const [dx,dz,dy] of [[-1,0,.1],[-.7,.75,.25],[-.45,-.9,.45]]){const cam=new T.PerspectiveCamera(30,500/750,.1,100);cam.position.set(c.x+dx*4.6,c.y+dy*2.5,c.z+dz*4.6);cam.lookAt(c);R.setViewport(i*500,0,500,750);R.setScissor(i*500,0,500,750);R.render(S,cam);i++}
+ window.P=P;window.H=H;return info};
+
+const b64=a=>{const u=new Uint8Array(a.buffer);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const avg=m=>{const c=m.color.clone();if(m.map?.image){const k=document.createElement('canvas');k.width=k.height=16;const g=k.getContext('2d');g.drawImage(m.map.image,0,0,16,16);const d=g.getImageData(0,0,16,16).data;let r=0,gg=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];gg+=d[i+1];b+=d[i+2]}c.multiply(new T.Color().setRGB(r/256/255,gg/256/255,b/256/255,T.SRGBColorSpace))}return c};
+window.dump=()=>{const G={},mats={};const put=(key,pos,col,uv)=>{const g=G[key]??={p:[],c:[],u:[]};for(const x of pos)g.p.push(x);if(col)for(const x of col)g.c.push(x);if(uv)for(const x of uv)g.u.push(x)};
+ const mesh=(o,keyOf,skin)=>{const ge=o.geometry,P=ge.attributes.position,U=ge.attributes.uv,I=ge.index,n=I?I.count:P.count,ms=[].concat(o.material),gr=ge.groups.length&&ms.length>1?ge.groups:[{start:0,count:n,materialIndex:0}];const v=new T.Vector3(),cache=[];
+  for(const q of gr){const m=ms[q.materialIndex],key=keyOf(m);if(!key)continue;const col=key.col;const pos=[],c=[],u=[];
+   for(let i=q.start;i<q.start+q.count;i++){const j=I?I.getX(i):i;let p=cache[j];if(!p){v.fromBufferAttribute(P,j);if(skin)o.applyBoneTransform(j,v);v.applyMatrix4(o.matrixWorld);p=cache[j]=[v.x,v.y,v.z]}pos.push(...p);if(col)c.push(col.r,col.g,col.b);if(key.uv)u.push(U.getX(j),U.getY(j))}
+   put(key.k,pos,col?c:null,key.uv?u:null)}};
+ bike.traverse(o=>{if(!o.isMesh)return;const n=(o.userData.name||o.name).replace(/_/g,' ');const part=/^Front (rounded tyre|sculpted alloy spoke|turned rim|finite brake rotor|rotor fixing|bearing hub)/.test(n)?'fw':/^Rear (rounded tyre|sculpted alloy spoke|turned rim|finite brake rotor|rotor fixing|bearing hub)/.test(n)?'rw':'body';
+  mesh(o,m=>{const N=m.name;mats[N]=[avg(m).getHexString(),m.metalness,m.roughness,!!m.map];
+   if(part!=='body')return {k:part,col:avg(m)};
+   if(/red outdoor paint/i.test(N))return {k:'paint'};if(/glazing/i.test(N))return {k:'glass'};if(/red optical/i.test(N))return {k:'tail'};if(/warm white/i.test(N)||/clear optical/i.test(N))return {k:'head'};
+   return {k:/steel|alumin|brass|iron/i.test(N)?'metal':'matte',col:avg(m)}})});
+ for(const s of P.skins)mesh(s,m=>m.name==='body'?{k:'rider',uv:1}:null,true);
+ H.traverse(o=>{if(!o.isMesh)return;mesh(o,m=>m.name==='helmet'?{k:'helmet'}:{k:m.name==='visor'?'visor':'trim'})});
+ const out={};for(const k in G){const g=G[k];out[k]={p:b64(new Float32Array(g.p)),c:g.c.length?b64(new Float32Array(g.c)):null,u:g.u.length?b64(new Float32Array(g.u)):null}}
+ return {G:out,mats,ft:[(ft.min.y+ft.max.y)/2,(ft.min.z+ft.max.z)/2,(ft.max.y-ft.min.y)/2],rt:[(rt.min.y+rt.max.y)/2,(rt.min.z+rt.max.z)/2,(rt.max.y-rt.min.y)/2],seat:info.seat,head:wp(P.bones.Head).toArray()}};
+window.ready=1;
+</script>
