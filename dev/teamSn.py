@@ -15,7 +15,10 @@ r("'Step out of the car.':'step_out',","'Step out of the car.':'step_out','Step 
 r("'Step out of the car.':['गाड़ी से बाहर आइए।'","'Step off the bike.':['बाइक से नीचे उतरिए।','বাইক থেকে নেমে আসুন।'],'Step out of the car.':['गाड़ी से बाहर आइए।'")
 # quicker start: vehicles you are not driving, and the sound pack, come in after the menu is up
 import json as _j,re as _r
-_c=open('super-cars.js').read();_c=_j.loads(_c[_c.index('window.SCAR=')+12:].strip().rstrip(';'));_m={k:{'w':v['w'],'b':v['b']} for k,v in _c.items()}
+_c={}
+for _f in ('super-cars.js','super-cars2.js'):
+  _t=open(_f).read();_c.update(_j.loads(_t[_t.index('Object.assign(SCAR,')+19:].strip().rstrip(';')[:-1]))
+_m={k:{'w':v['w'],'b':v['b']} for k,v in _c.items()}
 _b={}
 for _f,_k in (('bike-model.js','BIKE'),('bike2-model.js','BIKE2')):
   _t=open(_f).read();_o=_j.loads(_t[_t.index('window.'+_k+'=')+8+len(_k):].strip().rstrip(';'));_b[_k]={q:_o[q] for q in ('ft','rt','seat')}
@@ -23,11 +26,11 @@ r("const SCG={};","const SCM="+_j.dumps(_m,separators=(',',':'))+",BKM="+_j.dump
 r("if(window.SCAR)window.__sc=","window.__sc=");r("const D=SCAR[o.sc];if(!D)return;","const D=SCM[o.sc];")
 r("if(window.BIKE){const i=KIT.length;","{const i=KIT.length,BIKE=BKM.BIKE;");r("if(window.BIKE2){const i=KIT.length,B=window.BIKE2;","{const i=KIT.length,B=BKM.BIKE2;")
 _l="extra('BIKE','bike-model.js'),extra('BIKE2','bike2-model.js'),extra('SCAR','super-cars.js'),extra('RIDER','riders.js'),"
-r(_l,"(()=>{try{const c=(JSON.parse(localStorage.getItem('marine-circuit')||'{}')||{}).car|0;return c===17||c===18?Promise.all([extra('BIKE','bike-model.js'),extra('BIKE2','bike2-model.js'),extra('RIDER','riders.js')]):c>18?extra('SCAR','super-cars.js'):0}catch(e){}})(),")
+r(_l,"(()=>{try{const c=(JSON.parse(localStorage.getItem('marine-circuit')||'{}')||{}).car|0;return c===17||c===18?Promise.all([extra('BIKE','bike-model.js'),extra('BIKE2','bike2-model.js'),extra('RIDER','riders.js')]):c>27?extra('SCAR2','super-cars2.js'):c>18?extra('SCAR1','super-cars.js'):0}catch(e){}})(),")
 r(",extra('SFXR','real-sounds.js')]","]")
-r("const setCar=n=>{SFX.press(0);","""const needs=i=>KIT[i].bike?[['BIKE','bike-model.js'],['BIKE2','bike2-model.js'],['RIDER','riders.js']]:KIT[i].sc?[['SCAR','super-cars.js']]:[];let wantCar=null;
-const later=()=>{(async()=>{for(const [k,u] of [['SFXR','real-sounds.js'],['SCAR','super-cars.js'],['RIDER','riders.js'],['BIKE','bike-model.js'],['BIKE2','bike2-model.js']])await extra(k,u)})()};
+r("const setCar=n=>{SFX.press(0);","""const needs=i=>KIT[i].bike?[['BIKE','bike-model.js'],['BIKE2','bike2-model.js'],['RIDER','riders.js']]:KIT[i].sc?[i>27?['SCAR2','super-cars2.js']:['SCAR1','super-cars.js']]:[];let wantCar=null;
+const later=()=>{(async()=>{for(const [k,u] of [['SFXR','real-sounds.js'],['SCAR1','super-cars.js'],['SCAR2','super-cars2.js'],['RIDER','riders.js'],['BIKE','bike-model.js'],['BIKE2','bike2-model.js']])await extra(k,u)})()};
 const setCar=n=>{{const i=((n%KIT.length)+KIT.length)%KIT.length,L=needs(i).filter(a=>!window[a[0]]);wantCar=i;if(L.length){toast('Loading '+KIT[i].n);Promise.all(L.map(a=>extra(...a))).then(()=>{if(wantCar===i&&L.every(a=>window[a[0]]))setCar(i);else if(wantCar===i)toast('Could not load. Check the connection')});return}}SFX.press(0);""")
 r("requestAnimationFrame(t=>{last=t;loop(t)});\n};","requestAnimationFrame(t=>{last=t;loop(t)});setTimeout(later,600);\n};")
 
-r("makeCar(clamp(opt.car,0,KIT.length-1),COLS[opt.col],7,!opt.q)","makeCar(opt.car=(c=>KIT[c].bike&&!(window.RIDER&&window.BIKE&&window.BIKE2)||KIT[c].sc&&!window.SCAR?8:c)(clamp(opt.car,0,KIT.length-1)),COLS[opt.col],7,!opt.q)")
+r("makeCar(clamp(opt.car,0,KIT.length-1),COLS[opt.col],7,!opt.q)","makeCar(opt.car=(c=>KIT[c].bike&&!(window.RIDER&&window.BIKE&&window.BIKE2)||KIT[c].sc&&!window.SCAR?.[KIT[c].sc]?8:c)(clamp(opt.car,0,KIT.length-1)),COLS[opt.col],7,!opt.q)")

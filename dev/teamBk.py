@@ -45,7 +45,7 @@ r("for(const [h,,f] of m.wh)if(f){","for(const [h,,f] of m.wh)if(f&&!m.k.bike){"
 r("a.rotation.y=f?-c.steer*","a.rotation.y=f&&!m.k.bike?-c.steer*")
 r("h.rotation.y=f?.32:0","h.rotation.y=f&&!m.k.bike?.32:0")
 # rider's eyes: no car cockpit around a motorcycle
-r("for(const o of m.ext)o.visible=!ck&&!o.userData.gone;m.hood.visible=ck;cock.visible=ck;document.body.dataset.cock=ck?1:0","const tw=m.k.bike;for(const o of m.ext)o.visible=(!ck||tw&&!o.userData.pilot)&&!o.userData.gone;m.hood.visible=ck&&!tw;cock.visible=ck&&!tw;document.body.dataset.cock=ck&&!tw?1:0")
+r("for(const o of m.ext)o.visible=!ck&&!o.userData.gone;m.hood.visible=ck;cock.visible=ck;document.body.dataset.cock=ck?1:0","const tw=!!m.k.bike;for(const o of m.ext)o.visible=!!((!ck||tw&&!o.userData.pilot)&&!o.userData.gone);m.hood.visible=ck&&!tw;cock.visible=ck&&!tw;document.body.dataset.cock=ck&&!tw?1:0")
 r("sit=(c,por,dt)=>{const k=c.m.k;","sit=(c,por,dt)=>{const k=c.m.k;if(k.bike){c.m.g.updateMatrixWorld(true);cam.position.set(0,1.46,-.12);c.m.b.localToWorld(cam.position);c.m.b.getWorldQuaternion(q0);cam.quaternion.copy(q0).multiply(flip).multiply(new T.Quaternion().setFromEuler(eul.set(por?-.24:-.17,0,0)));shake=Math.max(c.boost&&!still?.14:0,shake-dt*2.4,still?0:hit);hit=0;cam.position.y+=Math.sin(clock*83)*(shake*shake*.05+(still?0:clamp(c.v/90,0,1)*.0015));tick++;return}")
 r("if(m.k.real||m.k.pc!=null||m.k.pv){","if(m.k.real||m.k.pc!=null||m.k.pv||m.k.bike){")
 # a motorcycle does not crumple like a car body, and has no doors or bumpers to lose

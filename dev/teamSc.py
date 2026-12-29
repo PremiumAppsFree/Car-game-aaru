@@ -25,7 +25,15 @@ r("if(window.BIKE2){const i=KIT.length,","""if(window.SCAR)window.__sc=()=>{cons
   C('hatch','Titli R','Hot hatch','Small, light and eager. Best on twisty roads.',[70,74,86,62,44],{P:104,v:262,mu:1,tr:.68,ply:[[.5,.32],[.82,.46]]},[7600,850,6,.12,.42,1.05,'oe',1.16]);
   C('exec','Nawab L','Executive saloon','Quiet, heavy and very quick when you ask.',[74,70,72,58,22],{P:112,v:268,mu:.94,tr:.7,wh:.2,rl:1.2,ply:[[.5,.3],[.8,.46]]},[6400,700,8,.12,.3,1.12,'i6',.84]);
   C('limo','Maharaja V12','Grand limousine','Two and a half tonnes of comfort with twelve cylinders.',[70,62,60,56,14],{P:96,v:255,mu:.9,tr:.66,wh:.12,rl:1.4,mass:1.4,cy:.1,cd:.4,ply:[[.56,.34],[.92,.52]]},[6000,650,8,.14,.22,1.12,'v12',.74]);
-  C('off','Sher 4x4','Off-road wagon','Boxy, tall and unstoppable on dirt.',[58,60,58,60,24],{P:82,v:215,mu:.88,tr:.7,wh:.16,rl:1.6,dirt:.85,mass:1.5,cy:.35,cd:.6,ply:[[.66,.42],[.95,.6]]},[6000,700,8,.14,.2,1.1,'ctv',.82])};
+  C('off','Sher 4x4','Off-road wagon','Boxy, tall and unstoppable on dirt.',[58,60,58,60,24],{P:82,v:215,mu:.88,tr:.7,wh:.16,rl:1.6,dirt:.85,mass:1.5,cy:.35,cd:.6,ply:[[.66,.42],[.95,.6]]},[6000,700,8,.14,.2,1.1,'ctv',.82]);
+  C('lt','Cheetah LT','Long-tail hypercar','Lower, longer and slipperier than anything else here. Made for one thing: top speed.',[100,96,96,72,40],{P:262,v:412,mu:1.12,tr:.88,bk:1.18,snd:1.25,ply:[[.42,.24],[.72,.4]]},[9200,1000,7,.04,.62,1.03,'v12',1.12]);
+  C('trk','Baaz R Track','Track sports car','Wide hips, high wing and hardly any trim. Corners flat out.',[90,95,100,68,52],{P:196,v:312,mu:1.2,tr:.96,bk:1.22,ply:[[.44,.26],[.6,.34]]},[9400,1000,7,.04,.62,1.03,'ss',1.14]);
+  C('mid2','Trishul S','Mid-engine coupe','The road version of the V10: no wing, softer springs, same noise.',[92,90,90,70,46],{P:188,v:328,mu:1.04,tr:.82,ply:[[.42,.24],[.72,.4]]},[8500,950,7,.06,.58,1.04,'gv8',1.14]);
+  C('suv5','Garud X','Performance SUV','Tall, wide and far quicker than it looks.',[76,80,74,64,30],{cat:1,P:128,v:278,mu:.96,tr:.86,wh:.2,rl:1.3,dirt:.78,mass:1.4,cy:.3,cd:.5,ply:[[.6,.36],[.95,.6]]},[6800,700,8,.1,.25,1.08,'bv8',1.02]);
+  C('suv7','Parivar 7','Seven-seat SUV','Room for the whole family and their bags.',[60,54,60,56,18],{cat:1,P:74,v:212,mu:.88,tr:.7,wh:.12,rl:1.5,dirt:.75,mass:1.5,cy:.25,cd:.7,ply:[[.6,.36],[.95,.6]]},[5000,700,8,.16,.18,1.08,'i6',.78]);
+  C('pick','Bhalu Pickup','Crew-cab pickup','Five seats, a long bed and plenty of pull.',[56,58,52,60,26],{cat:1,P:80,v:205,mu:.86,tr:.7,wh:.2,rl:1.6,dirt:.85,mass:1.6,cy:.35,cd:1,ply:[[.7,.42],[1,.6]]},[5600,650,8,.15,.18,1.08,'ds8',.8]);
+  C('retro','Bachcha 600','Classic city car','Small, round and full of charm. Fits through any gap.',[34,30,62,44,16],{cat:1,P:36,v:128,mu:.82,tr:.55,wh:.1,rl:1.5,mass:.7,cd:-.5,ply:[[.5,.32],[.75,.45]]},[5600,900,4,.28,.3,1.02,'sz',1.22]);
+  C('sev','Purano 72','Seventies hatchback','Square lights, thin pillars and a light back end.',[48,46,66,48,28],{cat:1,P:58,v:172,mu:.86,tr:.6,wh:.2,rl:1.4,mass:.85,ply:[[.5,.32],[.8,.46]]},[6200,850,5,.22,.35,1.03,'oe',.94])};
 if(window.BIKE2){const i=KIT.length,""")
 r("PLY[i]=[[.6,-1.0],[.72,.9]];BGY[i]=[.95,.7]}\n","PLY[i]=[[.6,-1.0],[.72,.9]];BGY[i]=[.95,.7]}\n",2)
 import re as _re

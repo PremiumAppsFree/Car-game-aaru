@@ -145,3 +145,6 @@ ADDED IN VERSION 3.0
 - Street people in 3D: thirteen Microsoft Rocketbox avatars with the clips m_walk_neutral_01, f_walk_neutral_01, m_idle_breathe_01 and f_idle_breathe_01 (MIT), simplified.
 - New spoken line for stopping a motorcycle: Kokoro-82M and the Coqui Bengali voice (Apache 2.0), as for the other lines.
 - Starter motor, turbo release and exhaust crackle were made for this game; the starter uses one Stunt Rally 3 engine loop (CC BY 4.0).
+
+ADDED IN VERSION 3.1
+- "Mid Engine Supercar", "Retro City Car", "Seventies Hatchback", "Crew Cab Pickup", "Family SUV" and "Three-Row SUV" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0. Changed: fewer polygons, repainted, plates removed, own names. "Cheetah LT" and "Baaz R Track" are reshaped from the Mid-Engine Supercar and the Rear Engine Sports Coupe by the same author. None copies a maker's model.

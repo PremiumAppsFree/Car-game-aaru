@@ -3,6 +3,7 @@
    into the chosen language as it appears, so nothing in the game logic changes. */
 const I18N=(()=>{
 const E={
+"Clear screen":["साफ़ स्क्रीन", "পরিষ্কার স্ক্রিন"],"Clear screen hides all writing while you drive. Or switch off only what you do not want:":["साफ़ स्क्रीन गाड़ी चलाते समय सारी लिखावट छिपा देती है। या जो नहीं चाहिए सिर्फ़ वही बंद करें:", "পরিষ্কার স্ক্রিন চালানোর সময় সব লেখা লুকিয়ে দেয়। অথবা যেটা চান না শুধু সেটা বন্ধ করুন:"],"Score and coins":["स्कोर और सिक्के", "স্কোর ও কয়েন"],"Navigation card":["नेविगेशन कार्ड", "নেভিগেশন কার্ড"],"Messages":["संदेश", "বার্তা"],"Small map":["छोटा नक्शा", "ছোট ম্যাপ"],"Light, gear and music buttons":["लाइट, गियर और संगीत बटन", "লাইট, গিয়ার ও গানের বোতাম"],"Names on buttons":["बटनों के नाम", "বোতামের নাম"],"Clear screen button":["साफ़ स्क्रीन बटन", "পরিষ্কার স্ক্রিনের বোতাম"],
 "Bend left":["बाएँ मोड़", "বাঁয়ে বাঁক"],"Bend right":["दाएँ मोड़", "ডানে বাঁক"],"Go straight":["सीधे चलें", "সোজা যান"],"Arriving soon":["पहुँचने वाले हैं", "পৌঁছে যাচ্ছেন"],"Auto":["ऑटो", "অটো"],"Automatic gears":["ऑटोमैटिक गियर", "অটোমেটিক গিয়ার"],"Manual gears":["मैनुअल गियर", "ম্যানুয়াল গিয়ার"],"Mid-engine supercar":["मिड-इंजन सुपरकार", "মিড-ইঞ্জিন সুপারকার"],"Navigation":["नेविगेशन", "নেভিগেশন"],"Gearbox button":["गियरबॉक्स बटन", "গিয়ারবক্স বোতাম"],"Music button":["संगीत बटन", "গানের বোতাম"],
 "Fire Mountain":["ज्वालामुखी", "আগুনের পাহাড়"],
 "Light":["लाइट", "লাইট"],"Under lights button":["नीचे की लाइट का बटन", "নিচের আলোর বোতাম"],"Hyperbike 1100 cc":["हाइपरबाइक 1100 cc", "হাইপারবাইক ১১০০ সিসি"],

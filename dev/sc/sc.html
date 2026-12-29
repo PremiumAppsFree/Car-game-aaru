@@ -7,10 +7,11 @@ const under=(o,re)=>{for(let q=o;q;q=q.parent)if(re.test(q.name))return true;ret
 window.go=async f=>{const s=(await new GLTFLoader().loadAsync(f)).scene;S.add(s);s.updateMatrixWorld(true);
  let i=0;R.setScissorTest(true);for(const [dx,dz] of [[1,.9],[1,-.9]]){const c=new T.PerspectiveCamera(30,1.4,.1,100);c.position.set(dx*5.2,1.9,dz*5.2);c.lookAt(0,.5,0);R.setViewport(i*700,0,700,500);R.setScissor(i*700,0,700,500);R.render(S,c);i++}
  const G={},W={},mats={};const v=new T.Vector3();
- s.traverse(o=>{if(!o.isMesh||/^COL|_LOD/.test(o.name))return;const wh=['FL','FR','RL','RR'].find(k=>under(o,new RegExp('^Wheel_'+k)));if(wh){(W[wh]??=new T.Box3()).expandByObject(o,true);if(wh[1]==='R')return}
+ s.traverse(o=>{if(!o.isMesh||/^COL|_LOD/.test(o.name))return;let wh;for(let q=o;q&&!wh;q=q.parent)wh=q.name.match(/^Wheel_(FL|FR|RL|RR)/)?.[1];
   const ge=o.geometry,P=ge.attributes.position,I=ge.index;for(const [mi,m] of [].concat(o.material).entries()){const N=m.name;mats[N]=[avg(m).getHexString(),m.metalness,m.transparent];let k;
    if(/Collision|Belt|Pedal|Gap|^Plate$/.test(N))return;
    if(wh)k=wh[0]==='F'?'fw':'rw';else if(/Paint/.test(N))k='paint';else if(/^Glass|Lens$/.test(N))k='glass';else if(/LED_Red|Lens_Red|Lamp_RedDark/.test(N))k='tail';else if(/^LED$|Projector|Reflector/.test(N))k='head';else k=m.metalness>.55?'metal':'matte';
-   const c=avg(m),g=G[k]??={p:[],c:[]},use=!/paint|glass|head|tail/.test(k);for(let j=0;j<I.count;j++){v.fromBufferAttribute(P,I.getX(j)).applyMatrix4(o.matrixWorld);g.p.push(v.x,v.y,v.z);if(use)g.c.push(c.r,c.g,c.b)}}});
+   const c=avg(m);if(wh){for(let j=0;j<I.count;j+=3){const q=[0,1,2].map(e=>new T.Vector3().fromBufferAttribute(P,I.getX(j+e)).applyMatrix4(o.matrixWorld)),x=q[0].x+q[1].x+q[2].x,z=q[0].z+q[1].z+q[2].z,n=(z>0?'F':'R')+(x>0?'L':'R');for(const e of q)(W[n]??=new T.Box3()).expandByPoint(e);if(x>0){const g=G[z>0?'fw':'rw']??={p:[],c:[]};for(const e of q){g.p.push(e.x,e.y,e.z);g.c.push(c.r,c.g,c.b)}}}return}
+   const g=G[k]??={p:[],c:[]},use=!/paint|glass|head|tail/.test(k);for(let j=0;j<I.count;j++){v.fromBufferAttribute(P,I.getX(j)).applyMatrix4(o.matrixWorld);g.p.push(v.x,v.y,v.z);if(use)g.c.push(c.r,c.g,c.b)}}});
  const w={};for(const k in W){const c=W[k].getCenter(new T.Vector3()),z=W[k].getSize(new T.Vector3());w[k]=[c.x,c.y,c.z,z.y/2]}const b=new T.Box3().setFromObject(s);
  const out={};for(const k in G)out[k]={t:G[k].p.length/9,p:b64(new Float32Array(G[k].p)),c:G[k].c.length?b64(new Float32Array(G[k].c)):null};return {G:out,w,b:[b.min.toArray(),b.max.toArray()],mats}};window.ready=1</script>

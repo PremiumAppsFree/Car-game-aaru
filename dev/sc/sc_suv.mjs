@@ -1,0 +1,6 @@
+// node sc.mjs name:key ... : converts supercar models into ../super-cars.js
+import {chromium} from '../node_modules/playwright/index.mjs';import fs from 'fs';const {make}=await import('../bike/_mk.mjs');
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--allow-file-access-from-files']});const out={};
+const T={paint:15000,metal:5000,matte:14000,glass:1200,head:1200,tail:900,fw:5200,rw:5200};
+for(const a of process.argv.slice(2)){const [f,key]=a.split(':');const p=await b.newPage({viewport:{width:1400,height:500}});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+process.cwd()+'/sc.html');await p.waitForFunction('window.ready');const d=await p.evaluate(x=>go(x),f);await p.screenshot({path:key+'.png',timeout:60000});const m={w:d.w,b:d.b};for(const k in T)if(d.G[k])m[k]=make(d.G[k],T[k]);out[key]=m;console.log(key,JSON.stringify(d.w),JSON.stringify(d.b),Object.keys(T).map(k=>k+' '+d.G[k]?.t+'>'+m[k]?.t).join(', '));await p.close()}
+fs.writeFileSync('suv.js','/* Supercar bodies by vinish.dev, CC BY 4.0, simplified. See CREDITS.txt. */\nwindow.SCAR='+JSON.stringify(out)+';\n');await b.close();

@@ -20,6 +20,7 @@
   <span class="slot"><button id="bLt" data-on="0" aria-label="Headlights"><svg class="i" viewBox="0 0 24 24"><path d="M10 5c-5 0-7 3-7 7s2 7 7 7c1.500-4 1.500-10 0-14zM15 7h6M15 12h6M15 17h6"/></svg></button></span>
   <span class="slot"><button id="bCam" aria-label="Change camera"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 11l7-4v10l-7-4"/></svg></button></span>
   <span class="slot"><button id="bReset" aria-label="Put car back on track"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 3v5h5"/></svg></button></span>
+  <span class="slot"><button id="bEye" aria-label="Clear screen: writing on or off"><svg class="i" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/><path class="sl" d="M4 4l16 16"/></svg></button></span>
   <span class="slot"><button id="bPause" aria-label="Pause"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></span>
  </div>
  <button id="v3" aria-label="Live 3D map, tap to enlarge" hidden></button>
@@ -96,6 +97,17 @@
  <div class="bot"><button class="go" data-act="restart">Race again</button><button class="alt" data-act="menu">Garage</button></div>
 </section>
 <template id="ctl">
+ <div class="row"><span>Clear screen</span><div class="seg" data-k="clean"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ <p class="note2 cln">Clear screen hides all writing while you drive. Or switch off only what you do not want:</p>
+ <div class="hs"><div class="row"><span>Score and coins</span><div class="seg" data-k="hScore"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ <div class="row"><span>Navigation card</span><div class="seg" data-k="hNav"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ <div class="row"><span>Messages</span><div class="seg" data-k="hMsg"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ <div class="row"><span>Damage</span><div class="seg" data-k="hDmg"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ <div class="row"><span>Small map</span><div class="seg" data-k="hMap"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ <div class="row"><span>Speedometer</span><div class="seg" data-k="hDial"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ <div class="row"><span>Light, gear and music buttons</span><div class="seg" data-k="hBtn"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ <div class="row"><span>Names on buttons</span><div class="seg" data-k="hLab"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+ </div>
  <button type="button" class="alt" data-hudedit="edit" >Customize HUD</button>
  <div class="row"><span>Steering</span><div class="seg" data-k="steer"><button data-v="tilt">Tilt</button><button data-v="wheel">Wheel</button><button data-v="slide">Slide</button><button data-v="btn">Buttons</button></div></div>
  <div class="row"><span>Sensitivity</span><label class="sens"><input type="range" min="1" max="10" step="1" aria-label="Steering sensitivity"><output></output></label></div>
