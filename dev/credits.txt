@@ -140,3 +140,8 @@ ADDED IN VERSION 2.9
 - "Rear Engine Sports Coupe", "Muscle Coupe", "Electric Fastback", "Sport Sedan", "Hot Hatchback", "Executive Sedan", "Luxury Limousine" and "Boxy Off-Roader" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0. Changed: fewer polygons, repainted, wheels separated. They carry this game's own names and are not copies of any maker's model.
 - Four more engine sound sets from Stunt Rally 3 by CryHam, CC BY 4.0.
 - Motorcycle riders: Microsoft Rocketbox avatars (MIT), posed five ways and repainted as racing suits.
+
+ADDED IN VERSION 3.0
+- Street people in 3D: thirteen Microsoft Rocketbox avatars with the clips m_walk_neutral_01, f_walk_neutral_01, m_idle_breathe_01 and f_idle_breathe_01 (MIT), simplified.
+- New spoken line for stopping a motorcycle: Kokoro-82M and the Coqui Bengali voice (Apache 2.0), as for the other lines.
+- Starter motor, turbo release and exhaust crackle were made for this game; the starter uses one Stunt Rally 3 engine loop (CC BY 4.0).

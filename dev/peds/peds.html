@@ -1,0 +1,19 @@
+<!doctype html><script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script><body style="margin:0"><script type="module">
+import * as T from 'three';import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+const G1='data:image/gif;base64,R0lGODlhAQABAAAAACw=',lm=new T.LoadingManager();lm.setURLModifier(u=>/\.(tga|jpg|png)$/i.test(u)&&!u.includes('tex/')?G1:u);const L=new FBXLoader(lm);
+const RB='../../wt/full-sources/rocketbox-avatars/Adults/',AN='../../wt/people/animations/';
+const b64=a=>{const u=new Uint8Array(a.buffer);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const KEEP=/^Bip01(_(Pelvis|Spine|Spine1|Spine2|Neck|Head|[LR]_(Clavicle|UpperArm|Forearm|Hand|Thigh|Calf|Foot|Toe0)))?$/;
+window.go=async(name,W,I)=>{const o=await L.loadAsync(`${RB}${name}/Export/${name}.fbx`),sx=name[0]==='F'?'f':'m';
+ const best=async f=>{const a=(await L.loadAsync(AN+f+'.max.fbx')).animations.sort((a,b)=>b.tracks.length-a.tracks.length)[0].clone();a.tracks=a.tracks.filter(t=>/quaternion$/.test(t.name)||/^Bip01\.position/.test(t.name));return a};
+ const walk=await best(sx+'_walk_neutral_01'),idle=await best(sx+'_idle_breathe_01');
+ const skins=[];o.traverse(q=>{if(q.isSkinnedMesh)skins.push(q)});o.updateMatrixWorld(true);
+ const sk=skins[0].skeleton.bones,bn=[],id=new Map();let root=null;o.traverse(b=>{if(b.isBone&&!root)root=b;if(b.isBone&&KEEP.test(b.name.replace(/ /g,'_'))&&!id.has(b)){id.set(b,bn.length);bn.push(b)}});
+ const near=b=>{while(b&&!id.has(b))b=b.parent;return b?id.get(b):0};
+ // skin matrix of each kept bone, against the bind pose, in metres
+ const bind=bn.map(b=>b.matrixWorld.clone().invert()),parts=[];
+ for(const s of skins){const ge=s.geometry,P=ge.attributes.position,U=ge.attributes.uv,SI=ge.attributes.skinIndex,SW=ge.attributes.skinWeight,I=ge.index,n=I?I.count:P.count,ms=[].concat(s.material),gr=ge.groups.length&&ms.length>1?ge.groups:[{start:0,count:n,materialIndex:0}],v=new T.Vector3(),mp=s.skeleton.bones.map(near);
+  for(const q of gr){const m=ms[q.materialIndex],g={m:m.name,p:[],u:[],si:[],sw:[]};for(let i=q.start;i<q.start+q.count;i++){const j=I?I.getX(i):i;v.fromBufferAttribute(P,j).applyMatrix4(s.matrixWorld);g.p.push(v.x/100,v.y/100,v.z/100);g.u.push(U.getX(j),U.getY(j));const w={};for(let c=0;c<4;c++){const x=SW.getComponent(j,c);if(x)w[mp[SI.getComponent(j,c)]]=(w[mp[SI.getComponent(j,c)]]||0)+x}const e=Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,3);while(e.length<3)e.push([0,0]);const t=e.reduce((a,b)=>a+b[1],0)||1;g.si.push(...e.map(a=>+a[0]));g.sw.push(...e.map(a=>a[1]/t))}parts.push({m:g.m,n:g.p.length/9,p:b64(new Float32Array(g.p)),u:b64(new Float32Array(g.u)),si:b64(new Uint8Array(g.si)),sw:b64(new Float32Array(g.sw))})}}
+ const mx=new T.AnimationMixer(o),mat=new T.Matrix4(),F=[],v=new T.Vector3();
+ for(const [c,n] of [[walk,W],[idle,I]]){mx.stopAllAction();const a=mx.clipAction(c);a.play();for(let f=0;f<n;f++){mx.setTime(c.duration*f/n);o.updateMatrixWorld(true);root.getWorldPosition(v);const ox=v.x,oz=v.z;bn.forEach((b,i)=>{mat.copy(b.matrixWorld);mat.elements[12]-=ox;mat.elements[14]-=oz;mat.multiply(bind[i]);const e=mat.elements;F.push(e[0],e[4],e[8],e[12]/100,e[1],e[5],e[9],e[13]/100,e[2],e[6],e[10],e[14]/100)})}}
+ return {parts,F:b64(new Float32Array(F)),nb:bn.length,names:bn.map(b=>b.name),dur:[walk.duration,idle.duration]}};window.ready=1</script>
