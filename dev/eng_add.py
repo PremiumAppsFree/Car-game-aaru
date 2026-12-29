@@ -2,7 +2,7 @@
 import subprocess,json,base64,re,os,numpy as np,wave,io
 S='/home/claude/wt/full-sources/stunt-rally-3-sounds/engines/';F='/home/claude/race/real-sounds.js'
 s=open(F).read();i=s.index('window.SFXR=')+12;J=json.loads(s[i:].rstrip().rstrip(';'))
-FAM={'bi6':('b-i6r',range(1,9)),'bv8':('b-v8',range(1,8)),'ctv':('ct-v8',range(1,8)),'gv8':('gv8',range(1,8)),'exh':('exh',range(1,10)),'tsp':('tsp',range(1,11)),'tsu':('tsu',range(1,10)),'sz':('su-sz',range(1,9))}
+FAM={'bi6':('b-i6r',range(1,9)),'bv8':('b-v8',range(1,8)),'ctv':('ct-v8',range(1,8)),'gv8':('gv8',range(1,8)),'exh':('exh',range(1,10)),'tsp':('tsp',range(1,11)),'tsu':('tsu',range(1,10)),'sz':('su-sz',range(1,9)),'oe':('su-oe',range(1,9)),'ss':('su-ss',range(1,9)),'lo':('su-low',range(1,9)),'ds8':('ds8',range(1,6))}
 R=44100
 for f,(b,n) in FAM.items():
     for k in n:

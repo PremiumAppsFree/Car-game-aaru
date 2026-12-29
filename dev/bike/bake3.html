@@ -1,0 +1,102 @@
+<!doctype html><script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script><body style="margin:0"><script type="module">
+import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const R=new T.WebGLRenderer({antialias:true});R.setSize(1500,750);R.toneMapping=T.ACESFilmicToneMapping;document.body.append(R.domElement);
+const S=new T.Scene();S.background=new T.Color(0x9aa3ab);S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;const sun=new T.DirectionalLight(0xffffff,1.6);sun.position.set(3,5,2);S.add(sun);
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+const SP=location.hash==='#sport';let bike,info,grips,pegs,saddle,ft,rt;
+if(SP){bike=(await new GLTFLoader().loadAsync('sportbike.glb')).scene;bike.rotation.y=-Math.PI/2;S.add(bike);bike.updateMatrixWorld(true);
+const boxOf=re=>{const b=new T.Box3();bike.traverse(o=>{if(o.isMesh&&re.test((o.userData.name||o.name).replace(/_/g,' ')))b.expandByObject(o,true)});return b};
+grips=[];pegs=[];bike.traverse(o=>{if(!o.isMesh)return;const n=(o.userData.name||o.name).replace(/_/g,' ');const b=new T.Box3().setFromObject(o,true);if(/Handlebar rubber grip/.test(n))grips.push(b.getCenter(V()));if(/Seated footpeg/.test(n))pegs.push(b.getCenter(V()))});
+saddle=boxOf(/saddle/i);ft=boxOf(/Front rounded tyre/);rt=boxOf(/Rear rounded tyre/);
+info={grips,pegs,saddle,ft,rt};window.info=info;
+}else{const gl=await new GLTFLoader().loadAsync('race.glb');bike=gl.scene;S.add(bike);bike.updateMatrixWorld(true);
+window.under=(o,n)=>{for(let q=o;q;q=q.parent)if(q.name===n)return true;return false};
+const boxN=f=>{const b=new T.Box3();bike.traverse(o=>{if(o.isMesh&&f(o))b.expandByObject(o,true)});return b};
+const matOf=o=>[].concat(o.material)[0].name;
+ft=boxN(o=>under(o,'Wheel_Front')&&matOf(o)==='Tyre');rt=boxN(o=>under(o,'Wheel_Rear')&&matOf(o)==='Tyre');
+const gp=[[],[]];bike.traverse(o=>{if(!o.isMesh)return;const ms=[].concat(o.material),P=o.geometry.attributes.position,I=o.geometry.index,n=I?I.count:P.count,gr=ms.length>1?o.geometry.groups:[{start:0,count:n,materialIndex:0}];for(const q of gr){if(ms[q.materialIndex].name!=='Grip')continue;for(let i=q.start;i<q.start+q.count;i++){const v=V().fromBufferAttribute(P,I?I.getX(i):i).applyMatrix4(o.matrixWorld);gp[v.x>0?1:0].push(v)}}});
+grips=gp.map(l=>new T.Box3().setFromPoints(l).getCenter(V()));pegs=[V(-.2,.4,-.28),V(.2,.4,-.28)];
+saddle=new T.Box3(V(-.15,.8,-.45),V(.15,.9,-.12));
+info={grips,pegs,saddle,ft,rt};window.info=info;
+}
+const person=async id=>{const f=await new FBXLoader().loadAsync('av/'+id+'/m.fbx');f.scale.setScalar(.01);S.add(f);
+ const tl=new T.TextureLoader(),tex={};for(const k of ['body','head']){tex[k]=await tl.loadAsync('av/'+id+'/'+k+'.png');tex[k].colorSpace=T.SRGBColorSpace}
+ const skins=[],bones={};f.traverse(o=>{if(o.isSkinnedMesh)skins.push(o);if(o.isBone)bones[o.name.replace(/[ _]/g,'').replace(/^Bip\d\d/,'')]=o});
+ for(const s of skins){const ms=[].concat(s.material);s.material=ms.map(m=>{const k=/head/i.test(m.name)?'head':/body/i.test(m.name)?'body':'op';return new T.MeshStandardMaterial({name:k,map:tex[k]||null,roughness:.75,visible:k==='body'})});s.frustumCulled=false}
+ f.updateMatrixWorld(true);return {f,bones,skins,id}};
+const wp=b=>b.getWorldPosition(V()),wq=b=>b.getWorldQuaternion(new T.Quaternion());
+const rotW=(b,d)=>{const q=d.clone().multiply(wq(b));b.quaternion.copy(wq(b.parent).invert().multiply(q));b.updateMatrixWorld(true)};
+const aim=(b,child,dir)=>{const cur=wp(child).sub(wp(b)).normalize();rotW(b,new T.Quaternion().setFromUnitVectors(cur,dir.clone().normalize()))};
+const ik=(u,l,e,target,pole)=>{const s=wp(u),a=wp(l).distanceTo(s),b=wp(e).distanceTo(wp(l)),d=target.clone().sub(s);let c=d.length();const n=d.normalize();c=Math.min(c,a+b-.002);const x=(a*a-b*b+c*c)/(2*c),h=Math.sqrt(Math.max(0,a*a-x*x));const p=pole.clone().sub(n.clone().multiplyScalar(pole.dot(n))).normalize();const el=s.clone().addScaledVector(n,x).addScaledVector(p,h);aim(u,l,el.clone().sub(s));aim(l,e,target.clone().sub(wp(l)))};
+const POSE={
+ base:{sp:SP?[.5,.22,.14]:[.66,.3,.2],nk:SP?[-.38,-.3]:[-.56,-.5]},
+ tuck:{sp:SP?[.72,.3,.2]:[.92,.36,.26],nk:SP?[-.55,-.45]:[-.78,-.62],dz:-.05,dy:-.01},
+ stop:{sp:SP?[.3,.14,.08]:[.46,.2,.12],nk:[-.24,-.2],foot:1,dy:-.012,yaw:.18},
+ p:{sp:SP?[.52,.24,.15]:[.72,.32,.22],nk:SP?[-.4,-.32]:[-.6,-.52],dx:.085,roll:-.2,knee:1,yaw:.42,dy:-.03},
+ n:{sp:SP?[.52,.24,.15]:[.72,.32,.22],nk:SP?[-.4,-.32]:[-.6,-.52],dx:-.085,roll:.2,knee:-1,yaw:-.42,dy:-.03}};
+let seatY=null;
+function pose(P,o){const B=P.bones,f=P.f;if(!P.rest){P.rest=new Map();f.traverse(q=>P.rest.set(q,[q.position.clone(),q.quaternion.clone(),q.scale.clone()]))}for(const [q,r] of P.rest){q.position.copy(r[0]);q.quaternion.copy(r[1]);q.scale.copy(r[2])}f.updateMatrixWorld(true);
+ const side=Math.sign(wp(B.LUpperArm).x)||1,seatZ=SP?saddle.min.z+(saddle.max.z-saddle.min.z)*.66:-.27;
+ if(seatY===null){const ray=new T.Raycaster(V(0,3,seatZ),V(0,-1,0)),h=ray.intersectObject(bike,true);seatY=h.length?h[0].point.y:saddle.max.y;info.seat=[0,seatY,seatZ]}
+ f.position.add(V(o.dx||0,seatY+.105+(o.dy||0),seatZ+(o.dz||0)).sub(wp(B.Pelvis)));f.updateMatrixWorld(true);
+ const lean=(b,a)=>rotW(b,new T.Quaternion().setFromAxisAngle(V(1,0,0),a)),roll=(b,a)=>rotW(b,new T.Quaternion().setFromAxisAngle(V(0,0,1),a)),yaw=(b,a)=>rotW(b,new T.Quaternion().setFromAxisAngle(V(0,1,0),a));
+ [B.Spine,B.Spine1,B.Spine2].forEach((b,i)=>{lean(b,o.sp[i]);if(o.roll)roll(b,o.roll*[.5,.3,.2][i])});lean(B.Neck,o.nk[0]);lean(B.Head,o.nk[1]);if(o.yaw){yaw(B.Neck,o.yaw*.4);yaw(B.Head,o.yaw*.6)}if(o.roll){roll(B.Neck,-o.roll*.6);roll(B.Head,-o.roll*.6)}
+ for(const [s,sx] of [['L',side],['R',-side]]){
+  const gr=grips.slice().sort((a,b)=>(b.x-a.x)*sx)[0],pg=pegs.slice().sort((a,b)=>(b.x-a.x)*sx)[0];
+  ik(B[s+'UpperArm'],B[s+'Forearm'],B[s+'Hand'],gr.clone().add(V(0,.03,-.075)),V(sx*1,-.45,-.4));
+  const down=o.foot&&s==='L',out=o.knee&&Math.sign(o.knee)===Math.sign(sx);
+  if(down)ik(B[s+'Thigh'],B[s+'Calf'],B[s+'Foot'],V(sx*.34,.1,seatZ+.16),V(sx*.35,.2,1));
+  else ik(B[s+'Thigh'],B[s+'Calf'],B[s+'Foot'],pg.clone().add(V(sx*.02,.09,-.05)),out?V(sx*1.15,.12,.62):V(sx*.12,.3,1));
+  aim(B[s+'Foot'],B[s+'Toe0'],down?V(sx*.2,-.12,1):V(sx*(out?.4:.12),-.3,1));
+  const H=B[s+'Hand'],mid=B[s+'Finger2'];aim(H,mid,V(-sx*.12,-.18,1));
+  const ax=wp(mid).sub(wp(H)).normalize(),kn=wp(B[s+'Finger4']).sub(wp(B[s+'Finger1']));kn.addScaledVector(ax,-kn.dot(ax)).normalize();const want=V(sx,0,0);want.addScaledVector(ax,-want.dot(ax)).normalize();rotW(H,new T.Quaternion().setFromUnitVectors(kn,want));
+  for(const n of [1,2,3,4])for(const [j,a] of [['',.5],['1',.8],['2',.7]]){const b=B[s+'Finger'+n+j];if(b)rotW(b,new T.Quaternion().setFromAxisAngle(V(1,0,0),a))}}
+ f.updateMatrixWorld(true);P.skins.forEach(s=>s.skeleton.update())}
+const HG=(await new GLTFLoader().loadAsync('helmet.glb')).scene;
+function helmet(P){const h=wp(P.bones.Head),g=P.hel??=HG.clone();g.position.copy(h).add(V(0,-.055,.03));g.rotation.x=.1;g.scale.setScalar(1.02);S.add(g);g.updateMatrixWorld(true);return g}
+// the racing suit is painted straight onto the body's own texture, panel by panel, following the bones
+const GRP=n=>/Finger|Hand/.test(n)?'hand':/Foot|Toe/.test(n)?'foot':/Calf/.test(n)?'calf':/Thigh/.test(n)?'thigh':/Forearm/.test(n)?'fore':/UpperArm|UpArm/.test(n)?'upper':/Clavicle/.test(n)?'clav':/Neck|Head|Jaw|Eye|Lip|Nose|Brow|Tongue|Cheek/i.test(n)?'neck':/Spine2|Spine3/.test(n)?'chest':/Spine1/.test(n)?'mid':/Spine/.test(n)?'low':'hip',KS=['hand','foot','calf','thigh','fore','upper','clav','neck','chest','mid','low','hip'];
+const suit=P=>{const N=1024,sc=P.skins.flatMap(s=>[].concat(s.material).map((m,i)=>[s,m,i])).filter(q=>q[1].name==='body'),src=sc[0][1].map.image,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0,N,N);const im=g.getImageData(0,0,N,N),D=im.data,L=new Float32Array(N*N);for(let i=0;i<N*N;i++)L[i]=(D[i*4]*.3+D[i*4+1]*.59+D[i*4+2]*.11)/255;
+ // folds and seams only: brightness against its own neighbourhood
+ const k2=document.createElement('canvas');k2.width=k2.height=N;const g2=k2.getContext('2d',{willReadFrequently:true});g2.filter='blur(14px)';g2.drawImage(src,0,0,N,N);const Bl=g2.getImageData(0,0,N,N).data;
+ const C={hand:[.035,.036,.04],foot:[.05,.05,.055],calf:[.045,.047,.052],thigh:[.05,.052,.058],fore:[.05,.052,.058],upper:[.83,.85,.87],clav:[.22,.62,.06],neck:[.04,.04,.045],chest:[.22,.62,.06],mid:[.05,.052,.058],low:[.05,.052,.058],hip:[.05,.052,.058]};
+ const W=new Float32Array(12),pick=(w)=>{let a=0,b=-1,ia=0,ib=0;for(let i=0;i<12;i++)if(w[i]>a){b=a;ib=ia;a=w[i];ia=i}else if(w[i]>b){b=w[i];ib=i}return [ia,ib,a,b]};
+ const col=new Float32Array(N*N*3).fill(-1);
+ for(const [s,m,mi] of sc){const ge=s.geometry,I=ge.index,U=ge.attributes.uv,SI=ge.attributes.skinIndex,SW=ge.attributes.skinWeight,gn=s.skeleton.bones.map(b=>KS.indexOf(GRP(b.name.replace(/[ _]/g,'').replace(/^Bip\d\d/,'')))),n=I?I.count:U.count,gr=ge.groups.length?ge.groups.filter(q=>q.materialIndex===mi):[{start:0,count:n}];
+  const vw=[];const wOf=j=>vw[j]??=(()=>{const w=new Float32Array(12);for(let c=0;c<4;c++){const b=SI.getComponent(j,c),x=SW.getComponent(j,c);if(x)w[gn[b]]+=x}return w})();
+  for(const q of gr)for(let i=q.start;i<q.start+q.count;i+=3){const J=[0,1,2].map(k=>I?I.getX(i+k):i+k),p=J.map(j=>[U.getX(j)*N,(1-U.getY(j))*N]),w=J.map(wOf);const x0=Math.max(0,Math.floor(Math.min(...p.map(a=>a[0])))-2),x1=Math.min(N-1,Math.ceil(Math.max(...p.map(a=>a[0])))+2),y0=Math.max(0,Math.floor(Math.min(...p.map(a=>a[1])))-2),y1=Math.min(N-1,Math.ceil(Math.max(...p.map(a=>a[1])))+2),dn=(p[1][1]-p[2][1])*(p[0][0]-p[2][0])+(p[2][0]-p[1][0])*(p[0][1]-p[2][1]);if(!dn)continue;
+   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){let a=((p[1][1]-p[2][1])*(x-p[2][0])+(p[2][0]-p[1][0])*(y-p[2][1]))/dn,b=((p[2][1]-p[0][1])*(x-p[2][0])+(p[0][0]-p[2][0])*(y-p[2][1]))/dn,c=1-a-b;const e=-.18,o=(y*N+x)*3;if(a<e||b<e||c<e)continue;const inside=a>=0&&b>=0&&c>=0;if(!inside&&col[o]>=0)continue;a=Math.max(0,a);b=Math.max(0,b);c=Math.max(0,c);
+    for(let k=0;k<12;k++)W[k]=w[0][k]*a+w[1][k]*b+w[2][k]*c;const [ia,ib,wa,wb]=pick(W),d=wa-wb,A=KS[ia],B2=KS[ib];let q3=C[A],k3=1;
+    if(A==='mid'&&B2==='chest'&&d<.5||A==='chest'&&B2==='mid'&&d<.12)q3=[.86,.88,.9];                 // white band under the green yoke
+    if(A==='calf'&&B2==='thigh'&&d<.55||A==='thigh'&&B2==='calf'&&d<.3)q3=[.22,.62,.06];                // knee panels
+    if(A==='fore'&&B2==='upper'&&d<.45)q3=[.22,.62,.06];                                              // elbow
+    if(A==='fore'&&B2==='hand'&&d<.4||A==='calf'&&B2==='foot'&&d<.75)q3=[.8,.82,.84];                 // cuffs and boot tops
+    if(d<.05)k3=.28;col[o]=q3[0]*k3;col[o+1]=q3[1]*k3;col[o+2]=q3[2]*k3}}}
+ for(let i=0;i<N*N;i++){const l=L[i],bl=(Bl[i*4]*.3+Bl[i*4+1]*.59+Bl[i*4+2]*.11)/255,f=Math.min(1.55,Math.max(.5,1+((l+.04)/(bl+.04)-1)*1.25)),x=i%N,y=i/N|0,gr=.96+.08*(((x*13+y*7)*2654435761>>>16)%17/17);for(let c=0;c<3;c++){const v=col[i*3]<0?.05:col[i*3+c];D[i*4+c]=Math.min(255,Math.pow(Math.min(1,v*f*gr),1/2.2)*255)}D[i*4+3]=255}
+ g.putImageData(im,0,0);const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;for(const q of sc)Object.assign(q[1],{map:t,roughness:.42,needsUpdate:true});return cv.toDataURL('image/png')};
+window.run=async id=>{const P=await person(id);window.STX=suit(P);window.P=P;const names=['base','tuck','stop','p','n'];const D={};bike.traverse(o=>{if(/Side_Stand|Puff/.test(o.name))o.visible=false});
+ R.setScissorTest(true);let i=0;const c=V(0,.75,0);
+ for(const n of names){pose(P,POSE[n]);const H=helmet(P);H.rotation.set(n==='tuck'?.16:.1,POSE[n].yaw||0,0);H.updateMatrixWorld(true);window.H=H;D[n]=grab();
+  for(const [dx,dz] of [[-.8,.75]]){const cam=new T.PerspectiveCamera(30,.72,.1,100);cam.position.set(dx*4.2,1.5,dz*4.2);cam.lookAt(c);R.setViewport(i*300,335,300,415);R.setScissor(i*300,335,300,415);R.render(S,cam);cam.position.set(.6,1.7,-4.4);cam.lookAt(c);R.setViewport(i*300,0,300,335);R.setScissor(i*300,0,300,335);cam.aspect=300/335;cam.updateProjectionMatrix();R.render(S,cam)}i++}
+ pose(P,POSE.base);const H=helmet(P);H.rotation.set(.1,0,0);H.updateMatrixWorld(true);window.H=H;window.POSES=D;return info};
+const grab=()=>{const p=[];const v=V();for(const o of P.skins){const ge=o.geometry,A=ge.attributes.position,I=ge.index,n=I?I.count:A.count,ms=[].concat(o.material),gr=ge.groups.length&&ms.length>1?ge.groups:[{start:0,count:n,materialIndex:0}];for(const q of gr){if(ms[q.materialIndex].name!=='body')continue;for(let i=q.start;i<q.start+q.count;i++){const j=I?I.getX(i):i;v.fromBufferAttribute(A,j);o.applyBoneTransform(j,v);v.applyMatrix4(o.matrixWorld);p.push(v.x,v.y,v.z)}}}return {p,h:[...H.position.toArray(),H.rotation.x,H.rotation.y,H.rotation.z]}};
+
+const b64=a=>{const u=new Uint8Array(a.buffer);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const avg=m=>{const c=m.color.clone();if(m.map?.image){const k=document.createElement('canvas');k.width=k.height=16;const g=k.getContext('2d');g.drawImage(m.map.image,0,0,16,16);const d=g.getImageData(0,0,16,16).data;let r=0,gg=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];gg+=d[i+1];b+=d[i+2]}c.multiply(new T.Color().setRGB(r/256/255,gg/256/255,b/256/255,T.SRGBColorSpace))}return c};
+window.dump=()=>{const G={},mats={};const put=(key,pos,col,uv)=>{const g=G[key]??={p:[],c:[],u:[]};for(const x of pos)g.p.push(x);if(col)for(const x of col)g.c.push(x);if(uv)for(const x of uv)g.u.push(x)};
+ const mesh=(o,keyOf,skin)=>{const ge=o.geometry,P=ge.attributes.position,U=ge.attributes.uv,I=ge.index,n=I?I.count:P.count,ms=[].concat(o.material),gr=ge.groups.length&&ms.length>1?ge.groups:[{start:0,count:n,materialIndex:0}];const v=new T.Vector3(),cache=[];
+  for(const q of gr){const m=ms[q.materialIndex],key=keyOf(m);if(!key)continue;const col=key.col;const pos=[],c=[],u=[];
+   for(let i=q.start;i<q.start+q.count;i++){const j=I?I.getX(i):i;let p=cache[j];if(!p){v.fromBufferAttribute(P,j);if(skin)o.applyBoneTransform(j,v);v.applyMatrix4(o.matrixWorld);p=cache[j]=[v.x,v.y,v.z]}pos.push(...p);if(col)c.push(col.r,col.g,col.b);if(key.uv)u.push(U.getX(j),U.getY(j))}
+   put(key.k,pos,col?c:null,key.uv?u:null)}};
+ if(!SP)bike.traverse(o=>{if(!o.isMesh||under(o,'Side_Stand')||/^(Puff|COL_)/.test(o.name))return;const part=under(o,'Wheel_Front')?'fw':under(o,'Wheel_Rear')?'rw':'body';
+  mesh(o,m=>{const N=m.name;mats[N]=1;if(/Halo|Beam_Light|Smoke_Puff|Collision/.test(N))return null;
+   if(part!=='body')return {k:part,col:avg(m)};
+   if(/Coat_Emerald|Coat_Black/.test(N))return {k:'paint'};if(/Coat_Lime|Frame_Black/.test(N))return {k:'matte',col:new T.Color(0x4cc417)};
+   if(/Smoke_Screen/.test(N))return {k:'glass'};if(/Lamp_Red|Glow_Stop/.test(N))return {k:'tail'};if(/Glow_Head|Lamp_LED|Projector/.test(N))return {k:'head'};
+   return {k:m.metalness>.5?'metal':'matte',col:avg(m)}})});
+ for(const s of P.skins)mesh(s,m=>m.name==='body'?{k:'rider',uv:1}:null,true);
+ let HT=null;H.traverse(o=>{if(!o.isMesh)return;mesh(o,m=>{if(m.name==='Moto_Graphic'){if(!HT){const k=document.createElement('canvas');k.width=k.height=512;const x=k.getContext('2d');x.drawImage(m.map.image,0,0,512,512);HT=k.toDataURL('image/png')}return {k:'helmet',uv:1}}if(m.name==='Visor_Smoke')return {k:'visor'};if(m.name==='Decal_R')return null;return {k:'trim',col:avg(m)}})});
+ const out={};for(const k in G){const g=G[k];out[k]={p:b64(new Float32Array(g.p)),c:g.c.length?b64(new Float32Array(g.c)):null,u:g.u.length?b64(new Float32Array(g.u)):null}}
+ return {HT,STX,PO:Object.fromEntries(Object.entries(POSES).map(([k,q])=>[k,{p:b64(new Float32Array(q.p)),h:q.h}])),G:out,mats,ft:[(ft.min.y+ft.max.y)/2,(ft.min.z+ft.max.z)/2,(ft.max.y-ft.min.y)/2],rt:[(rt.min.y+rt.max.y)/2,(rt.min.z+rt.max.z)/2,(rt.max.y-rt.min.y)/2],seat:info.seat,head:wp(P.bones.Head).toArray()}};
+window.ready=1;
+</script>

@@ -135,3 +135,8 @@ ADDED IN VERSION 2.7
 ADDED IN VERSION 2.8
 - "Mid-Engine Supercar" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0. Changed: fewer polygons, plate removed, repainted. Used for the "Trishul V10", which is not a copy of any maker's model.
 - Eight more engine sound sets from Stunt Rally 3 by CryHam (https://github.com/stuntrally/stuntrally3), CC BY 4.0, produced with Engine Simulator by Ange Yaghi. Cut into loops and levelled.
+
+ADDED IN VERSION 2.9
+- "Rear Engine Sports Coupe", "Muscle Coupe", "Electric Fastback", "Sport Sedan", "Hot Hatchback", "Executive Sedan", "Luxury Limousine" and "Boxy Off-Roader" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0. Changed: fewer polygons, repainted, wheels separated. They carry this game's own names and are not copies of any maker's model.
+- Four more engine sound sets from Stunt Rally 3 by CryHam, CC BY 4.0.
+- Motorcycle riders: Microsoft Rocketbox avatars (MIT), posed five ways and repainted as racing suits.
