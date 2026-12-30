@@ -1,0 +1,1 @@
+sportbike.glb: "Sport motorcycle" by Innerscene Corp, CC0 1.0, from https://github.com/JackHanUTSA/lamina (model/sportbike.glb)
