@@ -38,7 +38,7 @@ const lamps=(m,k,d)=>{if(m.lampG){m.g.remove(m.lampG);m.lampG=null}d.lamp??=3;co
   const soft=new T.MeshBasicMaterial({map:glowT(),color:col,transparent:true,opacity:.85,depthWrite:false,toneMapped:false}),pool=new T.MeshBasicMaterial({map:glowT(),color:col,transparent:true,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}),bulb=new T.MeshBasicMaterial({color:col,toneMapped:false});
   const put=(q,x,y,z,o)=>{q.position.set(x,y,z);q.renderOrder=o;if(isR)q.onBeforeRender=rgb();G.add(q);return q};
   for(const sx of [1,-1])for(const sz of [1,-1]){const x=sx*hx*.86,z=sz>0?b.max.z-.3:b.min.z+.3,y=Math.max(.17,b.min.y+.02);
-    for(const [mt,size,h,o] of k.bike?[[soft,.95,.07,2],[pool,1.3,.09,3]]:[[soft,1.7,.07,2],[pool,2.3,.09,3]]){const p=new T.Mesh(new T.PlaneGeometry(size,size),mt);p.rotation.x=-Math.PI/2;put(p,x*1.25,h,z,o)}
+    for(const [mt,size,h,o] of k.bike?[[soft,.95,.012,2],[pool,1.3,.016,3]]:[[soft,1.7,.012,2],[pool,2.3,.016,3]]){const p=new T.Mesh(new T.PlaneGeometry(size,size),mt);p.rotation.x=-Math.PI/2;p.userData.road=h;mt.polygonOffset=true;mt.polygonOffsetFactor=-4;mt.polygonOffsetUnits=-8;put(p,x*1.25,h,z,o)}
     if(!k.bike)put(new T.Mesh(new T.BoxGeometry(.05,.035,.05),bulb),x*1.03,y,z,0);const halo=new T.Sprite(new T.SpriteMaterial({map:glowT(),color:col,transparent:true,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}));halo.scale.set(.55,.55,1);put(halo,x*1.08,y,z,4)}
   if(!k.bike)for(const sx of [1,-1])put(new T.Mesh(new T.BoxGeometry(.035,.035,(b.max.z-b.min.z)*.52),bulb),sx*hx*.9,Math.max(.17,b.min.y+.02),(b.max.z+b.min.z)/2,0);
   m.g.add(G)};

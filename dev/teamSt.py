@@ -13,7 +13,7 @@ _voice=[('auto','Auto'),('en','English',_nat%'en'),('hi','हिन्दी',_n
 _ctry=[('in','India'),('bd','Bangladesh'),('us','USA'),('uk','UK'),('ae','UAE')]
 SEC=[
 ('about','About','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 11v5M12 7.6v.4',
-  '<div class="abt"><b data-i18n="off">Marine Circuit</b><span>Version <i data-i18n="off">3.4</i></span></div><p class="cr" data-i18n="off">Aurora One: "Car Concept" by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0, changed. All other models, photos and recordings are listed with their authors and licences in CREDITS.txt, which comes with the game.</p>'),
+  '<div class="abt"><b data-i18n="off">Marine Circuit</b><span>Version <i data-i18n="off">3.6</i></span></div><p class="cr" data-i18n="off">Aurora One: "Car Concept" by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0, changed. All other models, photos and recordings are listed with their authors and licences in CREDITS.txt, which comes with the game.</p>'),
 ('assist','Assists','M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',
   _sw('Stay in lane','las')+_sw('Automatic braking','abr')+_sw('Race line','line')),
 ('buttons','Buttons','M4 7h9v10H4zM17 9a1.500 1.500 0 1 0 0 .1M17 15a1.500 1.500 0 1 0 0 .1',
@@ -54,19 +54,23 @@ SEC=[
   _r('Mode',_seg('mode',[(2,'Highway'),(3,'Police'),(4,'Arena'),(0,'Circuit'),(1,'Free')],1),'gar')+_r('Rivals',_seg('diff',[(0,'Easy'),(1,'Medium'),(2,'Hard')]),'gar')+_r('Laps',_seg('laps',[(2,'2'),(3,'3'),(5,'5')]),'gar')),
 ('reset','Reset','M5 12a7 7 0 1 0 2-5M7 3v4h4',
   '<button type="button" class="alt" id="rAll">Reset all settings</button>'),
+('road','Road','M8 3L4 21M16 3l4 18M12 4v3M12 10.500v3M12 17v3',
+  _sw('Speed breakers and jumps','bmp')),
 ('sound','Sound','M4 10v4h4l5 4V6l-5 4zM16 9c1.500 1.500 1.500 4.500 0 6M18.500 6.500c3 3 3 8 0 11',
   _sw('Sound','snd')+_rg('Overall','vM',0,100,5,'%')+_rg('Engine','vE',0,100,5,'%')+_rg('Effects','vX',0,100,5,'%')+_rg('Voices','vV',0,100,5,'%')),
 ('traffic','Traffic','M7 16.500h10M4 17v-5l2-5h12l2 5v5zM4 12h16M7 14.500v.1M17 14.500v.1',
   _r('Amount',_seg('tra',[(0,'None'),(1,'Low'),(2,'Normal'),(3,'Heavy')]))+_r('Direction',_seg('way',[(0,'One way'),(1,'Two way')]),'gar')),
+('video','Video','M4 6h16v12H4zM10 9.200v5.600l5-2.800z',
+  _r('YouTube link','<div class="tvu"><input id="tvUrl" type="url" inputmode="url" placeholder="https://youtu.be/…" autocomplete="off" spellcheck="false" aria-label="YouTube link"><button type="button" class="alt" id="tvGo">Play</button></div>')+_r('Video from this phone','<label class="alt tvf"><span>Choose a video</span><input id="tvFile" type="file" accept="video/*" hidden></label>')+_r('Car screen','<button type="button" class="alt" id="tvStop">Stop</button>')),
 ('weather','Weather','M7 15a4 4 0 1 1 1-7.900 5 5 0 0 1 9.500 1.400A3.300 3.300 0 0 1 17 15zM9 18l-1 2M13 18l-1 2M17 18l-1 2',
-  _r('Weather',_seg('wet',[(0,'Dry'),(1,'Rain')]))+_r('Time',_seg('night',[(0,'Day'),(1,'Night')]),'gar')+_r('Sky',_seg('dusk',[(0,'Normal'),(1,'Sunset')]),'gar')),
+  _r('Weather',_seg('wet',[(0,'Dry'),(1,'Rain')]))+_r('Wind',_seg('wnd',[(0,'Calm'),(1,'Normal'),(2,'Strong')]))+_r('Time',_seg('night',[(0,'Day'),(1,'Night')]),'gar')+_r('Sky',_seg('dusk',[(0,'Normal'),(1,'Sunset')]),'gar')),
 ]
 assert [x[1] for x in SEC]==sorted((x[1] for x in SEC),key=str.lower),[x[1] for x in SEC]
 _all=''.join(x[3] for x in SEC)
 # nothing may be lost: every setting of the old screens must be somewhere in the new one
 _old=set(_re.findall(r'data-k="(\w+)"',s[s.index('<template id="ctl">'):s.index('</template>',s.index('<template id="dsp">'))]))
 assert not _old-{'hBtn'}-set(_re.findall(r'data-k="(\w+)"',_all)),_old-set(_re.findall(r'data-k="(\w+)"',_all))
-_html='<section class="sheet" id="set" hidden role="dialog" aria-modal="true" aria-labelledby="setH">\n <header><h1 id="setH">Settings</h1><button type="button" id="sClose" aria-label="Close"><svg viewBox="0 0 24 24" class="i"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>\n <nav id="sNav" role="tablist">'+''.join(f'<button type="button" role="tab" data-s="{i}"><svg viewBox="0 0 24 24" class="i"><path d="{d}"/></svg><span>{n}</span></button>' for i,n,d,_ in SEC)+'</nav>\n <div id="sBody">'+''.join(f'<div class="ssec" data-s="{i}" hidden><div class="sh"><h2>{n}</h2>'+('' if i in('about','reset','music') else '<button type="button" class="sdef">Default</button>')+f'</div>{b}</div>\n' for i,n,d,b in SEC)+'</div>\n</section>\n'
+_html='<section class="sheet" id="set" hidden role="dialog" aria-modal="true" aria-labelledby="setH">\n <header><h1 id="setH">Settings</h1><button type="button" id="sClose" aria-label="Close"><svg viewBox="0 0 24 24" class="i"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>\n <nav id="sNav" role="tablist">'+''.join(f'<button type="button" role="tab" data-s="{i}"><svg viewBox="0 0 24 24" class="i"><path d="{d}"/></svg><span>{n}</span></button>' for i,n,d,_ in SEC)+'</nav>\n <div id="sBody">'+''.join(f'<div class="ssec" data-s="{i}" hidden><div class="sh"><h2>{n}</h2>'+('' if i in('about','reset','music','video') else '<button type="button" class="sdef">Default</button>')+f'</div>{b}</div>\n' for i,n,d,b in SEC)+'</div>\n</section>\n'
 i=s.index('<template id="ctl">');j=s.index('</template>',s.index('<template id="dsp">'))+11
 s=s[:i]+_html+s[j:]
 r('<button role="tab" data-t="ctl">Controls</button><button role="tab" data-t="dsp">Display</button>','<button type="button" id="oSet">Settings</button>')
