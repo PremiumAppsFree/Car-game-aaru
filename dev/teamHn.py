@@ -29,8 +29,12 @@ s=s[:a]+r''' // every wheel is a full circle: a padded leather rim, metal-edged 
  if(k.ng>5&&!k.ev&&!pad)for(const s of [1,-1])Mp.push([ext([[-.009,-.04],[-.009,.045],[.012,.052,0,.054],[.009,-.036]],.003,.001),'#8d969c',s*(R0-.05),.045,-.034,0,0,s*-.16,s,1,1]);
  swM.J??=mat({vertexColors:true,roughness:.56,envMapIntensity:.85});swM.JM??=mat({vertexColors:true,roughness:.27,metalness:.82,side:T.DoubleSide});swM.JG??=mat({vertexColors:true,roughness:.2,envMapIntensity:.9});
  for(const [l,m] of [[Lp,swM.J],[Mp,swM.JM],[Gp,swM.JG]])if(l.length)A(join(l),m);
- w.userData.pads=null;if(pad&&!k.ev)w.userData.pads=[1,-1].map(s=>{const m=swM['pd'+s]??=mat({color:0x59636b,metalness:.9,roughness:.3,emissive:0x39c6ff,emissiveIntensity:0}),x=v=>s*(R0-v),o=A(ext([[x(.058),.014],[x(.028),.014],[x(.022),.046,x(.02),.02],[x(.038),.078,x(.026),.072],[x(.056),.064,x(.05),.078]],.005,.0015),m,0,0,-.034);
-  const ink=swM.pink??=mat({color:0xe8eef2,roughness:.4});o.add(new T.Mesh(box(.015,.0035,.003),ink));o.children[0].position.set(x(.04),.048,.008);if(s>0){const v=new T.Mesh(box(.0035,.015,.003),ink);v.position.set(x(.04),.048,.008);o.add(v)}return {o,m,t:0}})};
+ // the gear paddles of a supercar: two long curved blades behind the wheel, standing out past the rim, pulled with the fingers
+ w.userData.pads=null;if(pad&&!k.ev)w.userData.pads=[1,-1].map(s=>{const m=swM['pd'+s]??=mat({color:0x2a3036,metalness:.75,roughness:.3,emissive:0x39c6ff,emissiveIntensity:0}),at=(r,a)=>[s*Math.sin(a*D2)*r,Math.cos(a*D2)*r],band=(r0,r1,a0,a1)=>{const P=[];for(let i=0;i<=14;i++)P.push(at(r1,a0+(a1-a0)*i/14));P.push(at((r0+r1)/2,a1+2.5));for(let i=14;i>=0;i--)P.push(at(r0,a0+(a1-a0)*i/14));P.push(at((r0+r1)/2,a0-2.5));return P};
+  const o=A(ext(band(R0-.058,R0+.027,44,122),.008,.0025),m,0,0,-.046),add=(g,mt,x=0,y=0,z=0)=>{const q=new T.Mesh(g,mt);q.position.set(x,y,z);o.add(q);return q},edge=swM.pedge??=mat({color:0xd3d9dd,metalness:.9,roughness:.22}),ink=swM.pink??=mat({color:0xf4f8fa,roughness:.4,emissive:0xffffff,emissiveIntensity:.35});
+  add(ext(band(R0+.019,R0+.031,47,119),.012,.0012),edge,0,0,-.002);
+  for(const a of [50,109]){const [x,y]=at(R0-.037,a);add(box(.019,.0048,.003),ink,x,y,.0125);if(s>0)add(box(.0048,.019,.003),ink,x,y,.0125)}
+  return {o,m,s,t:0,c:at(R0-.02,104)}})};
 
 '''+s[b:]
 r("const q=SW[k.n]||SW['Kestrel GT'],w=cl.w;for(const o","const q=swQ(k),w=cl.w;for(const o")
@@ -90,6 +94,7 @@ const pose3=(fx,fy,fz,px,py,pz)=>{f3.set(fx,fy,fz).normalize();p3.set(px,py,pz);
 const PALM=new T.Vector3(.078,.028,.004),target=(q9,h,R,k,s)=>{const col=cl.w.parent;if(q9.k==='gear'||q9.k==='brake'){pose3(-.12,-.3,1,-.1,-1,-.3);const st=lever.userData.st;at3.set(0,.13,0).applyEuler(st.rotation).add(st.position).add(LV);W3.copy(R.C).applyQuaternion(q3).negate().add(at3)}
  else if(q9.k==='horn'){const c=Math.cos(col.rotation.x),z=Math.sin(col.rotation.x);pose3(-.55,.75,.5,-.05,-.35,1);at3.set(.012,-z*-.0+.006,-.052+press2*.012);at3.y+=col.position.y+.018;at3.z+=col.position.z;W3.copy(PALM).applyQuaternion(q3).negate().add(at3)}
  else if(q9.k==='touch'){cock.updateMatrixWorld();cl.scrG.updateMatrixWorld();at3.set(q9.x,q9.y,.004-.02*(1-press2)*-1);cl.scrG.localToWorld(at3);h.a.worldToLocal(at3);pose3(.42*s,.12,1,-.35*s,-1,.1);W3.copy(R.tip).applyQuaternion(q3).negate().add(at3)}
+ else if(q9.k==='mirror'){cock.updateMatrixWorld();at3.set(0,-.043,.012);cl.mir.localToWorld(at3);h.a.worldToLocal(at3);pose3(.05,.75,.65,-.35,-.45,.82);W3.copy(R.tip).applyQuaternion(q3).negate().add(at3)}
  else{// a knob on the dash beside the wheel
   at3.set(.285,-.235,.55-.02*(1-press2));pose3(.05,.1,1,-.3,-1,.1);W3.copy(R.tip).applyQuaternion(q3).negate().add(at3)}};
 const start=(R,i,kind,o={})=>{const h=R.S[i];if(h.task||h.lift||R.S[1-i].task||R.S[1-i].lift)return false;h.task={k:kind,open:0,point:0,t:0,n:1,...o};return true};
@@ -97,7 +102,7 @@ const start=(R,i,kind,o={})=>{const h=R.S[i];if(h.task||h.lift||R.S[1-i].task||R
 const direct=(R,k,dt,rot)=>{const turn=Math.abs(rot),free=turn<1.15,L=R.S[0],r_=R.S[1],box1=!k.bar&&!k.ev&&!PADS.has(k.n),pads=cl.w.userData.pads;sway=mix(sway,clamp((me.steer||0)*Math.abs(me.v)/30,-1,1),1-Math.exp(-3*dt));
  if(!lever){lever=mkLever();cock.add(lever)}lever.visible=box1;lever.position.set(cl.E+LV.x,LV.y,LV.z);
  const g=me.gear;if(gear0===null)gear0=g;if(g!==gear0){const up=g>gear0;gear0=g;if(box1&&state!=='menu'&&free&&Math.abs(me.v)>1){if(L.task?.k==='gear'){L.task.n=1;L.task.t=0;L.task.up=up}else start(R,0,'gear',{up})}else if(k.bar)L.tw=1;else if(pads&&state!=='menu'){const i=up?0:1,h=up?r_:L;pads[i].t=h.pad=.34}}
- if(pads)for(const q of pads){q.t=Math.max(0,q.t-dt);const v=Math.sin(q.t/.34*Math.PI);q.o.position.z=-.034+v*.019;q.m.emissiveIntensity=v*.6}
+ if(pads)for(const q of pads){q.t=Math.max(0,q.t-dt);const v=Math.sin(q.t/.34*Math.PI);q.o.position.z=-.046+v*.01;q.o.rotation.y=-q.s*v*.15;q.m.emissiveIntensity=v*.6}
  if(HORN.on&&free&&!L.task&&!r_.task)start(R,k.bar?0:0,'horn',{open:.75,stay:()=>HORN.on});
  const S9=window.__stereo,m=(S9?.on?1:0)+'|'+(S9?.title||'')+'|'+(TV.mode||0);if(mus!==m){if(mus&&free&&state!=='menu')start(R,0,'touch',{point:1,x:(Math.random()-.5)*.09,y:-.03+Math.random()*.03,n:2});mus=m}
  const l=me.lt||0;if(lt0!==l){lt0=l;if(free&&!k.bar)start(R,1,'knob',{point:.8})}
@@ -115,14 +120,28 @@ const direct=(R,k,dt,rot)=>{const turn=Math.abs(rot),free=turn<1.15,L=R.S[0],r_=
 const G={x:0,y:0,rx:1,ry:1,on:false},gr=document.createElement('div');gr.id='grab';$('pads').prepend(gr);let gt=0;
 const area=k=>{const R=(k.bar?.3:swQ(k).r)*cl.w.scale.x,w=cl.w,W=innerWidth,H=innerHeight;cam.updateMatrixWorld();w.parent.updateWorldMatrix(true,true);const pr=(x,y)=>{v1.set(x,y,0).applyMatrix4(w.parent.matrixWorld).project(cam);return [(v1.x+1)/2*W,(1-v1.y)/2*H]},c=pr(0,0),l=pr(-R,0),q=pr(R,0),u=pr(0,R);G.x=c[0];G.y=c[1];G.rx=Math.max(40,Math.abs(q[0]-l[0])/2);G.ry=k.bar?G.rx:Math.max(40,Math.abs(c[1]-u[1]));
  const st=gr.style,e=1.2;st.left=(G.x-G.rx*e).toFixed(0)+'px';st.top=(G.y-G.ry*e).toFixed(0)+'px';st.width=(G.rx*2*e).toFixed(0)+'px';st.height=(G.ry*2*e).toFixed(0)+'px'};
-return {G,TUNE,get rig(){return cur},
- step(k,dt){dt=clamp(dt||.016,.001,.05);const key=opt.driver===2?'woman':'man',file=key==='woman'?'hand-f':'hand-m';if(!window.HANDS?.[key]){if(!wn){wn=1;need(file).catch(()=>{}).finally(()=>wn=0)}}else{const R=rigs[key]??=make(key);if(cur!==R){cur?.root.removeFromParent();cur=R}if(R.root.parent!==cock)cock.add(R.root);R.root.visible=!!R.root.userData.ok;R.root.position.set(cl.E,0,0);
+let tap=null;addEventListener('pointerdown',e=>{tap=null;if(!G.on||!cl.w.userData.pads||state==='menu'||!/^(view|pads|hud|grab)$/.test(e.target.id))return;const W=innerWidth,H=innerHeight;cl.w.updateWorldMatrix(true,false);
+ for(const q of cl.w.userData.pads){let d=1e9;for(const a of [50,77,104]){const r=Math.hypot(...q.c);v1.set(q.s*Math.sin(a*Math.PI/180)*r,Math.cos(a*Math.PI/180)*r,-.04).applyMatrix4(cl.w.matrixWorld).project(cam);d=Math.min(d,Math.hypot((v1.x+1)/2*W-e.clientX,(1-v1.y)/2*H-e.clientY))}if(d<34&&(!tap||d<tap.d))tap={d,up:q.s>0,x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId}}},true);
+addEventListener('pointerup',e=>{const q=tap;if(!q||e.pointerId!==q.id)return;tap=null;if(e.timeStamp-q.t<450&&Math.hypot(e.clientX-q.x,e.clientY-q.y)<14)paddle(q.up?1:-1)},true);
+// the rear-view mirror is set by hand: touch it, the driver takes hold of it, and a drag turns it
+let mh=null,rel=0,mk='';const mbox=()=>{const g=cl.mir;if(!g||!g.visible||document.body.dataset.cock!=='1'||me.m.k.bar||state==='menu')return null;g.updateWorldMatrix(true,false);const P=[[-.131,.039],[.131,.039],[.131,-.039],[-.131,-.039]].map(([x,y])=>{v1.set(x,y,0).applyMatrix4(g.matrixWorld).project(cam);return [(v1.x+1)/2*innerWidth,(1-v1.y)/2*innerHeight]}),X=P.map(q=>q[0]),Y=P.map(q=>q[1]);return [Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y)]};
+addEventListener('pointerdown',e=>{if(!/^(view|pads|hud|grab)$/.test(e.target.id))return;const b=mbox();if(!b||e.clientX<b[0]-14||e.clientX>b[2]+14||e.clientY<b[1]-10||e.clientY>b[3]+18)return;e.stopImmediatePropagation();e.preventDefault();mh={id:e.pointerId,x:e.clientX,y:e.clientY,mx:opt.mirX||0,my:opt.mirY||0};if(cur)start(cur,0,'mirror',{open:.55,point:1,stay:()=>!!mh||performance.now()<rel})},true);
+addEventListener('pointermove',e=>{if(!mh||e.pointerId!==mh.id)return;opt.mirX=clamp(mh.mx+(e.clientX-mh.x)/900,-.1,.1);opt.mirY=clamp(mh.my+(e.clientY-mh.y)/600,-.1,.1)},true);
+for(const n of ['pointerup','pointercancel'])addEventListener(n,e=>{if(mh&&e.pointerId===mh.id){mh=null;rel=performance.now()+450;save()}},true);
+const e0=new T.Vector3(),e1=new T.Vector3(),seat=()=>{const g=cl.mir;if(!g||!g.visible||me.m.k.bar||document.body.dataset.cock!=='1'||state==='menu')return;const W=innerWidth,H=innerHeight,por=W<H,px=W*(por?.43:.34),py=por?H*.262:H*.105;
+ cam.updateMatrixWorld();g.parent.updateWorldMatrix(true,false);cam.getWorldPosition(e0);e1.set(px/W*2-1,1-py/H*2,.5).unproject(cam);g.parent.worldToLocal(e0);g.parent.worldToLocal(e1);const q=(.5-e0.z)/(e1.z-e0.z);if(q>0){g.position.lerpVectors(e0,e1,q);g.scale.setScalar(por?.7:1)}};
+const tilt=()=>{seat();const g=cl.mir,m=cl.mirG;if(!g||!m)return;const x=opt.mirX||0,y=opt.mirY||0,key=x+','+y;if(key===mk)return;mk=key;const u=m.geometry.attributes.uv,o=m.userData.uv??=u.array.slice();for(let i=0;i<u.count;i++)u.setXY(i,.5+(o[i*2]-.5)*.8+x,.5+(o[i*2+1]-.5)*.8+y);u.needsUpdate=true;g.rotation.set(.1-y*1.1,Math.PI+.3+x*1.4,0)};
+return {mbox,tilt,G,TUNE,paddle:d=>paddle(d),get rig(){return cur},
+ step(k,dt){dt=clamp(dt||.016,.001,.05);tilt();if(!opt.mirN&&mbox()){opt.mirN=1;save();say('Touch the rear-view mirror to adjust it',2.6)}const key=opt.driver===2?'woman':'man',file=key==='woman'?'hand-f':'hand-m';if(!window.HANDS?.[key]){if(!wn){wn=1;need(file).catch(()=>{}).finally(()=>wn=0)}}else{const R=rigs[key]??=make(key);if(cur!==R){cur?.root.removeFromParent();cur=R}if(R.root.parent!==cock)cock.add(R.root);R.root.visible=!!R.root.userData.ok;R.root.position.set(cl.E,0,0);
    const q=swQ(k),rot=whS*Math.PI/180*(k.bar?.17:1);direct(R,k,dt,rot);R.S.forEach((h,i)=>arm(R,h,k,q,rot,dt,R.S[1-i]));car=k.n}
   if((gt-=dt)<=0){gt=.15;area(k)}},
  sync(){const on=document.body.dataset.cock==='1'&&es()==='wheel';if(on!==G.on){G.on=on;document.body.dataset.grab=on?1:0;gt=0;if(on&&!opt.grabN){opt.grabN=1;save();say('Turn the steering wheel with your finger',2.6)}}},
  // angle and distance of a finger about the hub, in rim radii
  at(e){const x=(e.clientX-G.x)/G.rx,y=(e.clientY-G.y)/G.ry;return [Math.atan2(y,x),Math.hypot(x,y)]}}})();
 '''+s[a:]
+r("else if(c===me&&opt.gbx==1){if(vf<1.5&&c.gear>1)c.gear=1}","else if(c===me&&(opt.gbx==1||(c.padT-=dt)>0)){if(vf<1.5&&c.gear>1)c.gear=1}")
+r("if(k.ev)c.gear=1;else if(opt.gbx==1){","if(k.ev)c.gear=1;else if(opt.gbx==1||(c.padT-=dt)>0){")
+r("A(fl(.248,.064),mm,0,0,0,0,0,0,g);","cl.mir=g;cl.mirG=A(fl(.248,.064),mm,0,0,0,0,0,0,g);")
 # keep PVC from hiding the arms: they are not part of the base cockpit
 r("if(!base.size)for(const o of cock.children)base.set(o,","if(!base.size)for(const o of cock.children)if(o!==HND.rig?.root)base.set(o,")
 r("document.body.dataset.cock=ck&&!tw?1:0}","document.body.dataset.cock=ck&&!tw?1:0;HND.sync()}")
@@ -143,7 +162,7 @@ r("Math.round(rpm*k.red/50)*50,462,92)","Math.round(rpm*k.red/50)*50,452,92)")
 r("const driveFiles=()=>{const hi=opt.q>0,m=opt.mode;","const driveFiles=()=>{const hi=opt.q>0,m=opt.mode;if((m<2?opt.cam===2:opt.hcam===0)&&m!==4)return [...driveF0(hi,m),opt.driver===2?'hand-f':'hand-m'];return driveF0(hi,m)};const driveF0=(hi,m)=>{")
 r("'Sagar Bus':{t:'big',r:.25,","'Sagar Bus':{t:'big',r:.222,");r("'Raja HD':{t:'big',r:.255,","'Raja HD':{t:'big',r:.226,");r("o.position.set(E,-.40,.47);o.rotation.x=.9","o.position.set(E,-.385,.48);o.rotation.x=.8")
 r("const press=on=>{if(!A||","const press=on=>{HORN.on=!!on;if(!A||")
-r("const HND=(()=>{const rigs={}","const HORN={on:false},PADS=new Set(['Kestrel GT','Zephyr X','Ridge RS','Monarch S','Aurora One','Varuna S6','Trishul V10','Baaz R','Vikram S','Titli R','Nawab L','Maharaja V12','Cheetah LT','Baaz R Track','Trishul S','Garud X']);\nconst HND=(()=>{const rigs={}")
+r("const HND=(()=>{const rigs={}","// pulled with automatic gears, a paddle holds the chosen gear for a few seconds, then the box takes over again\nconst paddle=d=>{if(me.k.ev||state==='menu')return;const g=me.gear+d;if(g<1||g>me.k.ng||d<0&&Math.abs(me.v)>me.k.GR[g]*1.12)return;if(opt.gbx!=1)me.padT=6;me.gear=g;me.shift=me.k.sft};\nconst HORN={on:false},PADS=new Set(['Kestrel GT','Zephyr X','Aurora One','Trishul V10','Trishul S','Baaz R','Baaz R Track','Cheetah LT']);\nconst HND=(()=>{const rigs={}")
 r("// keep PVC","// keep PVC",0) if False else None
 r("if(o!==HND.rig?.root)base.set(o,","if(o!==HND.rig?.root&&o!==HND.lever)base.set(o,")
 r("get rig(){return cur},","get rig(){return cur},get lever(){return lever},start:(i,k,o)=>start(cur,i,k,o),")

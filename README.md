@@ -4,7 +4,7 @@ A 3D car racing and police chase game that runs in the browser (phone and PC). B
 
 **Play:** https://premiumappsfree.github.io/car-game-aaru/ (after GitHub Pages is turned on)
 
-Version: 4.0
+Version: 4.1
 
 3.6: opens with about 1 MB instead of 25 MB and fetches cars and maps when they are needed; far fewer triangles per frame; settings that follow the phone; leaves in the wind; rolling, blurring wheels; speed breakers and jumps; weaving police; video and YouTube on the car screen; lit clouds.
 

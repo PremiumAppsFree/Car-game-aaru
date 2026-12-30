@@ -13,7 +13,7 @@ _voice=[('auto','Auto'),('en','English',_nat%'en'),('hi','हिन्दी',_n
 _ctry=[('in','India'),('bd','Bangladesh'),('us','USA'),('uk','UK'),('ae','UAE')]
 SEC=[
 ('about','About','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 11v5M12 7.6v.4',
-  '<div class="abt"><b data-i18n="off">Marine Circuit</b><span>Version <i data-i18n="off">4.0</i></span></div><p class="cr" data-i18n="off">Aurora One: "Car Concept" by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0, changed. All other models, photos and recordings are listed with their authors and licences in CREDITS.txt, which comes with the game.</p>'),
+  '<div class="abt"><b data-i18n="off">Marine Circuit</b><span>Version <i data-i18n="off">4.1</i></span></div><p class="cr" data-i18n="off">Aurora One: "Car Concept" by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0, changed. All other models, photos and recordings are listed with their authors and licences in CREDITS.txt, which comes with the game.</p>'),
 ('assist','Assists','M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',
   _sw('Stay in lane','las')+_sw('Automatic braking','abr')+_sw('Drift by steering','sdr')+_sw('Race line','line')),
 ('buttons','Buttons','M4 7h9v10H4zM17 9a1.500 1.500 0 1 0 0 .1M17 15a1.500 1.500 0 1 0 0 .1',
@@ -21,7 +21,7 @@ SEC=[
 ('camera','Camera','M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7',
   _r('View',_seg('hcam',[(0,'Cockpit'),(1,'Chase'),(2,'Bonnet'),(3,'Helicopter')],1))+_r('Distance',_seg('cdist',[(0,'Near'),(1,'Normal'),(2,'Far')]))+_rg('Field of view','fov',-10,20,1,'°')+_r('Camera shake',_seg('shk',[(0,'Off'),(1,'Low'),(2,'Full')]))),
 ('control','Controls','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5M3.500 10.500l6 1M20.500 10.500l-6 1M12 14.500V21',
-  _r('Steering',_seg('steer',[('tilt','Tilt'),('wheel','Wheel'),('slide','Slide'),('btn','Buttons')]))+_r('Sensitivity','<label class="sens"><input type="range" min="1" max="10" step="1" aria-label="Steering sensitivity"><output></output></label>')+'<div class="live"><i></i></div>'+_rg('Dead zone','dz',0,8,1,'°','tl')+_r('Tilt direction',_seg('inv',[(0,'Normal'),(1,'Reversed')]),'tl')+_r('Straight ahead','<button type="button" class="alt" id="tCal">Set now</button>','tl')+_sw('Vibration','vib')),
+  _r('Steering',_seg('steer',[('tilt','Tilt'),('wheel','Wheel'),('slide','Slide'),('btn','Buttons')]))+_r('Sensitivity','<label class="sens"><input type="range" min="1" max="10" step="1" aria-label="Steering sensitivity"><output></output></label>')+_rg('Bike sensitivity','bsn',1,10,1,'','')+'<div class="live"><i></i></div>'+_rg('Dead zone','dz',0,8,1,'°','tl')+_r('Tilt direction',_seg('inv',[(0,'Normal'),(1,'Reversed')]),'tl')+_r('Straight ahead','<button type="button" class="alt" id="tCal">Set now</button>','tl')+_sw('Vibration','vib')),
 ('damage','Damage','M13 3l-2 6h5l-7 12 2-8H6z',
   _r('Damage to your car',_seg('dmg',[(0,'Full'),(1,'Half'),(2,'None')]))),
 ('display','Display','M3 5h18v11H3zM9 20h6M12 16v4',
