@@ -13,11 +13,11 @@ _voice=[('auto','Auto'),('en','English',_nat%'en'),('hi','हिन्दी',_n
 _ctry=[('in','India'),('bd','Bangladesh'),('us','USA'),('uk','UK'),('ae','UAE')]
 SEC=[
 ('about','About','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 11v5M12 7.6v.4',
-  '<div class="abt"><b data-i18n="off">Marine Circuit</b><span>Version <i data-i18n="off">3.2</i></span></div><p class="cr" data-i18n="off">Aurora One: "Car Concept" by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0, changed. All other models, photos and recordings are listed with their authors and licences in CREDITS.txt, which comes with the game.</p>'),
+  '<div class="abt"><b data-i18n="off">Marine Circuit</b><span>Version <i data-i18n="off">3.3</i></span></div><p class="cr" data-i18n="off">Aurora One: "Car Concept" by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0, changed. All other models, photos and recordings are listed with their authors and licences in CREDITS.txt, which comes with the game.</p>'),
 ('assist','Assists','M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',
   _sw('Stay in lane','las')+_sw('Automatic braking','abr')+_sw('Race line','line')),
 ('buttons','Buttons','M4 7h9v10H4zM17 9a1.500 1.500 0 1 0 0 .1M17 15a1.500 1.500 0 1 0 0 .1',
-  _r('Position and size','<button type="button" class="alt" data-hudedit="edit">Customize HUD</button>')+_r('Layout','<button type="button" class="alt" data-hudedit="reset">Reset layout</button>')+_r('Button size',_seg('pad',[(0,'Small'),(1,'Medium'),(2,'Large')]))+_rg('Visibility','hop',30,100,5,'%')+_sw('Names on buttons','hLab')+_sw('Light, gear and music buttons','hBtn')),
+  _r('Position and size','<button type="button" class="alt" data-hudedit="edit">Customize HUD</button>')+_r('Layout','<button type="button" class="alt" data-hudedit="reset">Reset layout</button>')+_r('Button size',_seg('pad',[(0,'Small'),(1,'Medium'),(2,'Large')]))+_rg('Visibility','hop',30,100,5,'%')+_sw('Names on buttons','hLab')),
 ('camera','Camera','M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7',
   _r('View',_seg('hcam',[(0,'Cockpit'),(1,'Chase'),(2,'Bonnet'),(3,'Helicopter')],1))+_r('Distance',_seg('cdist',[(0,'Near'),(1,'Normal'),(2,'Far')]))+_rg('Field of view','fov',-10,20,1,'°')+_r('Camera shake',_seg('shk',[(0,'Off'),(1,'Low'),(2,'Full')]))),
 ('control','Controls','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5M3.500 10.500l6 1M20.500 10.500l-6 1M12 14.500V21',
@@ -42,6 +42,8 @@ SEC=[
   _sw('Navigation card','hNav')+_sw('Small map','hMap')+_sw('3D map','map3')),
 ('music','Music','M9 18V6l10-2v12M9 18a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0M19 16a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0',
   '<div id="stSet"></div>'),
+('screen','On-screen buttons','M5 3h14v18H5zM9 17h.1M12 17h.1M15 17h.1M9 7h6',
+  _sw('Under-car light','oLt')+_sw('Gearbox','oGx')+_sw('Music','oMu')+_sw('Clear screen','oEye')+_sw('Headlights','oHd')+_sw('Camera','oCam')+_sw('Back on the road','oRes')+_sw('Horn','oHn')+_sw('Drift','oDr')+_sw('Wheelie','oWh')),
 ('pic','Picture','M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.500 1.500M16.900 16.900l1.500 1.500M5.600 18.400l1.500-1.500M16.900 7.100l1.500-1.500',
   _rg('Brightness','bri',70,140,5,'%')+_r('Colours',_seg('amo',[(1,'AMOLED'),(0,'Natural')]))),
 ('player','Player','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4.500 20.500c1-4 4-6 7.500-6s6.500 2 7.500 6',
@@ -63,7 +65,7 @@ assert [x[1] for x in SEC]==sorted((x[1] for x in SEC),key=str.lower),[x[1] for 
 _all=''.join(x[3] for x in SEC)
 # nothing may be lost: every setting of the old screens must be somewhere in the new one
 _old=set(_re.findall(r'data-k="(\w+)"',s[s.index('<template id="ctl">'):s.index('</template>',s.index('<template id="dsp">'))]))
-assert not _old-set(_re.findall(r'data-k="(\w+)"',_all)),_old-set(_re.findall(r'data-k="(\w+)"',_all))
+assert not _old-{'hBtn'}-set(_re.findall(r'data-k="(\w+)"',_all)),_old-set(_re.findall(r'data-k="(\w+)"',_all))
 _html='<section class="sheet" id="set" hidden role="dialog" aria-modal="true" aria-labelledby="setH">\n <header><h1 id="setH">Settings</h1><button type="button" id="sClose" aria-label="Close"><svg viewBox="0 0 24 24" class="i"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>\n <nav id="sNav" role="tablist">'+''.join(f'<button type="button" role="tab" data-s="{i}"><svg viewBox="0 0 24 24" class="i"><path d="{d}"/></svg><span>{n}</span></button>' for i,n,d,_ in SEC)+'</nav>\n <div id="sBody">'+''.join(f'<div class="ssec" data-s="{i}" hidden><div class="sh"><h2>{n}</h2>'+('' if i in('about','reset','music') else '<button type="button" class="sdef">Default</button>')+f'</div>{b}</div>\n' for i,n,d,b in SEC)+'</div>\n</section>\n'
 i=s.index('<template id="ctl">');j=s.index('</template>',s.index('<template id="dsp">'))+11
 s=s[:i]+_html+s[j:]
@@ -76,9 +78,15 @@ r("document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.data
 r("document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))","document.querySelectorAll('.tabs button[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))")
 
 # defaults, kept in one place so a section or everything can go back to them
-r("const readOpt=()=>{Object.assign(opt,{ver:5,","const DEF={ver:5,las:0,abr:0,hop:100,cdist:1,fov:0,shk:2,dz:1,inv:0,vib:1,dmg:0,unit:0,shd:1,mbl:1,glo:1,hl:0,bri:100,vM:100,vE:100,vX:100,vV:100,vH:100,vMu:70,tra:2,")
+r("const readOpt=()=>{Object.assign(opt,{ver:5,","const DEF={ver:5,oLt:0,oGx:0,oMu:0,oEye:0,oHd:1,oCam:1,oRes:1,oHn:1,oDr:1,oWh:1,las:0,abr:0,hop:100,cdist:1,fov:0,shk:2,dz:1,inv:0,vib:1,dmg:0,unit:0,shd:1,mbl:1,glo:1,hl:0,bri:100,vM:100,vE:100,vX:100,vV:100,vH:100,vMu:70,tra:2,")
 r(",cam:0,best:{}});",",cam:0,best:{}};\nconst readOpt=()=>{Object.assign(opt,JSON.parse(JSON.stringify(DEF)));")
 
+# the buttons and the card that came with the newer features start switched off, also for players who already have saved settings
+r("hScore:1,hNav:1,hMsg:1,hDmg:1,hMap:1,hDial:1,hBtn:1,","hScore:1,hNav:0,hMsg:1,hDmg:1,hMap:1,hDial:1,")
+r("const boot=()=>{readOpt();","const boot=()=>{readOpt();if(!opt.v33){opt.v33=1;opt.hNav=0;delete opt.hBtn;save()}")
+r("'hDial','hBtn','hLab'],hidePaint","'hDial','hLab','oLt','oGx','oMu','oEye','oHd','oCam','oRes','oHn','oDr','oWh'],hidePaint")
+r("opt.clean?'hScore hNav hMsg hDmg hMap hBtn hLab hClean':HK.filter(k=>!+opt[k]).join(' ')","(opt.clean?'hScore hNav hMsg hDmg hMap hLab hClean oLt oGx oMu ':'')+HK.filter(k=>!+opt[k]).join(' ')")
+r("body:not(:has(#hedit))[data-h~=hBtn] :is(#bUg,#bGx,#bMu){display:none!important}",",".join(f"body:not(:has(#hedit))[data-h~={k}] {e}" for k,e in [('oLt','#bUg'),('oGx','#bGx'),('oMu',':is(#bMu,#muP)'),('oEye','.slot:has(#bEye)'),('oHd','.slot:has(#bLt)'),('oCam','.slot:has(#bCam)'),('oRes','.slot:has(#bReset)'),('oHn','#bHn'),('oDr','#bH'),('oWh','#bW')])+"{display:none!important}")
 # ranges follow the stored values
 r("document.querySelectorAll('.note').forEach(e=>e.textContent=NOTE[opt.steer]);","$('set').dataset.steer=opt.steer;$('set').dataset.q=opt.q;document.querySelectorAll('[data-r]').forEach(e=>{e.value=opt[e.dataset.r];e.nextElementSibling.textContent=(e.min<0&&e.value>0?'+':'')+e.value+e.dataset.suf});")
 

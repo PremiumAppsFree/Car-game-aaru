@@ -4,7 +4,7 @@ A 3D car racing and police chase game that runs in the browser (phone and PC). B
 
 **Play:** https://premiumappsfree.github.io/car-game-aaru/ (after GitHub Pages is turned on)
 
-Version: 3.2
+Version: 3.3
 
 New in 2.6: a motorcycle with rider (Falak R4) and three new maps (Egypt, Japan, France).
 
