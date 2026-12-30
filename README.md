@@ -6,6 +6,8 @@ A 3D car racing and police chase game that runs in the browser (phone and PC). B
 
 Version: 5.1
 
+5.1: the whole Earth as one open map (241 countries and territories, 1708 real cities, roads and rivers from Natural Earth), a world map with details and travel, border gates, schools, traffic; forest with ruts, torn grass and trees that can be knocked over; real fish; the car's video always stays behind the hands. An Android app project is in `android/`, built by GitHub Actions.
+
 3.6: opens with about 1 MB instead of 25 MB and fetches cars and maps when they are needed; far fewer triangles per frame; settings that follow the phone; leaves in the wind; rolling, blurring wheels; speed breakers and jumps; weaving police; video and YouTube on the car screen; lit clouds.
 
 New in 2.6: a motorcycle with rider (Falak R4) and three new maps (Egypt, Japan, France).
