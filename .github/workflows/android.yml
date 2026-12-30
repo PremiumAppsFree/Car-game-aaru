@@ -17,6 +17,9 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
+      # keep one test signature, so that a newer APK installs over an older one
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: test-signature }
       - run: gradle -p android assembleDebug --no-daemon --stacktrace
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk Aaru-Cargame.apk && ls -l Aaru-Cargame.apk
       - uses: actions/upload-artifact@v4
