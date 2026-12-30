@@ -148,3 +148,11 @@ ADDED IN VERSION 3.0
 
 ADDED IN VERSION 3.1
 - "Mid Engine Supercar", "Retro City Car", "Seventies Hatchback", "Crew Cab Pickup", "Family SUV" and "Three-Row SUV" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0. Changed: fewer polygons, repainted, plates removed, own names. "Cheetah LT" and "Baaz R Track" are reshaped from the Mid-Engine Supercar and the Rear Engine Sports Coupe by the same author. None copies a maker's model.
+
+Jungle forest: trees grown with EZ-Tree by Daniel Greenheck (MIT), https://github.com/dgreenheck/ez-tree
+  with its bark, leaf, grass and soil pictures (MIT). Rock picture: Poly Haven (CC0).
+  Land, river, wheel ruts, fallen leaves, grass and falling trees are made by the game itself.
+  Fish: Barramundi Fish by Microsoft (CC0 1.0), https://github.com/KhronosGroup/glTF-Sample-Assets
+
+World map: Made with Natural Earth (public domain), https://www.naturalearthdata.com
+  Countries, borders, cities, rivers, deserts and mountains. Borders are simplified and are not a statement about any dispute.
