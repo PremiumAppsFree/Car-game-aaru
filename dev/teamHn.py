@@ -3,7 +3,7 @@ r(''.join(["cl.w.rotation.z=-whS*Math.PI/180*(k.bar?.17:1);tick++;"]),"cl.w.rota
 # full round steering wheels, like a costly car: no cut, flat or yoke wheels
 a=s.index(" // the rim as a tube along its own outline");b=s.index("// cockpits of the big and the small")
 s=s[:a]+r''' // every wheel is a full circle: a padded leather rim, metal-edged spokes, a soft airbag cover in the middle
- const D2=Math.PI/180,Lp=[],Mp=[],Gp=[],accent=q.c,t0=q.t==='flat'||q.t==='yoke'?'twin':q.t,cls=q.t==='classic';
+ const pad=PADS.has(k.n),D2=Math.PI/180,Lp=[],Mp=[],Gp=[],accent=q.c,t0=q.t==='flat'||q.t==='yoke'?'twin':q.t,cls=q.t==='classic';
  {const n=112,m=14,p=[],nn=[],ix=[];for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,da=Math.min(Math.abs(wrapA(a-1.18)),Math.abs(wrapA(a+1.18))),th=q.rim*(cls?1:1+.13*Math.exp(-((da/.42)**4))),c=Math.sin(a),h=Math.cos(a);for(let j=0;j<=m;j++){const b=j/m*Math.PI*2,u=Math.cos(b),z=Math.sin(b);p.push(c*(R0+u*th),h*(R0+u*th),z*th*1.06);nn.push(c*u,h*u,z);if(i<n&&j<m){const o=i*(m+1)+j;ix.push(o,o+1,o+m+1,o+1,o+m+2,o+m+1)}}}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(nn,3));g.setAttribute('uv',new T.Float32BufferAttribute(p.length/3*2,2));g.setIndex(ix);
   if(q.wood)A(g,swM.w);else{Lp.push([g,'#24282b']);for(let i=0;i<84;i++){const a=i/84*Math.PI*2,rr=R0-q.rim*.74;Lp.push([box(.0078,.0014,.0014),accent,Math.sin(a)*rr,Math.cos(a)*rr,q.rim*.82,0,0,-a+(i%2?.16:-.16)])}
@@ -26,9 +26,11 @@ s=s[:a]+r''' // every wheel is a full circle: a padded leather rim, metal-edged 
   for(const s of [1,-1]){const x=s*(hr*1.16+.034);Gp.push([ext([[-.02,.004],[-.012,.017,-.02,.017],[.014,.013],[.02,.004,.02,.012],[.018,-.011],[.01,-.017,.018,-.017],[-.013,-.017],[-.02,-.01,-.02,-.017]],.003,.0015),'#0b0d0f',x,-.003,d+.009]);
    for(let i=0;i<4;i++)Gp.push([box(.0105,.0085,.002),i===1?accent:'#363d42',x+(i%2?.0065:-.0065),i>1?-.0125:.006,d+.0145]);Mp.push([cyl(.0034,.0034,.014,12),'#c3cacf',x,-.0035,d+.0145,0,0,Math.PI/2])}}
  const e=emT[k.n]??=new T.CanvasTexture(cv(128,128,g=>emblem(g,k.n,64,64,62)));e.colorSpace=T.SRGBColorSpace;const em=swM['e'+k.n]??=mat({map:e,transparent:true,roughness:.3,metalness:.3});A(new T.PlaneGeometry(.044,.044),em,0,0,cls?d*.3+hr*.42+.0012:d+.0318);
- if(k.ng>5&&!k.ev)for(const s of [1,-1])Mp.push([ext([[-.009,-.04],[-.009,.045],[.012,.052,0,.054],[.009,-.036]],.003,.001),'#8d969c',s*(R0-.05),.045,-.034,0,0,s*-.16,s,1,1]);
+ if(k.ng>5&&!k.ev&&!pad)for(const s of [1,-1])Mp.push([ext([[-.009,-.04],[-.009,.045],[.012,.052,0,.054],[.009,-.036]],.003,.001),'#8d969c',s*(R0-.05),.045,-.034,0,0,s*-.16,s,1,1]);
  swM.J??=mat({vertexColors:true,roughness:.56,envMapIntensity:.85});swM.JM??=mat({vertexColors:true,roughness:.27,metalness:.82,side:T.DoubleSide});swM.JG??=mat({vertexColors:true,roughness:.2,envMapIntensity:.9});
- for(const [l,m] of [[Lp,swM.J],[Mp,swM.JM],[Gp,swM.JG]])if(l.length)A(join(l),m)};
+ for(const [l,m] of [[Lp,swM.J],[Mp,swM.JM],[Gp,swM.JG]])if(l.length)A(join(l),m);
+ w.userData.pads=null;if(pad&&!k.ev)w.userData.pads=[1,-1].map(s=>{const m=swM['pd'+s]??=mat({color:0x59636b,metalness:.9,roughness:.3,emissive:0x39c6ff,emissiveIntensity:0}),x=v=>s*(R0-v),o=A(ext([[x(.058),.014],[x(.028),.014],[x(.022),.046,x(.02),.02],[x(.038),.078,x(.026),.072],[x(.056),.064,x(.05),.078]],.005,.0015),m,0,0,-.034);
+  const ink=swM.pink??=mat({color:0xe8eef2,roughness:.4});o.add(new T.Mesh(box(.015,.0035,.003),ink));o.children[0].position.set(x(.04),.048,.008);if(s>0){const v=new T.Mesh(box(.0035,.015,.003),ink);v.position.set(x(.04),.048,.008);o.add(v)}return {o,m,t:0}})};
 
 '''+s[b:]
 r("const q=SW[k.n]||SW['Kestrel GT'],w=cl.w;for(const o","const q=swQ(k),w=cl.w;for(const o")
@@ -58,7 +60,7 @@ const arm=(R,h,k,q,rot,dt,other)=>{const w=cl.w,col=w.parent,s=h.s;let P;
  else{const home=(HOME[q.t]??TUNE.up)+h.rest,sg=rot*s;if(h.hold==null||car!==k.n)h.hold=home;
   // the hand travels with the rim; when it has gone too far round, it lets go, comes back and takes a new hold
   let a=h.hold-sg;if(h.lift>0){h.lift=Math.max(0,h.lift-dt/.3);const u=1-h.lift,e=u*u*(3-2*u);a=mix(h.from,h.to,e);h.open=Math.sin(u*Math.PI);if(!h.lift){h.hold=a+sg;h.open=0}}else if(h.w>.99)h.hold=home+sg,a=home;
-  else{h.open=0;const off=a-home;if((off>1.1||off<-1.5)&&!other.lift&&!other.task){h.lift=1;h.from=a;h.to=home+Math.sign(off)*-.45;h.open=0}if(!h.lift&&Math.abs(off)>1.65){a=home+Math.sign(off)*1.65;h.hold=a+sg}}
+  else{h.open=0;const off=a-home;if((off>.8||off<-.55)&&!other.lift&&!other.task){h.lift=1;h.from=a;h.to=home+(off>0?-.3:.4);h.open=0}if(!h.lift&&(off>1.05||off<-.7)){a=home+(off>0?1.05:-.7);h.hold=a+sg}}
   // rim point: the shape turns with the wheel
   rim(q,a+sg,r2);const co=Math.cos(sg),si=Math.sin(sg),x=r2.x*co-r2.y*si,y=r2.x*si+r2.y*co;rim(q,a+sg-.06,r3);const x3=r3.x*co-r3.y*si,y3=r3.x*si+r3.y*co;
   v1.set(x,y,0);t.set(x3-x,y3-y,0).normalize();ro.set(t.y,-t.x,0);if(ro.dot(v1)<0)ro.negate();n.set(0,0,1);
@@ -72,7 +74,7 @@ const arm=(R,h,k,q,rot,dt,other)=>{const w=cl.w,col=w.parent,s=h.s;let P;
  const lx=(car===k.n?sway:0)*s*.02,lz=Math.sin(clock*1.7+s)*.0016;
  // a gesture: the hand leaves the rim, does its job and comes back to it
  let act2=0;if(h.w>0&&h.task){const q9=h.task,e=h.w*h.w*(3-2*h.w);target(q9,h,R,k,s);W2.lerpVectors(W_,W3,e);W2.addScaledVector(n,.05*Math.sin(e*Math.PI));W2.y+=.03*Math.sin(e*Math.PI);W_.copy(W2);qH.slerp(q3,e);act2=Math.sin(Math.min(1,h.w)*Math.PI);h.o.morphTargetInfluences[0]=clamp(mix(h.open,q9.open,e)+act2*.55*(1-q9.point),0,1);h.o.morphTargetInfluences[1]=q9.point*e}
- else{h.o.morphTargetInfluences[0]=h.open;h.o.morphTargetInfluences[1]=h.tap>0?.3*Math.max(0,Math.sin(h.tap*17)):0}
+ else{h.o.morphTargetInfluences[0]=Math.max(h.open,h.pad>0?.55*Math.sin((1-h.pad/.34)*Math.PI):0);h.o.morphTargetInfluences[1]=h.tap>0?.3*Math.max(0,Math.sin(h.tap*17)):0}
  S_.fromArray(TUNE.sh);if(R.fem)S_.x-=.03;S_.x+=lx;S_.y+=lz;S_.z+=(act2||h.w)*.05;v2.subVectors(W_,S_);let d=v2.length();const mx=(R.L1+R.L2)*.985;if(d>mx){S_.addScaledVector(v2,(d-mx)/d);v2.subVectors(W_,S_);d=mx}v2.divideScalar(d);
  const ca=clamp((R.L1*R.L1+d*d-R.L2*R.L2)/(2*R.L1*d),-1,1);v3.fromArray(TUNE.pole).addScaledVector(v2,-v3.dot(v2)).normalize();E_.copy(S_).addScaledVector(v2,R.L1*ca).addScaledVector(v3,R.L1*Math.sqrt(1-ca*ca));
  qF.copy(qH).multiply(R.qF0);v2.copy(X).applyQuaternion(qF);v3.subVectors(W_,E_).normalize();qF.premultiply(qa.setFromUnitVectors(v2,v3));
@@ -92,9 +94,10 @@ const PALM=new T.Vector3(.078,.028,.004),target=(q9,h,R,k,s)=>{const col=cl.w.pa
   at3.set(.285,-.235,.55-.02*(1-press2));pose3(.05,.1,1,-.3,-1,.1);W3.copy(R.tip).applyQuaternion(q3).negate().add(at3)}};
 const start=(R,i,kind,o={})=>{const h=R.S[i];if(h.task||h.lift||R.S[1-i].task||R.S[1-i].lift)return false;h.task={k:kind,open:0,point:0,t:0,n:1,...o};return true};
 // decides what the hands do: the gears, the horn, the music, the lamps, the handbrake, and small habits in between
-const direct=(R,k,dt,rot)=>{const turn=Math.abs(rot),free=turn<1.15,L=R.S[0],r_=R.S[1],box1=!k.bar&&!k.ev;sway=mix(sway,clamp((me.steer||0)*Math.abs(me.v)/30,-1,1),1-Math.exp(-3*dt));
- if(!lever){lever=mkLever();cock.add(lever)}lever.visible=!k.bar;lever.position.set(cl.E+LV.x,LV.y,LV.z);
- const g=me.gear;if(gear0===null)gear0=g;if(g!==gear0){const up=g>gear0;gear0=g;if(box1&&state!=='menu'&&free&&Math.abs(me.v)>1){if(L.task?.k==='gear'){L.task.n=1;L.task.t=0;L.task.up=up}else start(R,0,'gear',{up})}else if(k.bar)L.tw=1}
+const direct=(R,k,dt,rot)=>{const turn=Math.abs(rot),free=turn<1.15,L=R.S[0],r_=R.S[1],box1=!k.bar&&!k.ev&&!PADS.has(k.n),pads=cl.w.userData.pads;sway=mix(sway,clamp((me.steer||0)*Math.abs(me.v)/30,-1,1),1-Math.exp(-3*dt));
+ if(!lever){lever=mkLever();cock.add(lever)}lever.visible=box1;lever.position.set(cl.E+LV.x,LV.y,LV.z);
+ const g=me.gear;if(gear0===null)gear0=g;if(g!==gear0){const up=g>gear0;gear0=g;if(box1&&state!=='menu'&&free&&Math.abs(me.v)>1){if(L.task?.k==='gear'){L.task.n=1;L.task.t=0;L.task.up=up}else start(R,0,'gear',{up})}else if(k.bar)L.tw=1;else if(pads&&state!=='menu'){const i=up?0:1,h=up?r_:L;pads[i].t=h.pad=.34}}
+ if(pads)for(const q of pads){q.t=Math.max(0,q.t-dt);const v=Math.sin(q.t/.34*Math.PI);q.o.position.z=-.034+v*.019;q.m.emissiveIntensity=v*.6}
  if(HORN.on&&free&&!L.task&&!r_.task)start(R,k.bar?0:0,'horn',{open:.75,stay:()=>HORN.on});
  const S9=window.__stereo,m=(S9?.on?1:0)+'|'+(S9?.title||'')+'|'+(TV.mode||0);if(mus!==m){if(mus&&free&&state!=='menu')start(R,0,'touch',{point:1,x:(Math.random()-.5)*.09,y:-.03+Math.random()*.03,n:2});mus=m}
  const l=me.lt||0;if(lt0!==l){lt0=l;if(free&&!k.bar)start(R,1,'knob',{point:.8})}
@@ -104,7 +107,7 @@ const direct=(R,k,dt,rot)=>{const turn=Math.abs(rot),free=turn<1.15,L=R.S[0],r_=
  if(turn>.35)L.rest=r_.rest=0;
  // after a bend the hands go back to their places, one after the other
  if(turn<.3&&!k.bar&&!L.task&&!r_.task&&!L.lift&&!r_.lift){const hm=HOME[swQ(k).t]??TUNE.up,h=R.S.map(h=>[Math.abs(h.hold-rot*h.s-hm-h.rest),h]).sort((a,b)=>b[0]-a[0])[0];if(h[0]>.3){if((settle-=dt)<0){settle=.35;const q=h[1];q.lift=1;q.from=q.hold-rot*q.s;q.to=hm+q.rest}}else settle=.5}else settle=.5;
- for(const h of R.S){if(h.tap>0)h.tap-=dt;const q=h.task;if(!q){h.w=0;continue}const done=q.t>.24*q.n&&!(q.stay&&q.stay())||turn>1.6&&q.k!=='brake';if(!done){h.w=Math.min(1,h.w+dt/.27);if(h.w>=1)q.t+=dt}else{h.w-=dt/.3;if(h.w<=0){h.w=0;h.task=null}}}
+ for(const h of R.S){if(h.tap>0)h.tap-=dt;if(h.pad>0)h.pad-=dt;const q=h.task;if(!q){h.w=0;continue}const done=q.t>.24*q.n&&!(q.stay&&q.stay())||turn>1.6&&q.k!=='brake';if(!done){h.w=Math.min(1,h.w+dt/.27);if(h.w>=1)q.t+=dt}else{h.w-=dt/.3;if(h.w<=0){h.w=0;h.task=null}}}
  const a=R.S.find(h=>h.task),q=a?.task;press2=mix(press2,q&&a.w>=1&&(q.k==='touch'||q.k==='knob'?Math.sin(q.t/.24*Math.PI)>0:true)?1:0,1-Math.exp(-28*dt));
  // the lever: forward for odd gears, back for even ones, across the gate as it goes
  const gi=clamp(me.gear||1,1,8),on=L.task?.k==='gear'&&L.w<1&&L.task.t<=0;if(!on&&!(L.task?.k==='gear'&&L.task.t<.05)){lvT=(gi%2?.2:-.2);lvS=((Math.ceil(gi/2)-2)*-.09)}if(L.task?.k==='brake'&&L.w>=1)lvT=-.34;const e=1-Math.exp(-16*dt);lvA=mix(lvA,lvT,e);const st=lever.userData.st;st.rotation.x=lvA;st.rotation.z=mix(st.rotation.z,lvS,e)};
@@ -140,7 +143,7 @@ r("Math.round(rpm*k.red/50)*50,462,92)","Math.round(rpm*k.red/50)*50,452,92)")
 r("const driveFiles=()=>{const hi=opt.q>0,m=opt.mode;","const driveFiles=()=>{const hi=opt.q>0,m=opt.mode;if((m<2?opt.cam===2:opt.hcam===0)&&m!==4)return [...driveF0(hi,m),opt.driver===2?'hand-f':'hand-m'];return driveF0(hi,m)};const driveF0=(hi,m)=>{")
 r("'Sagar Bus':{t:'big',r:.25,","'Sagar Bus':{t:'big',r:.222,");r("'Raja HD':{t:'big',r:.255,","'Raja HD':{t:'big',r:.226,");r("o.position.set(E,-.40,.47);o.rotation.x=.9","o.position.set(E,-.385,.48);o.rotation.x=.8")
 r("const press=on=>{if(!A||","const press=on=>{HORN.on=!!on;if(!A||")
-r("const HND=(()=>{const rigs={}","const HORN={on:false};\nconst HND=(()=>{const rigs={}")
+r("const HND=(()=>{const rigs={}","const HORN={on:false},PADS=new Set(['Kestrel GT','Zephyr X','Ridge RS','Monarch S','Aurora One','Varuna S6','Trishul V10','Baaz R','Vikram S','Titli R','Nawab L','Maharaja V12','Cheetah LT','Baaz R Track','Trishul S','Garud X']);\nconst HND=(()=>{const rigs={}")
 r("// keep PVC","// keep PVC",0) if False else None
 r("if(o!==HND.rig?.root)base.set(o,","if(o!==HND.rig?.root&&o!==HND.lever)base.set(o,")
 r("get rig(){return cur},","get rig(){return cur},get lever(){return lever},start:(i,k,o)=>start(cur,i,k,o),")
