@@ -4,14 +4,14 @@ r("const setLoc=n=>{",r"""/* What lies behind the camera or beyond the fog is no
 const CULL=(()=>{let L=[],at=0,G=[];const f=new T.Vector3(),v=new T.Vector3();
  const prep=ch=>{L=[];G=ch;at=0;for(const g of ch)g.traverse(o=>{if(!o.isInstancedMesh||o.userData.nocull)return;const cu=o.userData.cu;if(cu){if(cu.ver===o.instanceMatrix.version)L.push(o);return}if(o.count<5||Object.values(o.geometry.attributes).some(a=>a.isInstancedBufferAttribute))return;const b=o.geometry.boundingSphere||(o.geometry.computeBoundingSphere(),o.geometry.boundingSphere),n=o.count,A=o.instanceMatrix.array;let s=0;for(let i=0;i<n;i+=Math.max(1,n>>5))s=Math.max(s,Math.hypot(A[i*16],A[i*16+1],A[i*16+2]),Math.hypot(A[i*16+4],A[i*16+5],A[i*16+6]));
    o.userData.cu={full:A.slice(0,n*16),col:o.instanceColor?o.instanceColor.array.slice(0,n*3):null,n,r:(b.radius+b.center.length())*s,ver:o.instanceMatrix.version,near:n};o.onBeforeShadow=()=>{o.count=o.userData.cu.near};o.onAfterShadow=()=>{o.count=o.userData.cu.now??n};L.push(o)})};
- const pack=(o,far,back)=>{const c=o.userData.cu;if(c.ver!==o.instanceMatrix.version){c.dead=1;return}const M=o.matrixWorld.elements,A=o.instanceMatrix.array,F=c.full,C=c.col,K=o.instanceColor?.array;let w=0;
+ const pack=(o,far,back)=>{const c=o.userData.cu;if(c.ver!==o.instanceMatrix.version){c.dead=1;return}o.updateWorldMatrix(true,false);const M=o.matrixWorld.elements,A=o.instanceMatrix.array,F=c.full,C=c.col,K=o.instanceColor?.array;let w=0;
   const px=cam.position.x,pz=cam.position.z,sh=46+c.r;const put=i=>{const a=i*16,b=w*16;for(let k=0;k<16;k++)A[b+k]=F[a+k];if(C){K[w*3]=C[i*3];K[w*3+1]=C[i*3+1];K[w*3+2]=C[i*3+2]}w++};const rest=[];
   for(let i=0;i<c.n;i++){const a=i*16,x=M[0]*F[a+12]+M[8]*F[a+14]+M[12]-px,z=M[2]*F[a+12]+M[10]*F[a+14]+M[14]-pz,d=x*f.x+z*f.z;if(d>far+c.r||d<-back-c.r)continue;if(x*x+z*z<sh*sh)put(i);else rest.push(i)}
   c.near=w;for(const i of rest)put(i);o.count=c.now=w;o.instanceMatrix.needsUpdate=true;c.ver=o.instanceMatrix.version;if(C)o.instanceColor.needsUpdate=true};
  let far=700,q=-1;const step=()=>{if(!L.length)return;cam.getWorldDirection(f);f.y=0;f.normalize();far=S.fog.far*1.03+45;const back=opt.hcam===0||me.dr?150:36;
-  for(const g of G){v.set(0,0,CH/2).applyMatrix4(g.matrixWorld);const d=(v.x-cam.position.x)*f.x+(v.z-cam.position.z)*f.z,h=CH/2*Math.max(.35,Math.abs(f.z))+20;g.visible=d-h<far&&d+h>-back}
+  for(const g of G){g.updateWorldMatrix(true,false);v.set(0,0,CH/2).applyMatrix4(g.matrixWorld);const d=(v.x-cam.position.x)*f.x+(v.z-cam.position.z)*f.z,h=CH/2*Math.max(.35,Math.abs(f.z))+20;g.visible=d-h<far&&d+h>-back}
   // a part of the list each frame
-  const n=Math.ceil(L.length/14);for(let i=0;i<n;i++){const o=L[at++%L.length];if(o.userData.cu.dead)continue;let p=o.parent;while(p&&p.visible!==false&&p!==S)p=p.parent;if(p===S)pack(o,far,back)}};
+  const n=Math.ceil(L.length/clamp(14-Math.abs(me.v)*.09,3,14));for(let i=0;i<n;i++){const o=L[at++%L.length];if(o.userData.cu.dead)continue;let p=o.parent;while(p&&p.visible!==false&&p!==S)p=p.parent;if(p===S)pack(o,far,back)}};
  const all=()=>{WG.updateMatrixWorld(true);cam.updateMatrixWorld();cam.getWorldDirection(f);f.y=0;f.normalize();for(const o of L)if(!o.userData.cu.dead)pack(o,S.fog.far*1.03+45,150)};
  return {prep,step,all}})();
 /* far traffic: one light body in the car's colour and one for everything else, made from the real model */

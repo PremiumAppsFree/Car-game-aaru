@@ -13,7 +13,7 @@ _voice=[('auto','Auto'),('en','English',_nat%'en'),('hi','हिन्दी',_n
 _ctry=[('in','India'),('bd','Bangladesh'),('us','USA'),('uk','UK'),('ae','UAE')]
 SEC=[
 ('about','About','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 11v5M12 7.6v.4',
-  '<div class="abt"><b data-i18n="off">Marine Circuit</b><span>Version <i data-i18n="off">3.6</i></span></div><p class="cr" data-i18n="off">Aurora One: "Car Concept" by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0, changed. All other models, photos and recordings are listed with their authors and licences in CREDITS.txt, which comes with the game.</p>'),
+  '<div class="abt"><b data-i18n="off">Marine Circuit</b><span>Version <i data-i18n="off">3.7</i></span></div><p class="cr" data-i18n="off">Aurora One: "Car Concept" by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0, changed. All other models, photos and recordings are listed with their authors and licences in CREDITS.txt, which comes with the game.</p>'),
 ('assist','Assists','M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',
   _sw('Stay in lane','las')+_sw('Automatic braking','abr')+_sw('Race line','line')),
 ('buttons','Buttons','M4 7h9v10H4zM17 9a1.500 1.500 0 1 0 0 .1M17 15a1.500 1.500 0 1 0 0 .1',
