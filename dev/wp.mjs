@@ -1,0 +1,11 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--allow-file-access-from-files']});
+const [,,orient='L',cars='0',tag='w',ex='{}']=process.argv;const L=orient==='L';
+for(const car of cars.split(',')){const c=await b.newContext({viewport:L?{width:800,height:360}:{width:393,height:800},hasTouch:true,isMobile:true,deviceScaleFactor:1.5});
+await c.addInitScript(o=>localStorage.setItem('marine-circuit',JSON.stringify({ver:5,pdone:1,snd:0,q:1,gift:1,hcam:0,cam:2,v33:1,tiltN:1,loc:'coast',bmp:0,mode:2,tra:1,steer:'wheel',grabN:1,wet:1,driver:1,...o})),{car:+car,...JSON.parse(ex)});
+const p=await c.newPage();p.setDefaultTimeout(60000);p.on('pageerror',e=>console.log(car,'ERR',(e.stack||'').slice(0,400)));p.on('console',m=>{if(/rror|ERROR/.test(m.text())&&!/GL Driver/.test(m.text()))console.log('C',m.text().slice(0,700))});
+await p.goto(`file:///home/claude/race/dist/index.html`);await p.waitForFunction(()=>window.game);await p.evaluate(async i=>{game.stop();await game.files(i);await game.ready()},+car);
+await p.evaluate(()=>{game.begin();game.auto(1);game.go(3);game.draw()});await p.waitForTimeout(300);
+const st=async(w,s,n)=>{await p.evaluate(([w,s])=>{game.opt.wip=w;const W=game.HW.wip,k=game.me.m.k;for(let u=0;u<s;u+=.016)W.step(k,.016);for(let i=0;i<160;i++)game.HW.hnd.step(k,.016);game.draw()},[w,s]);await p.screenshot({path:`hn/${tag}${car}_${n}.png`})};
+await st(0,12,0);await st(1,2.2,1);if(!process.argv[6])await st(1,.55,2);
+console.log(car,await p.evaluate(()=>{const r=document.getElementById('bWi').getBoundingClientRect();return [r.left|0,r.top|0,r.width|0,document.getElementById('bWi').innerText,getComputedStyle(document.getElementById('bWi')).display].join()}));await c.close()}await b.close();

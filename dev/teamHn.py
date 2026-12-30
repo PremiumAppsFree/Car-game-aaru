@@ -82,7 +82,7 @@ const arm=(R,h,k,q,rot,dt,other)=>{const w=cl.w,col=w.parent,s=h.s;let P;
 const LV=new T.Vector3(.238,-.33,.425);let lever=null,lvA=0,lvS=0,lvT=0;const mkLever=()=>{const G2=new T.Group(),P=[[box(.17,.05,.36),'#1b1f22',0,-.155,.02],[box(.15,.012,.3),'#2a2f33',0,-.128,.03],[box(.004,.014,.3),'#aab2b7',.077,-.127,.03],[box(.004,.014,.3),'#aab2b7',-.077,-.127,.03],[new T.TorusGeometry(.044,.004,8,28),'#c3cacf',0,-.12,0,Math.PI/2]];const base=new T.Mesh(join(P),swM.J);G2.add(base);
  const st=new T.Group();st.position.y=-.13;const S1=[[new T.CylinderGeometry(.012,.042,.06,20,1),'#22272b',0,.034,0],[cyl(.0062,.0062,.09,12),'#c9d0d4',0,.075,0]],K=[];K.push([new T.SphereGeometry(.0215,22,16),'#17191b',0,.13,0,0,0,0,1,1.12,1]);for(let i=0;i<3;i++)S1.push([new T.TorusGeometry(.036-i*.008,.0035,6,20),'#1a1e21',0,.012+i*.014,0,Math.PI/2]);
  st.add(new T.Mesh(join([S1[0],...S1.slice(2),...K]),swM.J),new T.Mesh(join([S1[1],[new T.TorusGeometry(.0195,.0016,8,24),'#d5dbdf',0,.118,0,Math.PI/2],[cyl(.0125,.0125,.002,20),'#d5dbdf',0,.1545,0]]),swM.JM));G2.add(st);G2.userData.st=st;return G2};
-const W2=V(),W3=V(),q3=Qn(),mA=new T.Matrix4(),f3=V(),p3=V(),z3=V(),at3=V();let sway=0,gear0=null,mus='',lt0=0,idle=5,hb=0,press2=0;
+const W2=V(),W3=V(),q3=Qn(),mA=new T.Matrix4(),f3=V(),p3=V(),z3=V(),at3=V();let sway=0,gear0=null,mus='',lt0=0,idle=5,hb=0,press2=0,settle=.5;
 const pose3=(fx,fy,fz,px,py,pz)=>{f3.set(fx,fy,fz).normalize();p3.set(px,py,pz);p3.addScaledVector(f3,-p3.dot(f3)).normalize();z3.crossVectors(f3,p3);mA.makeBasis(f3,p3,z3);q3.setFromRotationMatrix(mA)};
 // where the hand has to be for a job, in the space of its own arm (x outward, y up, z forward)
 const PALM=new T.Vector3(.078,.028,.004),target=(q9,h,R,k,s)=>{const col=cl.w.parent;if(q9.k==='gear'||q9.k==='brake'){pose3(-.12,-.3,1,-.1,-1,-.3);const st=lever.userData.st;at3.set(0,.13,0).applyEuler(st.rotation).add(st.position).add(LV);W3.copy(R.C).applyQuaternion(q3).negate().add(at3)}
@@ -102,6 +102,8 @@ const direct=(R,k,dt,rot)=>{const turn=Math.abs(rot),free=turn<1.15,L=R.S[0],r_=
  // habits, only on a calm stretch
  if((idle-=dt)<0){idle=4+Math.random()*6;const h=R.S[Math.random()<.5?0:1],calm=turn<.12&&!L.task&&!r_.task&&!L.lift&&!r_.lift;if(calm&&!k.bar){const q=Math.random();if(q<.45)h.tap=.55+Math.random()*.5;else{const to=q<.72?(Math.random()-.5)*.3:q<.88?.62:0;h.lift=1;h.from=h.hold-rot*h.s;h.rest=to;h.to=h.from=h.hold-rot*h.s;h.to=(HOME[swQ(k).t]??TUNE.up)+to}}}
  if(turn>.35)L.rest=r_.rest=0;
+ // after a bend the hands go back to their places, one after the other
+ if(turn<.3&&!k.bar&&!L.task&&!r_.task&&!L.lift&&!r_.lift){const hm=HOME[swQ(k).t]??TUNE.up,h=R.S.map(h=>[Math.abs(h.hold-rot*h.s-hm-h.rest),h]).sort((a,b)=>b[0]-a[0])[0];if(h[0]>.3){if((settle-=dt)<0){settle=.35;const q=h[1];q.lift=1;q.from=q.hold-rot*q.s;q.to=hm+q.rest}}else settle=.5}else settle=.5;
  for(const h of R.S){if(h.tap>0)h.tap-=dt;const q=h.task;if(!q){h.w=0;continue}const done=q.t>.24*q.n&&!(q.stay&&q.stay())||turn>1.6&&q.k!=='brake';if(!done){h.w=Math.min(1,h.w+dt/.27);if(h.w>=1)q.t+=dt}else{h.w-=dt/.3;if(h.w<=0){h.w=0;h.task=null}}}
  const a=R.S.find(h=>h.task),q=a?.task;press2=mix(press2,q&&a.w>=1&&(q.k==='touch'||q.k==='knob'?Math.sin(q.t/.24*Math.PI)>0:true)?1:0,1-Math.exp(-28*dt));
  // the lever: forward for odd gears, back for even ones, across the gate as it goes
@@ -127,7 +129,7 @@ r("else if(wid===null&&es()==='wheel'&&e.target.closest?.('#wheel'))","else if(w
 r("const a=ang(e),d=wrapA(a-wa0)*180/Math.PI;wa0=a;","const a=ang(e);let d=wrapA(a-wa0)*180/Math.PI;wa0=a;if(HW.hnd.G.on){const q=HW.hnd.at(e)[1];d*=q<.22?0:(q>1.25?Math.min(q*1.4,3.6):Math.max(1,q))*(me.m.k.bar?3:1)}")
 r("#cut{position:fixed;inset:0;pointer-events:none;z-index:9}","#grab{display:none;position:fixed;touch-action:none;pointer-events:auto;border-radius:50%}[data-grab=\"1\"] #grab{display:block}[data-grab=\"1\"] #wheel{display:none}#hedit #grab{display:none}#hedit #wheel{display:block}\n#cut{position:fixed;inset:0;pointer-events:none;z-index:9}")
 r('return {BUMP,BURN,locs:','return {hnd:HND,BUMP,BURN,locs:')
-r('window.game={TV,','window.game={TV,wheel(a){whOn=a!=null;whA=a||0;if(whOn)whS=whA},')
+r('window.game={TV,','window.game={TV,wheel(a){whOn=a!=null;whA=a||0;if(whOn)whS=whA;read()},')
 # look a little lower, and bring the wheel up, so that the whole wheel is in sight on a wide screen
 r("eul.set(por?-.2:-.125,(por?.0:.035)-c.steer*.05,0)","eul.set(por?k.eye&&!k.bar?-.3:-.2:k.eye?k.bar?-.2:-.37:-.25,(por?.0:.02)-c.steer*.05,0)")
 r("HND.step(k,dt);tick++;","if(!k.eye&&cl.w.parent.position.y<-.3){cl.w.parent.position.set(cl.E,-.286,.495);cl.w.parent.rotation.x=.3}if(k.eye)cl.w.scale.setScalar(por&&!k.bar?.8:1);HND.step(k,dt);tick++;")
