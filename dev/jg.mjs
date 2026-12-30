@@ -1,0 +1,17 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--allow-file-access-from-files']});
+const c=await b.newContext({viewport:{width:760,height:360},hasTouch:true,isMobile:true});
+await c.addInitScript(o=>{localStorage.setItem('marine-circuit',JSON.stringify(o))},{ver:5,pdone:1,driver:1,snd:0,car:+(process.argv[2]||20),gift:1,hcam:1,v33:1,tiltN:1,loc:'coast',mode:4,ow:'jungle',q:+(process.argv[3]||1)});
+const p=await c.newPage();p.setDefaultTimeout(150000);p.on('pageerror',e=>console.log('ERR',(e.stack||'').slice(0,400)));p.on('console',m=>{if(/Error|error/.test(m.text()))console.log('C',m.text().slice(0,300))});
+await p.goto('file:///home/claude/race/dist/index.html');await p.waitForFunction(()=>window.game);
+await p.evaluate(()=>{game.stop();return game.ready()});
+let t=Date.now();await p.evaluate(()=>game.begin());await p.waitForFunction(()=>game.state!=='menu'&&document.getElementById('veil').hidden);console.log('begin ms',Date.now()-t);
+const shot=async(n)=>{const r=await p.evaluate(()=>{const I=game.R.info;I.autoReset=false;I.reset();game.draw();const r=[I.render.calls,Math.round(I.render.triangles/1000)+'k',Math.round(game.me.x),Math.round(game.me.y*10)/10,Math.round(game.me.z),Math.round(game.me.v*3.6)].join(' ');I.autoReset=true;return r});console.log(n,r);await p.screenshot({path:n+'.png'})};
+await p.evaluate(()=>{game.auto(1);game.go(4)});await shot('j0');
+const drive=async(x,z,h,sec)=>p.evaluate(([x,z,h,sec])=>{const m=game.me;const y=game.AR.height(x,z);Object.assign(m,{x,z,px:x,pz:z,h,ph:h,y,py:y,ry:y,vx:0,vz:0,v:0,air:0,vy:0});game.auto(1);let mx=-99,air=0;for(let i=0;i<sec*4;i++){game.go(.25);mx=Math.max(mx,m.y);if(m.air)air++}return [mx,air]},[x,z,h,sec]);
+console.log('big hill',await drive(80,95,Math.atan2(230-80,250-95),6));await shot('j1');
+console.log('big hill2',await drive(80,95,Math.atan2(230-80,250-95),12));await shot('j2');
+console.log('hill from north',await drive(230,520,Math.PI,9));await shot('j3');
+console.log('pond',await drive(-70,-100,Math.atan2(-35,-35),2.5));await shot('j4');
+await p.evaluate(()=>{game.opt.cam=2;});await drive(20,20,.8,3);await shot('j5');
+await b.close();

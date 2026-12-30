@@ -2,7 +2,7 @@ import re,os,shutil,zipfile,glob
 # the whole game in one offline file, and the same game as separate small files (used on the web)
 s=open('index.html').read();out='Aaru-Cargame';shutil.rmtree(out,ignore_errors=True);os.makedirs(out+'/source')
 s2=re.sub(r'<claude-share.*?</claude-share>','',s)
-data=sorted(glob.glob('dist/*.js'));i=s2.rindex('<script>')
+data=sorted(f for f in glob.glob('dist/*.js') if not f.endswith('sw.js'));i=s2.rindex('<script>')
 rd=lambda f:open(f).read().replace('</script','<\\/script')
 one=s2.replace('<link rel="preload" href="three.min.js" as="script">','')
 i1=one.rindex('<script>')
@@ -61,6 +61,7 @@ KEYBOARD
   Arrows or WASD drive, Shift nitro, Space drift, X wheelie,
   H horn, L headlights, C camera, R reset, Esc pause
 ''')
+os.system('python3 mksw.py '+out+'/source')
 z=zipfile.ZipFile('Aaru-Cargame.zip','w',zipfile.ZIP_DEFLATED)
 for r,_,f in os.walk(out):
   for n in sorted(f): z.write(os.path.join(r,n))
