@@ -6,7 +6,7 @@ const p=await c.newPage();p.setDefaultTimeout(150000);p.on('pageerror',e=>consol
 await p.goto('file:///home/claude/race/dist/index.html');await p.waitForFunction(()=>window.game);await p.evaluate(()=>{game.stop();return game.ready()});await p.evaluate(()=>game.begin());await p.waitForFunction(()=>game.state!=='menu'&&document.getElementById('veil').hidden);
 await p.addStyleTag({content:'body>*:not(#view):not(canvas){opacity:0!important}'});const S=async n=>{await p.evaluate(()=>{for(const s of ['pads','hud'])0;game.draw()});await p.screenshot({path:`g_${tag}${n}.png`})};
 const D=(z,a)=>p.evaluate(([z,a])=>game.dmgTest(z,a),[z,a]);
-await p.evaluate(()=>game.go(5));await D('front',30);await p.evaluate(()=>game.go(.2));await S(1);await D('front',30);await p.evaluate(()=>game.go(.2));await S(2);await D('front',60);await p.evaluate(()=>game.go(.2));await S(3);
+await p.evaluate(()=>game.go(5));await D('front',30);await p.evaluate(()=>game.go(.2));await S(1);await D('front',30);await p.evaluate(()=>game.go(.2));await S(2);for(let i=0;i<5;i++)await D('front',90);await p.evaluate(()=>game.go(.2));await S(3);
 await p.evaluate(()=>{game.opt.hcam=1;game.go(.1);game.go(6)});await D('left',70);await p.evaluate(()=>game.go(.16));
 const V=async(n,a,d,h)=>{await p.evaluate(([a,d,h])=>{const w=game.me.m.g.matrixWorld.elements,f=[w[8],w[10]],r=[w[0],w[2]],c=game.cam;c.position.set(w[12]+f[0]*Math.cos(a)*d+r[0]*Math.sin(a)*d,w[13]+h,w[14]+f[1]*Math.cos(a)*d+r[1]*Math.sin(a)*d);c.up.set(0,1,0);c.lookAt(w[12],w[13]+.8,w[14]);c.updateMatrixWorld()},[a,d,h]);await S(n)};
 await V(4,1.25,2.5,1.25);await V(5,.25,2.6,1.75);await p.evaluate(()=>game.go(.6));await V(6,1.5,2.4,1.3);await b.close();

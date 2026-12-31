@@ -35,3 +35,15 @@ r("return {fresh,total,hurt,hitCar,mend,","return {strip:gB[0],fresh,total,hurt,
 r("sg*(1+rnd()*2+amt*.03),(rnd()-.5)*amt*.09-sg*amt*.02)","sg*(1+rnd()*2+amt*.03)*(side?1:clamp(Math.abs(du)/.95,.04,1)),((rnd()-.5)*amt*.05-sg*amt*.02)*(side?1:clamp(Math.abs(du)/.95,.08,1)))")
 r("c.lv+=-sg*Math.min(4,amt*.05)}","c.lv+=-sg*Math.min(4,amt*.05)*clamp(Math.abs(du)/.95,0,1)}")
 r("SFX.near(d,state==='race'&&!opt.mode?others():[])","SFX.near(d,state==='race'&&!opt.mode?others():AR.jung&&state==='race'?JG.TF.hear():[])")
+# wet tarmac drinks the light: stronger lamps on a rainy night, on the circuit and the highway too
+r("const aim=(b,c)=>{const l=c.lt||0;b.intensity=l===2?5200:l?2000:0;","const aim=(b,c)=>{const l=c.lt||0;b.intensity=(l===2?5200:l?2000:0)*(opt.wet?1.9:1.15);")
+r("u.bm.intensity*=u.wn||1","u.bm.intensity*=(u.wn||1)>1?1.3:1")
+s=s.replace("</style>","body[data-jg] #laps>*{max-width:calc(var(--u)*142);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n</style>",1)
+# the first start on a computer with little memory: the loader and the game now agree on the quality, and a missing detail level never stops the start
+import re
+a=re.search(r"q:touch&&\(\(navigator\.deviceMemory\|\|4\)<=3\|\|[^?]*\?0:1",s);assert a;s=s.replace(a.group(0),"q:WEAK?0:1")
+r("const kit=l=>{if(memo[l])return memo[l];","const kit=l=>{if(!M[l])l=M.lo?'lo':'hi';if(memo[l])return memo[l];")
+r("dir,clamp(amt/62,.05,1))","dir,clamp(amt/62,.05,1),c===me)")
+
+r("if(c===me)amt*=[1,.5,0][opt.dmg];","if(c===me)amt*=[.45,.25,0][opt.dmg];")
+r("document.body.dataset.cock==='1'?4.4:.8","document.body.dataset.cock==='1'?14:.8")
