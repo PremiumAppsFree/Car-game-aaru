@@ -4,7 +4,7 @@ A 3D car racing and police chase game that runs in the browser (phone and PC). B
 
 **Play:** https://premiumappsfree.github.io/car-game-aaru/ (after GitHub Pages is turned on)
 
-Version: 5.3
+Version: 5.4
 
 5.1: the whole Earth as one open map (241 countries and territories, 1708 real cities, roads and rivers from Natural Earth), a world map with details and travel, border gates, schools, traffic; forest with ruts, torn grass and trees that can be knocked over; real fish; the car's video always stays behind the hands.
 

@@ -10,7 +10,7 @@ r("$('crack').toggleAttribute('hidden',f<55||!(HW.on?opt.hcam===0:opt.cam===2));
 r("const fix=c=>{if(c.m.stub)return;c.dm=fresh();","const fix=c=>{if(c.m.stub)return;c.dm=fresh();GLS.fix(c.m.g);if(c===me)GLS.own();")
 r("for(const b of bits)b.o.visible=false;$('crack')","GLS.clear();for(const b of bits)b.o.visible=false;$('crack')")
 r("const step=(dt,floor=0)=>{for(const b of bits){","const step=(dt,floor=0)=>{GLS.step(dt,floor);for(const b of bits){")
-r("window.game={get aud","window.game={dmgTest(z,a){return DMG.hitCar(me,z,a)},dmgFix(){DMG.reset()},hitCar2(i,z,a){const q=HW.fleet().filter(c=>c.on)[i];if(!q)return;HW.hitT(q,z,a,1,.4);return q.k.n||q.label},GLS,get aud")
+r("window.game={get aud","window.game={dmgTest(z,a){return DMG.hitCar(me,z,a)},dmgFix(){DMG.reset()},hitCar2(i,z,a){const q=HW.fleet().filter(c=>c.on)[i];if(!q)return;HW.hitT(q,z,a,.6,.25);return q.k.n||q.label},GLS,get aud")
 r("return {g,u,set,paint,tap(){","return {g,glass,u,set,paint,tap(){")
 # loose pieces: torn plates and bent strips instead of little boxes, clear plastic instead of blue boxes
 r("mat({color:0xbfd4da,roughness:.1,metalness:.2}),mat({color:0x8d9498,roughness:.35,metalness:.6})],gB=[box(1.35,.16,.09),box(.34,.05,.26),box(.13,.03,.1),box(.5,.05,.42)];",
