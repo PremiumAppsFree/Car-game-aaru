@@ -18,6 +18,7 @@ Licences and authors are in CREDITS.txt on the main branch. Each work stays unde
 - http://www.freesound.org/people/toiletrolltube/sounds/179868/
 - https://creativecommons.org/licenses/by/4.0/
 - https://github.com/JackHanUTSA/lamina
+- https://github.com/KhronosGroup/glTF-Sample-Assets
 - https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
 - https://github.com/dgreenheck/ez-tree
 - https://github.com/microsoft/Microsoft-Rocketbox
@@ -32,5 +33,6 @@ Licences and authors are in CREDITS.txt on the main branch. Each work stays unde
 - https://sketchfab.com/3d-models/generic-sport-coupe-car-820a13c4831c41959ce75e6c2014e882
 - https://upscalerjs.com
 - https://vinish.dev/free-3d-models/
+- https://www.naturalearthdata.com
 
-Not copied: original mint.gg vehicle files (site cannot be reached from the build machine; converted meshes are in vehicles/). UpscalerJS: the library package is in full-sources/npm-packages; the enlarging was done once and the results are in the game files.
+Not copied: original mint.gg vehicle files (site cannot be reached from the build machine; converted meshes are in vehicles/).
