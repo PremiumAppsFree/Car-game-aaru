@@ -79,7 +79,7 @@ Spoken lines generated with Kokoro-82M (Apache 2.0, https://huggingface.co/hexgr
 through kokoro-onnx (MIT). Computer generated speech: Hindi, American and British English.
 
 PEOPLE (more)
-Officers and drivers are Microsoft Rocketbox avatars (MIT): Police_Male_01, Business_Female_01,
+Officers and drivers are Microsoft Rocketbox avatars (MIT): Police_Male_01, Security_Female_01,
 Male_Adult_17 and Female_Adult_03. Uniform colours and shoulder patches were changed for this game.
 Police liveries are painted onto the CC0 electric car model. No real police emblems are used.
 
@@ -97,7 +97,7 @@ TRANSLATIONS AND PLAYER PROFILE
 Hindi and Bengali interface text written for this game.
 
 PEOPLE IN HIGH DETAIL
-people-hd.js holds sharper colour, normal and shine maps made from the same Microsoft Rocketbox avatars (MIT).
+hd-cop.js, hd-copf.js, hd-man.js and hd-woman.js hold sharper colour, normal and shine maps made from the same Microsoft Rocketbox avatars (MIT).
 Uniform colours and patches were changed for this game.
 
 TREES
@@ -156,3 +156,5 @@ Jungle forest: trees grown with EZ-Tree by Daniel Greenheck (MIT), https://githu
 
 World map: Made with Natural Earth (public domain), https://www.naturalearthdata.com
   Countries, borders, cities, rivers, deserts and mountains. Borders are simplified and are not a statement about any dispute.
+- Police vehicles: the bodies are "Boxy Off-Roader" and "Sport Sedan" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0. Changed: roof rack and air pipe removed, repainted with an invented livery, light bar, push bar, aerials, seats and number plates added for this game.
+- Woman officer: Microsoft Rocketbox avatar Security_Female_01 (MIT, Copyright (c) 2020 Microsoft). Changed: uniform, cap, hair and skin recoloured, lettering replaced.
