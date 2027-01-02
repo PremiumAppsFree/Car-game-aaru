@@ -36,3 +36,9 @@ Licences and authors are in CREDITS.txt on the main branch. Each work stays unde
 - https://www.naturalearthdata.com
 
 Not copied: original mint.gg vehicle files (site cannot be reached from the build machine; converted meshes are in vehicles/).
+
+## World map, globe and famous places (6.0)
+- Globe pictures: NASA Blue Marble, night lights, clouds (public domain), via franky-adl/threejs-earth (MIT) and three-globe (MIT). Built by `dev/mkearth.py` into `earth.js` and `earth-hi.js`.
+- Borders and states: Natural Earth (public domain), including the India point of view file. Built by `dev/mkearth.py` and `dev/mkworld.py`.
+- Famous places: list in `dev/places.json`, one line about each in `dev/lmn.py`. The buildings are made by code in `dev/landmarks/` and stored as `lm-*.js`.
+- Streets of the Indian regions: `dev/rgX.js`. Shop names are invented.

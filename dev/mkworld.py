@@ -18,7 +18,12 @@ C=L('ne_50m_admin_0_countries');C=[f for f in C if f['properties']['NAME']!='Ant
 names=[''];info=[];cid=Image.new('L',(W,H),0);code={}
 order=sorted(range(len(C)),key=lambda i:-sum(abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(p[0],p[0][1:]))) for p in polys(C[i]['geometry'])))
 for i,f in enumerate(C):names.append(f['properties'].get('NAME_LONG') or f['properties']['NAME']);info.append([int(f['properties'].get('POP_EST') or 0)//1000,f['properties'].get('CONTINENT') or '']);code[f['properties']['ADM0_A3']]=i+1
+import shapefile
+_r=shapefile.Reader('/home/claude/earth/gh/ne/10m_cultural/ne_10m_admin_0_countries_ind',encoding='utf-8',encodingErrors='replace');_f=[q[0] for q in _r.fields[1:]];GEO={}
+for q in _r.iterShapeRecords():
+    k=dict(zip(_f,q.record));GEO[k.get('ADM0_A3')]=q.shape.__geo_interface__
 for i in order:fill(cid,C[i]['geometry'],S,i+1)
+for a in('PAK','CHN','IND'):fill(cid,GEO[a],S,code[a])
 cid=np.array(cid);land=(cid>0).astype(float)
 lk=Image.new('L',(W,H),0)
 for f in L('ne_50m_lakes'):
@@ -46,12 +51,18 @@ for src,cut in(('ne_50m_populated_places_simple',0),('ne_10m_populated_places_si
         p=f['properties'];x,y=p['longitude'],p['latitude']
         if y<BOT+1 or y>TOP-4 or (p.get('pop_max')or 0)<cut:continue
         P.append((-(p.get('pop_max')or 0)-(5e6 if p.get('adm0cap') else 0)-(1e6 if cut==0 else 0),p['name'],x,y,code.get(p['adm0_a3'],0),1 if p.get('adm0cap') else 0,p.get('pop_max')or 0))
-P.sort();K=[];grid={}
+PL=json.load(open('/home/claude/race/places.json'));nc={n:i for i,n in enumerate(names)};F=[]
+for n,x,y,cn,_l in PL:
+    near=[c for c in P if abs(c[2]-x)<.6 and abs(c[3]-y)<.5];near.sort(key=lambda c:-c[6]);b=near[0] if near else None
+    same=[c for c in near if c[1] in(n,{'Bengaluru':'Bangalore','Mysuru':'Mysore','Panaji':'Panjim','Washington, D.C.':'Washington, D.C.'}.get(n,n))];b=same[0] if same else b
+    F.append((-1e9,n,x,y,nc[cn],max([c[5] for c in near if c[5]]+[0]) if n not in('Agra','Pisa','Petra','Kochi') else 0,(max(c[6] for c in near if abs(c[2]-x)<.4 and abs(c[3]-y)<.4) if [c for c in near if abs(c[2]-x)<.4 and abs(c[3]-y)<.4] and n not in('Petra','Somnath','Puri') else {'Petra':40000,'Somnath':185000,'Puri':200000}.get(n,100000))))
+NN={'Allahabad':'Prayagraj','Faizabad':'Ayodhya','Dehra Dun':'Dehradun','Vishakhapatnam':'Visakhapatnam','Raurkela':'Rourkela','Sholapur':'Solapur','Medinipur':'Midnapore'};P=[(c[0],NN.get(c[1],c[1]))+c[2:] for c in P];P.sort();P=F+P;K=[];grid={}
 for c in P:
     gx,gy=int(c[2]//1),int(c[3]//1)
-    if any(abs(o[2]-c[2])<.85 and abs(o[3]-c[3])<1.1 for i in(-1,0,1) for j in(-2,-1,0,1,2) for o in grid.get((gx+i,gy+j),[])):continue
+    if c[0]>-1e8 and any(abs(o[2]-c[2])<(1.15 if o[0]<-1e8 else .85) and abs(o[3]-c[3])<(1.35 if o[0]<-1e8 else 1.1) for i in(-1,0,1) for j in(-2,-1,0,1,2) for o in grid.get((gx+i,gy+j),[])):continue
     if not c[4]:
         ix,iy=int((c[2]+180)*S),int((TOP-c[3])*S);c=c[:4]+(int(cid[iy,ix%W]),)+c[5:]
+    if c[0]>-1e8 and cid[int((TOP-c[3])*S),int((c[2]+180)*S)%W]==code['IND'] and c[4]!=code['BTN']:c=c[:4]+(code['IND'],)+c[5:]
     if c[4]:K.append(c);grid.setdefault((gx,gy),[]).append(c)
 Q=np.array([[c[2],c[3]] for c in K]);tri=Delaunay(Q);E=set()
 for t in tri.simplices:

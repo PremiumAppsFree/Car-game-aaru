@@ -158,3 +158,10 @@ World map: Made with Natural Earth (public domain), https://www.naturalearthdata
   Countries, borders, cities, rivers, deserts and mountains. Borders are simplified and are not a statement about any dispute.
 - Police vehicles: the bodies are "Boxy Off-Roader" and "Sport Sedan" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0. Changed: roof rack and air pipe removed, repainted with an invented livery, light bar, push bar, aerials, seats and number plates added for this game.
 - Woman officer: Microsoft Rocketbox avatar Security_Female_01 (MIT, Copyright (c) 2020 Microsoft). Changed: uniform, cap, hair and skin recoloured, lettering replaced.
+
+ADDED IN VERSION 6.0
+- Round Earth: "Blue Marble" land and sea pictures, city lights at night and clouds by NASA (public domain), taken from https://github.com/franky-adl/threejs-earth (MIT) and the npm package three-globe (MIT). Made smaller, colours adjusted.
+- Borders, coast lines and Indian states: Natural Earth 1:10m and 1:50m (public domain). In this game the map of India follows the country's official maps (Natural Earth "India point of view"). Borders are simplified and are not a statement about any dispute.
+- 53 famous buildings (Taj Mahal, Howrah Bridge, Red Fort, Eiffel Tower and others) were modelled by code for this game, in a simplified form. No scans or models of other people were used.
+- Shop names on the streets of the new Indian maps are invented.
+- three-mesh-bvh by Garrett Johnson (MIT) and meshoptimizer by Arseny Kapoulkine (MIT) were used to prepare the buildings. They are not part of the game files.

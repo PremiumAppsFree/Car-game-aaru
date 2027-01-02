@@ -6,7 +6,7 @@ data=sorted(f for f in glob.glob('dist/*.js') if not f.endswith('sw.js'));i=s2.r
 rd=lambda f:open(f).read().replace('</script','<\\/script')
 one=s2.replace('<link rel="preload" href="three.min.js" as="script">','')
 i1=one.rindex('<script>')
-open(out+'/index.html','w').write(one[:i1]+'<script>window.INLINE=1</script>\n'+''.join('<script>'+rd(f)+'</script>\n' for f in ['dist/three.min.js']+[f for f in data if 'three.min' not in f])+one[i1:])
+open(out+'/index.html','w').write(one[:i1]+'<script>window.INLINE=1;window.LMP=\'source/\'</script>\n'+''.join('<script>'+rd(f)+'</script>\n' for f in ['dist/three.min.js']+[f for f in data if 'three.min' not in f and '/lm-' not in f and 'earth-hi' not in f])+one[i1:])
 css='\n'.join(m.strip('\n') for m in re.findall(r'<style>(.*?)</style>',s2,re.S))
 js=s2[i+8:s2.index('</script>',i)].strip('\n')
 h=s2[:i]+'<script src="game.js"></script>'+s2[s2.index('</script>',i)+9:]
@@ -19,7 +19,8 @@ shutil.copy('manifest.json',out+'/source/manifest.json');shutil.copy('icon-512.p
 open(out+'/README.txt','w').write('''AARU CARGAME
 
 PLAY
-  index.html          The whole game in one file. Works offline.
+  index.html          The whole game. Works offline. Keep the folder
+                      "source" next to it: famous buildings are read from there.
                       Computer: double-click it.
                       Phone: unzip, then open index.html with Chrome.
 
@@ -34,6 +35,8 @@ EDIT
   source/bike*.js riders.js   Motorcycles and riders
   source/people*.js peds.js walkers.js   Police, driver and people on the street
   source/textures.js trees*.js photo-tex.js   Road, grass, leaves, walls
+  source/earth*.js world-kit.js   The round Earth and every town on it
+  source/lm-*.js      Famous buildings, one file each
   source/sounds.js real-sounds.js voices-*.js  Horns, engines and spoken lines
   All of them are listed with their authors in CREDITS.txt. The game fetches each file only when it needs it.
   source/three.min.js The 3D library (three.js, MIT licence, see three-LICENSE.txt)
